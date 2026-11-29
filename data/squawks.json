@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-11-18",
+  "updated": "2026-11-28",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -15082,7 +15082,7 @@
      "pim": 3
     }
    ],
-   "shots_for": 40,
+   "shots_for": 41,
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
@@ -15839,23 +15839,113 @@
    "date": "2026-11-20",
    "time": "22:10",
    "opponent": "FIC",
-   "result": null,
-   "ot": null,
-   "gf": null,
-   "ga": null,
+   "result": "OTL",
+   "ot": "SO",
+   "gf": 5,
+   "ga": 6,
    "playoff": false,
    "championship": false,
-   "roster": [],
-   "goalie": null,
-   "goals": [],
+   "roster": [
+    "ben-volinski",
+    "nick-berry",
+    "sei-harris",
+    "evan-baechler",
+    "evan-miller",
+    "will-murphy",
+    "chayne-husband",
+    "robert-otero",
+    "mark-kinz",
+    "thomas-fischer"
+   ],
+   "goalie": "ben-volinski",
+   "goals": [
+    {
+     "scorer": "sei-harris",
+     "a1": null,
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "nick-berry",
+     "a1": "sei-harris",
+     "a2": "chayne-husband",
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "nick-berry",
+     "a1": "will-murphy",
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "nick-berry",
+     "a1": "sei-harris",
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "sei-harris",
+     "a1": "nick-berry",
+     "a2": "chayne-husband",
+     "video": null,
+     "verified": false
+    }
+   ],
    "assists_unpaired": [],
-   "stars": [],
-   "penalties": [],
-   "shots_for": null,
-   "shots_against": null,
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [
+    {
+     "player": "evan-miller",
+     "count": 1,
+     "pim": 3
+    }
+   ],
+   "shots_for": 34,
+   "shots_against": 27,
    "links": [],
    "source": "season-tab",
-   "status": "scheduled"
+   "status": "scheduled",
+   "lineup": {
+    "f": [
+     [
+      "nick-berry",
+      "sei-harris",
+      "evan-baechler"
+     ],
+     [
+      "evan-miller",
+      "will-murphy",
+      "chayne-husband"
+     ]
+    ],
+    "d": [
+     [
+      "robert-otero",
+      "mark-kinz"
+     ],
+     [
+      null,
+      "thomas-fischer"
+     ]
+    ],
+    "g": [
+     "ben-volinski"
+    ]
+   },
+   "shootout": {
+    "goals": [],
+    "goalie": "ben-volinski",
+    "saves": 2,
+    "ga": 1
+   }
   },
   {
    "id": "F26-13",
@@ -15863,23 +15953,80 @@
    "date": "2026-11-27",
    "time": "20:45",
    "opponent": "HMR",
-   "result": null,
+   "result": "W",
    "ot": null,
-   "gf": null,
-   "ga": null,
+   "gf": 2,
+   "ga": 1,
    "playoff": false,
    "championship": false,
-   "roster": [],
-   "goalie": null,
-   "goals": [],
+   "roster": [
+    "dennis-griffis",
+    "evan-miller",
+    "sei-harris",
+    "chayne-husband",
+    "michael-dunn-bernstein",
+    "will-murphy",
+    "evan-baechler",
+    "ross-taylor",
+    "robert-otero",
+    "mark-kinz"
+   ],
+   "goalie": "dennis-griffis",
+   "goals": [
+    {
+     "scorer": "sei-harris",
+     "a1": "evan-miller",
+     "a2": "chayne-husband",
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "ross-taylor",
+     "a1": "chayne-husband",
+     "a2": null,
+     "video": null,
+     "verified": false
+    }
+   ],
    "assists_unpaired": [],
-   "stars": [],
+   "stars": [
+    "mark-kinz",
+    "will-murphy",
+    "chayne-husband"
+   ],
    "penalties": [],
-   "shots_for": null,
-   "shots_against": null,
+   "shots_for": 34,
+   "shots_against": 10,
    "links": [],
    "source": "season-tab",
-   "status": "scheduled"
+   "status": "scheduled",
+   "lineup": {
+    "f": [
+     [
+      "evan-miller",
+      "sei-harris",
+      "chayne-husband"
+     ],
+     [
+      "michael-dunn-bernstein",
+      "will-murphy",
+      "evan-baechler"
+     ]
+    ],
+    "d": [
+     [
+      "ross-taylor",
+      "robert-otero"
+     ],
+     [
+      null,
+      "mark-kinz"
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   }
   },
   {
    "id": "F26-14",
@@ -21274,7 +21421,7 @@
    "away": "CHF",
    "home_score": 3,
    "away_score": 5,
-   "home_shots": 40,
+   "home_shots": 41,
    "away_shots": 22,
    "winner": "Away",
    "playoff": false,
@@ -21882,32 +22029,34 @@
    "slot": "7:15 PM",
    "home": "NOR",
    "away": "BDB",
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
+   "home_score": 5,
+   "away_score": 3,
+   "home_shots": 38,
+   "away_shots": 29,
+   "winner": "Home",
    "playoff": false,
    "championship": false,
    "source_id": "45763469",
    "date": "2026-11-20",
-   "time": "19:20"
+   "time": "19:20",
+   "ot": null
   },
   {
    "season": "F26",
    "slot": "8:40 PM",
    "home": "AMW",
    "away": "HMR",
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
+   "home_score": 4,
+   "away_score": 6,
+   "home_shots": 41,
+   "away_shots": 23,
+   "winner": "Away",
    "playoff": false,
    "championship": false,
    "source_id": "45763470",
    "date": "2026-11-20",
-   "time": "20:45"
+   "time": "20:45",
+   "ot": null
   },
   {
    "season": "F26",
@@ -21927,16 +22076,17 @@
    "slot": "11:30 PM",
    "home": "CHF",
    "away": "DKM",
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
+   "home_score": 3,
+   "away_score": 4,
+   "home_shots": 26,
+   "away_shots": 35,
+   "winner": "Away",
    "playoff": false,
    "championship": false,
    "source_id": "45763474",
    "date": "2026-11-20",
-   "time": "23:35"
+   "time": "23:35",
+   "ot": null
   },
   {
    "season": "F26",
