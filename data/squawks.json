@@ -16834,13 +16834,13 @@
    "slot": null,
    "home": "AMW",
    "away": "WSQ",
-   "home_score": 4,
-   "away_score": 0,
+   "home_score": 0,
+   "away_score": 4,
    "home_shots": null,
    "away_shots": null,
    "winner": "Away",
    "playoff": true,
-   "championship": true
+   "championship": false
   },
   {
    "season": "W23",
@@ -16853,7 +16853,7 @@
    "away_shots": null,
    "winner": "HomeOT",
    "playoff": true,
-   "championship": false
+   "championship": true
   },
   {
    "season": "S23",
@@ -16912,8 +16912,8 @@
    "slot": null,
    "home": "DKM",
    "away": "HGZ",
-   "home_score": 3,
-   "away_score": 4,
+   "home_score": 4,
+   "away_score": 3,
    "home_shots": null,
    "away_shots": null,
    "winner": "Home",
@@ -16925,13 +16925,13 @@
    "slot": null,
    "home": "NOR",
    "away": "WSQ",
-   "home_score": 2,
-   "away_score": 1,
+   "home_score": 1,
+   "away_score": 2,
    "home_shots": null,
    "away_shots": null,
    "winner": "Away",
    "playoff": true,
-   "championship": true
+   "championship": false
   },
   {
    "season": "S23",
@@ -16944,7 +16944,7 @@
    "away_shots": null,
    "winner": "Home",
    "playoff": true,
-   "championship": false
+   "championship": true
   },
   {
    "season": "F23",

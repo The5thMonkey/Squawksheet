@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=40f23daf41';
-import * as C from './core.js?v=40f23daf41';
+import * as TR from './trophies.js?v=e7bcff9364';
+import * as C from './core.js?v=e7bcff9364';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -91,8 +91,6 @@ function pageHome() {
   const cur = C.latestSeason(IX); const cs = seasonSummary(cur);
   const cg = IX.gamesBySeason[cur.id] || [];
   const last = [...cg].reverse().find(C.final), next = cg.find(g => g.status !== 'final');
-  const car = C.careers(IX);
-  const lead = (k, n = 5) => [...car.skaters].sort((a, b) => b[k] - a[k]).slice(0, n).map((c, i) => `<tr><td class="l">${i + 1}. ${plink(c.player)}</td><td>${c[k]}</td></tr>`).join('');
   return `
   <section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1><div class="sub">All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined, Winter 2022 onward.')}</div></div></div>
   <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div></section>
@@ -111,13 +109,10 @@ function pageHome() {
       <h3 style="margin-top:1rem">Recent games</h3>
       <div class="tw"><table><tbody>${cg.filter(C.final).slice(-6).reverse().map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
       <p><a href="#/season/${cur.id}">Full season page →</a></p></div>
-    <div class="card"><h2 style="margin-top:0">All-time leaders</h2>
-      <div class="grid leaders"><table><tbody><tr><th class="l">Points</th><th></th></tr>${lead('pts')}</tbody></table>
-      <table><tbody><tr><th class="l">Goals</th><th></th></tr>${lead('g')}</tbody></table>
-      <table><tbody><tr><th class="l">Squawk 🏆 ${info('Three-stars points (4 / 2 / 1). Tracked from Fall 2024 on.')}</th><th></th></tr>${lead('cup')}</tbody></table>
-      <div class="goons"><table><tbody><tr><th class="l">👊 Goons</th><th>PIM</th></tr>${lead('pim')}</tbody></table></div></div></div>
+    <div class="card home-st"><h2 style="margin-top:0">Division standings ${info(`${esc(cur.name)}, regular season. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h2>
+      ${standingsExt(cur, 'home-st')}</div>
   </div>
-  <h2>Season by season</h2>${seasonsTable('home')}`;
+  <h2>${esc(cur.name)} playoffs</h2>${bracketHtml(cur)}`;
 }
 function milestoneHtml() {
   const ms = C.milestones(IX);
@@ -144,7 +139,47 @@ function shootoutTables(filt) {
   <h2>Goalies</h2>${table('so-gk', [nm, { k: 'gp', h: 'SO games' }, { k: 'w', h: 'SO wins' }, { k: 'saves', h: 'Saves' }, { k: 'ga', h: 'Goals allowed' },
     { k: 'sv', h: 'SV%', f: c => (c.saves + c.ga) ? C.fmt.n3(c.saves / (c.saves + c.ga)) : '–', v: c => (c.saves + c.ga) ? c.saves / (c.saves + c.ga) : null }], filt(so.goalies), { k: 'gp', asc: false })}`;
 }
-const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+// ---------- division standings with extended stats (home page) ----------
+function standingsExt(s, id) {
+  const st = C.seasonStandings(IX.data, s), strk = C.teamStreaks(IX.data, IX.seasons, s.id);
+  const sk = t => strk[t] ? `${strk[t].type}${strk[t].n}${strk[t].open ? '+' : ''}` : '–';
+  const pct = r => r.sf ? r.gfS / r.sf : null;
+  const cols = [
+    { k: 'rk', h: '#', f: r => st.indexOf(r) + 1, v: r => st.indexOf(r) },
+    { k: 'team', h: 'Team', l: 1, f: r => r.team === 'WSQ' ? tchip(r.team) : `<a class="tl" href="#/team/${esc(r.team)}">${tchip(r.team)}</a>`, v: r => tname(r.team) },
+    { k: 'w', h: 'W' }, { k: 'l', h: 'L' }, { k: 't', h: 'T' }, { k: 'otl', h: 'OTL', title: 'Overtime and shootout losses' }, { k: 'pts', h: 'PTS' },
+    { k: 'strk', h: 'STRK', title: 'Streak: wins (W) or losses (L) in a row, newest first, carried over from earlier seasons and including playoffs. An OT or shootout loss counts as a loss; a tie ends a streak (T). + means at least: older games have no dates, so the run may go back further.',
+      f: r => `<span class="strk ${strk[r.team] ? 's' + strk[r.team].type : ''}">${sk(r.team)}</span>`, v: r => strk[r.team] ? (strk[r.team].type === 'W' ? 1 : strk[r.team].type === 'L' ? -1 : 0) * strk[r.team].n : null },
+    { k: 'gf', h: 'GF' }, { k: 'ga', h: 'GA' }, { k: 'diff', h: 'DIFF', f: r => (r.gf - r.ga > 0 ? '+' : '') + (r.gf - r.ga), v: r => r.gf - r.ga },
+    { k: 'shp', h: 'SH%', title: 'Shooting percentage: goals ÷ shots on goal, in games with shot data', f: r => pct(r) == null ? '–' : (pct(r) * 100).toFixed(1), v: pct },
+    { k: 'shutouts', h: 'SO', title: 'Shutouts: games where the opponent scored 0' },
+  ];
+  return table(id, cols, st, null);
+}
+
+// ---------- playoff bracket ----------
+function bracketHtml(s) {
+  const b = C.playoffBracket(IX.data, s);
+  if (!b) return '<p class="muted small">No bracket: the standings for this season don\'t rank eight teams.</p>';
+  const names = ['Quarterfinals', 'Semifinals', 'Final'];
+  const side = (m, t, seed, sc, linked) => {
+    if (!t) return `<div class="bk-t tbd"><span class="bk-seed"></span><span class="bk-name">TBD</span><span class="bk-sc"></span></div>`;
+    const cls = m.winner ? (m.winner === t ? ' win' : ' out') : '';
+    return `<div class="bk-t${cls}"><span class="bk-seed">${seed ?? ''}</span><span class="bk-name">${t === 'WSQ' || linked ? tchip(t) : `<a class="tl" href="#/team/${esc(t)}">${tchip(t)}</a>`}</span><span class="bk-sc">${sc ?? ''}</span></div>`;
+  };
+  const tag = m => m.x?.ot ? `<span class="bk-ot">${m.x.ot}</span>` : '';
+  const matchHtml = m => {
+    const lk = !!m.x?.game;   // the whole match links to the game page, so team names aren't links (no nested links)
+    const inner = `${side(m, m.a, m.seedA, m.x ? m.af : null, lk)}${side(m, m.b, m.seedB, m.x ? m.bf : null, lk)}${tag(m)}`;
+    return `<div class="bk-m${m.x ? ' done' : ''}">${m.x?.game ? `<a class="bk-link" href="#/game/${m.x.game.id}" title="Game page">${inner}</a>` : inner}</div>`;
+  };
+  const champ = b.champion ? `<div class="bk-champ"><div class="bk-trophy">🏆</div>${tchip(b.champion)}<div class="small muted">Stanley Keg</div></div>` : `<div class="bk-champ empty"><div class="bk-trophy">🏆</div><div class="small muted">Stanley Keg</div></div>`;
+  const other = b.other.length ? `<p class="small muted bk-other">Also played: ${b.other.map(x => `${x.game ? glink(x.game, `${esc(tname(x.a))} ${x.af}–${x.bf} ${esc(tname(x.b))}`) : `${esc(tname(x.a))} ${x.af}–${x.bf} ${esc(tname(x.b))}`}${x.championship ? ' (marked as the final)' : ''}`).join(' · ')}</p>` : '';
+  return `${b.projected ? `<p class="small muted bk-note">If the playoffs started today: seeds from the current standings. Results fill in as playoff games are entered.</p>` : ''}
+  <div class="bracket">${b.rounds.map((r, i) => `<div class="bk-col r${i}"><div class="bk-h">${names[i]}</div><div class="bk-ms">${r.map(matchHtml).join('')}${i === 2 ? champ : ''}</div></div>`).join('')}</div>${other}`;
+}
+
+const ordinal = n => n +(['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
 
 function seasonsTable(id) {
   const rows = [...IX.seasons].reverse().map(seasonSummary);
@@ -231,7 +266,8 @@ function pageSeason(id) {
   <h2>Skaters</h2>${table('sk-' + id, skCols, sk, { k: 'pts', asc: false }, { total: tot })}
   <h2>Goalies</h2>${table('gk-' + id, gkCols, gk, { k: 'gp', asc: false })}
   ${gs.length ? `<h2>Games</h2>${table('gm-' + id, gameCols, gs, null)}` : ''}
-  ${st.length ? `<h2>Division standings ${info(live ? 'Worked out from every game in the division: the Squawks\' games from the game log, the rest from the league games entered on the stats page. 2 points for a win, 1 for a tie or an overtime/shootout loss.' : 'Snapshot copied from the season tab.')}</h2>${table('st-' + id, stCols, st, null)}` : ''}
+  ${st.length ? `<div class="st-po"><div><h2>Division standings ${info(live ? 'Worked out from every game in the division: the Squawks\' games from the game log, the rest from the league games entered on the stats page. 2 points for a win, 1 for a tie or an overtime/shootout loss.' : 'Snapshot copied from the season tab.')}</h2>${table('st-' + id, stCols, st, null)}</div>
+  <div><h2>Playoffs</h2>${bracketHtml(s)}</div></div>` : ''}
   ${leadersBlock(s)}
   ${storyBlock(s)}`;
 }

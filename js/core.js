@@ -136,10 +136,10 @@ export function lgWinner(g) { // same coding as the imported sheet: Home, Away, 
 }
 export function computeStandings(data, sid) {
   const rows = {};
-  const row = t => rows[t] ||= { team: t, gp: 0, w: 0, l: 0, t: 0, otl: 0, t_otl: 0, pts: 0, gf: 0, ga: 0, sf: 0, sa: 0, shots: 0 };
+  const row = t => rows[t] ||= { team: t, gp: 0, w: 0, l: 0, t: 0, otl: 0, t_otl: 0, pts: 0, gf: 0, ga: 0, sf: 0, sa: 0, shots: 0, gfS: 0, shutouts: 0 };
   const add = (t, f, a, res, sf, sa) => {
-    const r = row(t); r.gp++; r.gf += f; r.ga += a;
-    if (sf != null && sa != null) { r.sf += sf; r.sa += sa; r.shots++; }
+    const r = row(t); r.gp++; r.gf += f; r.ga += a; if (a === 0) r.shutouts++;   // shutout: the opponent's final score is 0
+    if (sf != null && sa != null) { r.sf += sf; r.sa += sa; r.shots++; r.gfS += f; }   // gfS: goals in games with shot data (for shooting %)
     if (res === 'W') { r.w++; r.pts += 2; } else if (res === 'T') { r.t++; r.t_otl++; r.pts += 1; } else if (res === 'OTL') { r.otl++; r.t_otl++; r.pts += 1; } else r.l++;
   };
   const opp = { W: 'L', L: 'W', T: 'T', OTL: 'W' };
@@ -161,6 +161,96 @@ export function computeStandings(data, sid) {
   return Object.values(rows).sort((a, b) => b.pts - a.pts || b.w - a.w || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.team.localeCompare(b.team));
 }
 export const seasonStandings = (data, s) => s.standings_from_games ? computeStandings(data, s.id) : (s.standings || []);
+
+// ---------- every finished game of a season, both sides ----------
+// { a, b, af, bf, playoff, championship, date, time, decidedBy, game (Squawks game, if any) }.
+// The Squawks' games come from the game log; league_games rows with the Squawks are used only for seasons without one.
+export function seasonGames(data, sid) {
+  const out = [], logged = (data.games || []).some(g => g.season === sid && g.status === 'final');
+  for (const g of data.games || []) {
+    if (g.season !== sid || g.status !== 'final' || !g.opponent || g.gf == null || g.ga == null) continue;
+    const dec = g.gf === g.ga ? (g.result === 'W' ? 'a' : ['L', 'OTL'].includes(g.result) ? 'b' : null) : null;
+    out.push({ a: 'WSQ', b: g.opponent, af: g.gf, bf: g.ga, playoff: !!g.playoff, championship: !!g.championship, date: g.date || null, time: g.time || null, ot: g.ot || null, decidedBy: dec, game: g });
+  }
+  for (const g of data.league_games || []) {
+    if (g.season !== sid || !g.home || !g.away || !lgFinal(g)) continue;
+    if (logged && (g.home === 'WSQ' || g.away === 'WSQ')) continue;
+    const dec = g.home_score === g.away_score ? (/^Home/.test(g.winner || '') ? 'a' : /^Away/.test(g.winner || '') ? 'b' : null) : null;
+    out.push({ a: g.home, b: g.away, af: g.home_score, bf: g.away_score, playoff: !!g.playoff, championship: !!g.championship, date: g.date || null, time: g.time || null, ot: lgOT(g), decidedBy: dec, game: null });
+  }
+  return out;
+}
+const winnerOf = x => x.af > x.bf ? x.a : x.bf > x.af ? x.b : x.decidedBy === 'a' ? x.a : x.decidedBy === 'b' ? x.b : null;
+const resFor = (x, t) => { const f = x.a === t ? x.af : x.bf, a = x.a === t ? x.bf : x.af; return f > a ? 'W' : f < a ? 'L' : 'T'; };
+
+// ---------- playoff bracket ----------
+// Eight teams seeded from the standings: quarterfinals 1v8, 4v5, 2v7, 3v6; the 1v8 winner meets the 4v5 winner and the
+// 2v7 winner meets the 3v6 winner (no reseeding); then the final. Checked against every season F24-S26.
+// Returns null without eight ranked teams. projected: no playoff game entered yet (seeds are "if the playoffs started today").
+export function playoffBracket(data, s) {
+  const st = seasonStandings(data, s); if (st.length < 8) return null;
+  const seeds = st.slice(0, 8).map(r => r.team), seedOf = t => seeds.indexOf(t) + 1 || null;
+  const po = seasonGames(data, s.id).filter(x => x.playoff);
+  const used = new Set();
+  const match = (A, B, round) => {
+    const m = { round, a: A, b: B, seedA: A ? seedOf(A) : null, seedB: B ? seedOf(B) : null, x: null, winner: null };
+    if (A && B) {
+      const x = po.find(y => !used.has(y) && [y.a, y.b].sort().join() === [A, B].sort().join());
+      if (x) { used.add(x); m.x = x; m.winner = winnerOf(x); m.af = x.a === A ? x.af : x.bf; m.bf = x.a === A ? x.bf : x.af; }
+    }
+    return m;
+  };
+  const qf = [[0, 7], [3, 4], [1, 6], [2, 5]].map(([i, j]) => match(seeds[i], seeds[j], 0));
+  const sf = [match(qf[0].winner, qf[1].winner, 1), match(qf[2].winner, qf[3].winner, 1)];
+  const fin = match(sf[0].winner, sf[1].winner, 2);
+  return { seeds, rounds: [qf, sf, [fin]], champion: fin.winner, projected: !po.length, other: po.filter(y => !used.has(y)) };
+}
+
+// ---------- streaks ----------
+// Wins or losses in a row, newest first, carried back across seasons. An OT or shootout loss is a loss; a tie ends a
+// streak and starts T1. Playoff games count. Where the order of earlier games isn't known (league games before F26 have
+// no dates), a block of games is only counted through if every game in it has the same result; otherwise the streak
+// stops there and is marked open ("W4+": at least 4).
+export function teamStreaks(data, seasons, uptoId) {
+  const list = seasons.slice(0, seasons.findIndex(s => s.id === uptoId) + 1).reverse();
+  const units = {};   // team -> [[results...] newest first]; each unit is one game or one block of unknown order
+  const push = (t, u) => (units[t] ||= []).push(u);
+  for (const s of list) {
+    const gs = seasonGames(data, s.id), br = playoffBracket(data, s), st = seasonStandings(data, s);
+    const teams = new Set([...st.map(r => r.team), ...gs.flatMap(x => [x.a, x.b])]);
+    for (const t of teams) {
+      const mine = gs.filter(x => x.a === t || x.b === t);
+      // playoffs, latest round first
+      const po = mine.filter(x => x.playoff);
+      if (br) { for (const r of [2, 1, 0]) for (const m of br.rounds[r]) if (m.x && (m.a === t || m.b === t)) push(t, [resFor(m.x, t)]);
+        const key = x => [x.a, x.b, x.af, x.bf, x.date].join('|'), inBr = new Set(br.rounds.flat().filter(m => m.x).map(m => key(m.x)));
+        const rest = po.filter(x => !inBr.has(key(x))); if (rest.length) push(t, rest.map(x => resFor(x, t))); }
+      else if (po.length) { const ch = po.filter(x => x.championship), rest = po.filter(x => !x.championship);
+        for (const x of ch) push(t, [resFor(x, t)]); if (rest.length) push(t, rest.map(x => resFor(x, t))); }
+      // regular season: dated games one by one, newest first; undated ones as a block
+      // If any are undated, or the standings count games the data doesn't hold ('?'), the season's regular games are one
+      // block of unknown order (dated games against the Squawks can't be placed among undated ones).
+      const reg = mine.filter(x => !x.playoff), row = st.find(r => r.team === t);
+      const regGP = row ? (row.w ?? 0) + (row.l ?? 0) + (row.t_otl ?? ((row.t ?? 0) + (row.otl ?? 0))) : 0;   // snapshot GP includes playoffs
+      const missing = !row ? 0 : row.w != null ? Math.max(0, regGP - reg.length) : (reg.length ? 0 : 2);   // no W/L in the snapshot and no games: unknown
+      if (!missing && reg.every(x => x.date)) for (const x of [...reg].sort((p, q) => (q.date + (q.time || '')).localeCompare(p.date + (p.time || '')))) push(t, [resFor(x, t)]);
+      else { const block = [...reg.map(x => resFor(x, t)), ...Array(missing).fill('?')]; if (block.length) push(t, block); }
+    }
+  }
+  const out = {};
+  for (const [t, us] of Object.entries(units)) {
+    let type = null, n = 0, open = false;
+    for (const u of us) {
+      const same = u.every(r => r === u[0]) && u[0] !== '?';
+      if (type === null) { if (!same) break; type = u[0]; n = u.length; continue; }   // newest result unknown: no streak
+      if (same && u[0] === type) { n += u.length; continue; }
+      open = u.includes(type) || u.includes('?');   // the streak could run on into this block
+      break;
+    }
+    if (type) out[t] = { type, n, open };
+  }
+  return out;
+}
 
 // ---------- league schedule (fetched from the league site by tools/schedule.mjs) ----------
 // A fetched schedule is { season, url, fetched_at, games: [{ id, date, time, home, away, home_name, away_name,

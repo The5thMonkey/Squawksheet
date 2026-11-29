@@ -618,3 +618,37 @@ body{overflow-x:clip}
 /* the page title: a loosely draped gold banner on the wall behind the things on top of the case */
 .tcase>.tc-banner{position:absolute;left:3%;right:3%;bottom:calc(100% - .4rem);z-index:0;pointer-events:none}
 .tc-banner .tb-svg{display:block;width:100%;height:auto}
+
+/* ---------- home standings + playoff bracket ---------- */
+.home-st .tw table{font-size:.8rem}
+.home-st .tw th,.home-st .tw td{padding-left:.35rem;padding-right:.35rem}
+.home-st .team{font-size:.74rem}
+.strk{font-weight:700;font-variant-numeric:tabular-nums}
+.strk.sL{color:var(--red)}
+.st-po{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1.6rem;align-items:start}
+@media (max-width:1100px){.st-po{grid-template-columns:minmax(0,1fr)}}
+.bracket{display:grid;grid-template-columns:repeat(3,minmax(200px,220px));gap:0 1.1rem;overflow-x:auto;padding-bottom:.3rem}
+.bk-col{display:flex;flex-direction:column}
+.bk-h{font-family:var(--head);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
+.bk-ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:.6rem}
+.bk-m{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.25rem .4rem;font-size:.8rem}
+.bk-m.done{border-color:var(--sq-primary)}
+.bk-col:not(.r2) .bk-m::after{content:"";position:absolute;right:-1.1rem;top:50%;width:1.1rem;border-top:2px solid var(--line)}
+.bk-link{display:block;color:inherit;text-decoration:none}
+.bk-link:hover .bk-name .team{outline:2px solid var(--sq-primary)}
+.bk-t{display:grid;grid-template-columns:1.1rem minmax(0,1fr) 1.6rem;align-items:center;gap:.3rem;padding:.12rem 0}
+.bk-t + .bk-t{border-top:1px dashed var(--line)}
+.bk-seed{color:var(--mute);font-size:.7rem;text-align:right;font-variant-numeric:tabular-nums}
+.bk-name{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bk-name .team,.bk-champ .team{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}
+.bk-name .team{font-size:.74rem}
+.bk-sc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bk-t.out{opacity:.5} .bk-t.out .bk-sc{font-weight:400}
+.bk-t.tbd .bk-name{color:var(--mute);font-style:italic}
+.bk-ot{position:absolute;top:-.55rem;right:.4rem;background:var(--sq-black);color:#fff;font-size:.6rem;border-radius:4px;padding:0 .25rem}
+.bk-champ{text-align:center;border:2px solid var(--gold);border-radius:10px;padding:.5rem .4rem;background:#fffaf0}
+.bk-champ.empty{border-style:dashed;background:none}
+.bk-trophy{font-size:1.6rem;line-height:1}
+.bk-note,.bk-other{margin:.2rem 0 .5rem}
+.bk-col.r2 .bk-ms{justify-content:center;gap:1rem}
+.st-po .bracket{grid-template-columns:repeat(3,minmax(150px,180px))}
