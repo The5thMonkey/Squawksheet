@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=8db3dd8dce';
-import * as C from './core.js?v=8db3dd8dce';
+import * as TR from './trophies.js?v=39c4d05b32';
+import * as C from './core.js?v=39c4d05b32';
 
 const $app = document.getElementById('app');
 let IX = null;

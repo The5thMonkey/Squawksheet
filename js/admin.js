@@ -1,5 +1,5 @@
-import * as C from './core.js?v=8db3dd8dce';
-import * as LU from './lineup.js?v=8db3dd8dce';
+import * as C from './core.js?v=39c4d05b32';
+import * as LU from './lineup.js?v=39c4d05b32';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -175,7 +175,7 @@ function gameTab() {
   <h3 style="margin-top:1rem">Notes / recap ${info('Optional. Shown on the game page.')}</h3>
   <textarea data-b="notes">${esc(f.notes || '')}</textarea>
   <div class="msgs" id="g-msgs">${G.msgs || ''}</div>
-  <div class="sticky"><button class="btn pri" id="g-save">Save game</button><button class="btn" id="g-reset">Discard edits</button>${info("Saving checks the game, then keeps it in this browser's working copy until you publish.")}</div>
+  <div class="sticky"><button class="btn pri" id="g-save">Save game</button>${f.status !== 'final' ? `<button class="btn pri" id="g-final" title="Set Status to Final and save">Mark as Final</button>` : ''}<button class="btn" id="g-reset">Discard edits</button>${info("Saving checks the game, then keeps it in this browser's working copy until you publish.")}</div>
   </div>
   ${leagueNight(f)}`;
 }
@@ -326,6 +326,10 @@ document.addEventListener('click', e => {
     DATA.games = DATA.games.filter(g => g.id !== G.id); reindex(); G.f = null; G.id = null; G.msgs = '<p class="ok">Game deleted.</p>'; render();
   }
   else if (t.id === 'g-save') saveGame();
+  else if (t.id === 'g-final') {   // Status → Final, then save; if the game isn't complete yet, it stays Scheduled
+    const prev = f.status; f.status = 'final';
+    if (!saveGame()) { f.status = prev; G.msgs = `<p class="err">Not marked Final yet:</p>` + (G.msgs || ''); render(); }
+  }
 });
 function saveGame() {
   const g = gameFromForm();
@@ -337,17 +341,17 @@ function saveGame() {
     if (!g.roster.length && !g.forfeit) pre.push('Add the lineup.');
   }
   if (g.lineup && g.lineup.g.length > 1 && !g.goalie) pre.push('Pick the goalie of record.');
-  if (pre.length) { G.msgs = pre.map(m => `<p class="err">✕ ${esc(m)}</p>`).join(''); return render(); }
+  if (pre.length) { G.msgs = pre.map(m => `<p class="err">✕ ${esc(m)}</p>`).join(''); render(); return false; }
   const trial = clone(DATA);
   const i = trial.games.findIndex(x => x.id === g.id);
   if (i >= 0) trial.games[i] = g; else trial.games.push(g);
   const v = C.validate(trial);
   const mine = m => m.startsWith(g.id + ' ') || m.startsWith(g.id + ':');
   const errs = v.errs.filter(mine), warns = v.warns.filter(mine);
-  if (errs.length) { G.msgs = errs.map(m => `<p class="err">✕ ${esc(m)}</p>`).join('') + warns.map(m => `<p class="warn">⚠ ${esc(m)}</p>`).join(''); return render(); }
+  if (errs.length) { G.msgs = errs.map(m => `<p class="err">✕ ${esc(m)}</p>`).join('') + warns.map(m => `<p class="warn">⚠ ${esc(m)}</p>`).join(''); render(); return false; }
   DATA = trial; reindex(); G.id = g.id; G.f = clone(g);
-  G.msgs = `<p class="ok">✓ Saved to the working copy.</p>` + warns.map(m => `<p class="warn">⚠ ${esc(m)}</p>`).join('');
-  render();
+  G.msgs = `<p class="ok">✓ Saved to the working copy${g.status === 'final' ? ' as Final' : ''}.</p>` + warns.map(m => `<p class="warn">⚠ ${esc(m)}</p>`).join('');
+  render(); return true;
 }
 
 // =====================================================================
