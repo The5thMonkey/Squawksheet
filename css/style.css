@@ -625,8 +625,7 @@ body{overflow-x:clip}
 .home-st .team{font-size:.74rem}
 .strk{font-weight:700;font-variant-numeric:tabular-nums}
 .strk.sL{color:var(--red)}
-.st-po{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1.6rem;align-items:start}
-@media (max-width:1100px){.st-po{grid-template-columns:minmax(0,1fr)}}
+.st-po{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .bracket{display:grid;grid-template-columns:repeat(3,minmax(200px,220px)) minmax(150px,170px);gap:0 1.1rem;overflow-x:auto;padding-bottom:.3rem}
 .bk-col{display:flex;flex-direction:column}
 .bk-h{font-family:var(--head);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
@@ -651,5 +650,4 @@ body{overflow-x:clip}
 .bk-champ.empty{border-style:dashed;background:none}
 .bk-trophy{font-size:1.6rem;line-height:1}
 .bk-note,.bk-other{margin:.2rem 0 .5rem}
-.st-po .bracket{grid-template-columns:repeat(3,minmax(140px,165px)) minmax(110px,125px)}
 .bk-champ .team{white-space:normal;overflow:visible}
