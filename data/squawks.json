@@ -15082,7 +15082,7 @@
      "pim": 3
     }
    ],
-   "shots_for": 41,
+   "shots_for": 40,
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
@@ -21274,7 +21274,7 @@
    "away": "CHF",
    "home_score": 3,
    "away_score": 5,
-   "home_shots": 41,
+   "home_shots": 40,
    "away_shots": 22,
    "winner": "Away",
    "playoff": false,
