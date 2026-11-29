@@ -1,4 +1,5 @@
-import * as C from './core.js?v=522cee18c9';
+import * as C from './core.js?v=40f23daf41';
+import * as LU from './lineup.js?v=40f23daf41';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -20,6 +21,9 @@ function updateStatus(msg) {
     ? `<b>You have unpublished changes.</b> They're kept in this browser. Go to <a href="#" data-goto="export">Save &amp; publish</a> when you're done.`
     : `Data loaded: ${DATA.games.filter(C.final).length} logged games, ${DATA.players.length} players. Changes stay in this browser until you publish them.`);
 }
+// Number boxes are plain text boxes (no up/down arrows, no scroll-wheel changes); keep only digits.
+// Registered on window in the capture phase so it runs before the handlers that read the value.
+window.addEventListener('input', e => { const t = e.target; if (t.dataset?.digits === undefined) return; const v = t.value.replace(/\D/g, ''); if (v !== t.value) t.value = v; }, true);
 document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); switchTab(g.dataset.goto); } });
 
 // ---------- boot ----------
@@ -131,15 +135,18 @@ function gameTab() {
   </div>
   <div class="row">
     <label>Status<select data-b="status"><option value="scheduled" ${f.status !== 'final' ? 'selected' : ''}>Scheduled</option><option value="final" ${f.status === 'final' ? 'selected' : ''}>Final</option></select></label>
-    <label>Squawks goals<input type="number" min="0" style="width:5rem" data-b="gf" data-num value="${f.gf ?? ''}"></label>
-    <label>Opponent goals<input type="number" min="0" style="width:5rem" data-b="ga" data-num value="${f.ga ?? ''}"></label>
+    <label>Squawks goals<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-b="gf" data-num value="${f.gf ?? ''}"></label>
+    <label>Opponent goals<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-b="ga" data-num value="${f.ga ?? ''}"></label>
     <label>Decided in<select data-b="ot"><option value="">Regulation</option><option value="OT" ${f.ot === 'OT' ? 'selected' : ''}>Overtime</option><option value="SO" ${f.ot === 'SO' ? 'selected' : ''}>Shootout</option></select></label>
     <label>Result<select data-b="result"><option value="">${autoRes ? 'Auto: ' + autoRes : '—'}</option>${['W', 'L', 'T', 'OTL'].map(r => `<option ${f.result === r && f._manualResult ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
-    <label title="Goals scored into our empty net. They don't count against the goalie.">Empty-net GA<input type="number" min="0" style="width:5rem" data-b="en_against" data-num value="${f.en_against ?? ''}"></label>
-    <label>Shots for<input type="number" min="0" style="width:5rem" data-b="shots_for" data-num value="${f.shots_for ?? ''}"></label>
-    <label>Shots against<input type="number" min="0" style="width:5rem" data-b="shots_against" data-num value="${f.shots_against ?? ''}"></label>
+    <label title="Goals scored into our empty net. They don't count against the goalie.">Empty-net GA<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-b="en_against" data-num value="${f.en_against ?? ''}"></label>
+    <label>Shots for<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-b="shots_for" data-num value="${f.shots_for ?? ''}"></label>
+    <label>Shots against<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-b="shots_against" data-num value="${f.shots_against ?? ''}"></label>
   </div>
   <h3 style="margin-top:1rem">Lineup ${info('Put each player in their spot. Leave any slot blank. Everyone in the lineup is counted as having played.')}</h3>
+  <div class="row lu-pdf"><label class="btn" style="cursor:pointer">Quick fill from BenchApp PDF…<input type="file" id="g-lupdf" accept="application/pdf,.pdf" hidden></label>
+    ${info('On BenchApp, open the game\'s lineup, print it and choose <b>Save as PDF</b>. Pick that file here and the lines are filled in for the matching game (same date and opponent). Check the lines, then save the game as usual.')}
+    ${G.lumsg ? `<span class="small">${G.lumsg}</span>` : ''}</div>
   ${f.lineup ? lineBuilder(f, s) : `<div class="lb-legacy">Lines weren't recorded for this game. Who played: ${f.roster.filter(p => p !== f.goalie).map(p => esc(pname(p))).join(', ') || 'nobody listed'}${f.goalie ? ` · Goalie: ${esc(pname(f.goalie))}` : ''}.
     <br><button class="btn" id="g-buildlu" style="margin-top:.5rem">Build lines for this game</button> <span class="small muted">Once you place players, the lines replace this list.</span></div>`}
   <div class="row">
@@ -161,8 +168,8 @@ function gameTab() {
   ${f.ot === 'SO' ? shootoutForm(f, popts) : ''}
   <h3 style="margin-top:1rem">Penalties</h3>
   ${f.penalties.map((p, i) => `<div class="penrow"><select data-pen="${i}" data-k="player">${popts(p.player, f.roster)}</select>
-    <input type="number" min="0" data-pen="${i}" data-k="count" value="${p.count}" title="Penalties">
-    <input type="number" min="0" data-pen="${i}" data-k="pim" value="${p.pim}" title="Minutes">
+    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits data-pen="${i}" data-k="count" value="${p.count}" title="Penalties">
+    <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits data-pen="${i}" data-k="pim" value="${p.pim}" title="Minutes">
     <button class="x" data-delpen="${i}">✕</button></div>`).join('')}
   <button class="btn" id="g-addpen">+ Penalty</button>
   <h3 style="margin-top:1rem">Notes / recap ${info('Optional. Shown on the game page.')}</h3>
@@ -190,8 +197,8 @@ function shootoutForm(f, popts) {
   const gcand = [...new Set([f.goalie, ...DATA.players.filter(p => p.goalie).map(p => p.id)].filter(Boolean))];
   return `<h3 style="margin-top:1rem">Shootout ${info('Kept separate: shootout goals, saves and goals allowed never count toward regular stats or team totals. Shootout goals are not added to the Goals list above. Add a miss for every one of our shooters who didn\'t score, so shooting percentages are right.')}</h3>
   <div class="row"><label>Our goalie<select data-so="goalie"><option value="">—</option>${gcand.map(p => `<option value="${p}" ${p === so.goalie ? 'selected' : ''}>${esc(pname(p))}</option>`).join('')}</select></label>
-    <label>Saves<input type="number" min="0" style="width:5rem" data-so="saves" value="${so.saves ?? ''}"></label>
-    <label>Goals allowed<input type="number" min="0" style="width:5rem" data-so="ga" value="${so.ga ?? ''}"></label></div>
+    <label>Saves<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-so="saves" value="${so.saves ?? ''}"></label>
+    <label>Goals allowed<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-so="ga" value="${so.ga ?? ''}"></label></div>
   <div class="row">${(so.goals || []).map((p, i) => `<label>Shootout goal ${i + 1}<select data-sog="${i}">${popts(p)}</select></label> <button class="x" data-delsog="${i}">✕</button>`).join('')}
     <button class="btn" id="g-addsog">+ Shootout goal</button></div>
   <div class="row">${(so.misses || []).map((p, i) => `<label>Shootout miss ${i + 1}<select data-som="${i}">${popts(p)}</select></label> <button class="x" data-delsom="${i}">✕</button>`).join('')}
@@ -235,8 +242,8 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   if (TAB !== 'game' || !G.f) return;
   const t = e.target; const f = G.f;
-  if (t.id === 'g-season') { if (!leaveOK()) { t.value = G.season; return; } G.season = t.value; G.f = null; G.id = null; G.msgs = null; return render(); }
-  if (t.id === 'g-pick') { if (!leaveOK()) { t.value = G.id || ''; return; } G.id = t.value || null; G.f = G.id ? loadGame(G.id) : newGame(G.season); G.msgs = null; return render(); }
+  if (t.id === 'g-season') { if (!leaveOK()) { t.value = G.season; return; } G.season = t.value; G.f = null; G.id = null; G.msgs = null; G.lumsg = null; return render(); }
+  if (t.id === 'g-pick') { if (!leaveOK()) { t.value = G.id || ''; return; } G.id = t.value || null; G.f = G.id ? loadGame(G.id) : newGame(G.season); G.msgs = null; G.lumsg = null; return render(); }
   if (t.id === 'g-addp' && t.value) { if (f.lineup) (f._extra ||= []).push(t.value); else f.roster.push(t.value); return render(); }
   if (t.dataset.lu) { const [k, r, c] = t.dataset.lu.split(':'); if (k === 'g') f.lineup.g[+r] = t.value || null; else f.lineup[k][+r][+c] = t.value || null; syncRoster(f); return render(); }
   if (t.dataset.b) {
@@ -259,6 +266,39 @@ document.addEventListener('change', e => {
   if (t.dataset.som !== undefined) { f.shootout.misses[+t.dataset.som] = t.value || null; return; }
   if (t.dataset.pen !== undefined && t.tagName === 'SELECT') { f.penalties[+t.dataset.pen].player = t.value || null; return; }
 });
+// ---------- quick fill from a BenchApp lineup PDF ----------
+document.addEventListener('change', async e => {
+  if (TAB !== 'game' || e.target.id !== 'g-lupdf') return;
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  G.lumsg = 'Reading the PDF…'; render();
+  let parsed, hint;
+  try { parsed = LU.parseLineup(await LU.pdfItems(file)); hint = LU.gameHint(DATA, parsed); }
+  catch (err) { G.lumsg = `<span style="color:var(--red)">Couldn't read that PDF: ${esc(err.message || err)}</span>`; return render(); }
+  const md = d => d ? d.slice(5) : '', want = hint.month ? `${String(hint.month).padStart(2, '0')}-${String(hint.day).padStart(2, '0')}` : null;
+  const what = `${hint.opponentName ? 'vs ' + esc(hint.opponentName) : 'unknown opponent'}${want ? ', ' + esc(`${hint.month}/${hint.day}`) : ''}`;
+  // Find the game it's for in this season: same month/day, and the same opponent if the header names a known team.
+  const cands = (IX.gamesBySeason[G.season] || []).filter(g => want && md(g.date) === want && (!hint.opponent || g.opponent === hint.opponent));
+  const notes = [];
+  if (cands.length === 1 && cands[0].id !== G.id) {
+    if (!leaveOK()) { G.lumsg = 'Not filled: you kept the edits to this game.'; return render(); }
+    G.id = cands[0].id; G.f = loadGame(G.id); G.msgs = null; G.lumsg = null;
+  } else if (cands.length !== 1) notes.push(`No single ${esc(IX.seasonById[G.season]?.name || G.season)} game matches the PDF (${what}), so the lines went into the game shown here. Check it's the right one.`);
+  const f = G.f, s = IX.seasonById[f.season];
+  if (cands.length !== 1 && hint.opponent && f.opponent && hint.opponent !== f.opponent) notes.push(`The PDF is for a game ${what}, but this game is vs ${esc(DATA.teams[f.opponent])}.`);
+  const r = LU.toLineup(DATA, s, parsed);
+  if (f.status === 'final' && C.lineupPlayers(f.lineup).length && !confirm('This game already has lines. Replace them with the PDF\'s lines?')) { G.lumsg = 'Not filled.'; return render(); }
+  f.lineup = r.lineup; f._legacyRoster = []; f._legacyGoalie = null;
+  const onRoster = new Set((s.roster || []).map(x => x.player));
+  for (const p of C.lineupPlayers(f.lineup)) if (!onRoster.has(p) && !(f._extra || []).includes(p)) (f._extra ||= []).push(p);
+  f._recPicked = false; syncRoster(f);
+  const n = C.lineupPlayers(f.lineup).length;
+  G.lumsg = `<span style="color:var(--green)">✓ ${n} player${n === 1 ? '' : 's'} placed from the PDF (${what}).</span> Check the lines, then <b>Save game</b>.`
+    + (r.missing.length ? `<br><span style="color:var(--red)">Not matched to a player, left blank: ${r.missing.map(esc).join(', ')}. Add them on the Players tab, or pick them by hand.</span>` : '')
+    + (r.dupes.length ? `<br><span style="color:var(--red)">Listed twice in the PDF: ${r.dupes.map(p => esc(pname(p))).join(', ')}.</span>` : '')
+    + (f.lineup.g.filter(Boolean).length > 1 ? '<br>Two goalies listed: pick the goalie of record below.' : '')
+    + notes.map(x => `<br>⚠ ${x}`).join('');
+  render();
+});
 function leaveOK() {
   if (!G.f) return true;
   const base = G.id ? (() => { const b = loadGame(G.id); delete b._new; return b; })() : null;
@@ -280,7 +320,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'g-addpen') { f.penalties.push({ player: null, count: 1, pim: 3 }); render(); }
   else if (t.dataset.delpen !== undefined) { f.penalties.splice(+t.dataset.delpen, 1); render(); }
   else if (t.id === 'g-clearun') { e.preventDefault(); if (confirm('Remove the unpaired assists from this game?')) { f.assists_unpaired = []; render(); } }
-  else if (t.id === 'g-reset') { G.f = G.id ? loadGame(G.id) : newGame(G.season); G.msgs = null; render(); }
+  else if (t.id === 'g-reset') { G.f = G.id ? loadGame(G.id) : newGame(G.season); G.msgs = null; G.lumsg = null; render(); }
   else if (t.id === 'g-del') {
     if (!confirm('Delete this game from the working copy?')) return;
     DATA.games = DATA.games.filter(g => g.id !== G.id); reindex(); G.f = null; G.id = null; G.msgs = '<p class="ok">Game deleted.</p>'; render();
@@ -327,7 +367,7 @@ function awardsForm(s) {
   const lead = st[0]?.gp ? st[0].team : null;
   const person = (k, label, unit) => `<div class="aw-person"><div class="aw-lab">${label}</div>
     <label>Player<input data-a="${k}.name" list="aw-names" value="${esc(a[k]?.name || '')}"></label>
-    <label>${unit}<input type="number" min="0" style="width:5rem" data-a="${k}.value" value="${a[k]?.value ?? ''}"></label>
+    <label>${unit}<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-a="${k}.value" value="${a[k]?.value ?? ''}"></label>
     <label>Team${teams(k + '.team', a[k]?.team)}</label></div>`;
   return `${head}
   <div class="row aw-row">
@@ -350,7 +390,7 @@ function seasonTab() {
   ${S.msg ? `<p class="small" style="color:var(--green)">${S.msg}</p>` : ''}
   <h2>${esc(s.name)}</h2>
   <div class="row">
-    <label>Final place<input type="number" min="1" style="width:5rem" data-s="place" value="${C.place(s) ?? ''}"></label>
+    <label>Final place<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-s="place" value="${C.place(s) ?? ''}"></label>
     <label style="flex:1;min-width:260px">Result text (e.g. "Championship: 2-3 OT Apuckalypse Meow")<input data-s="result" value="${esc(s.result || '')}"></label>
   </div>
   <div class="row"><label style="flex:1">Story title<input data-s="story_title" value="${esc(s.story_title || '')}"></label></div>
@@ -477,7 +517,14 @@ const siteGame = (sid, g) => { const sc = SCHED[sid]; if (!sc) return null;
 // the league site's score, oriented to this game's home/away
 function siteFor(sid, g) {
   const x = siteGame(sid, g); if (!x || x.status !== 'final' || x.home_score == null) return null;
-  const same = x.home === g.home; return { home_score: same ? x.home_score : x.away_score, away_score: same ? x.away_score : x.home_score, ot: x.decided };
+  const same = x.home === g.home, hs = x.home_shots ?? null, as = x.away_shots ?? null;
+  return { home_score: same ? x.home_score : x.away_score, away_score: same ? x.away_score : x.home_score, ot: x.decided,
+    home_shots: same ? hs : as, away_shots: same ? as : hs, shots: hs != null && as != null };
+}
+// what "use" would fill in: the score (game not entered yet) and/or the shots (none entered yet)
+const fillsScore = (g, x) => !!x && !C.lgFinal(g);
+const fillsShots = (g, x) => !!x?.shots && g.home_shots == null && g.away_shots == null;
+const canFill = (sid, g) => { const x = siteFor(sid, g); return fillsScore(g, x) || fillsShots(g, x);
 }
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dayLabel = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }) : 'No date';
@@ -489,17 +536,19 @@ function lgGroups(sid) {
   return keys.map(d => ({ date: d || null, rows: by[d].sort((a, b) => (a.g.time || '99').localeCompare(b.g.time || '99') || a.i - b.i) }));
 }
 function lgTable(sid, groups, sched, showHeads = true) {
-  const num = (i, k, v) => `<input type="number" min="0" style="width:4rem" data-lg="${i}" data-k="${k}" value="${v ?? ''}">`;
+  const num = (i, k, v) => `<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:4rem" data-lg="${i}" data-k="${k}" value="${v ?? ''}">`;
   const today = todayISO();
   const body = groups.map(({ date, rows }) => {
-    const need = rows.filter(r => needsResult(r.g)), fillable = need.filter(r => siteFor(sid, r.g));
+    const need = rows.filter(r => needsResult(r.g)), fillable = rows.filter(r => canFill(sid, r.g));
     const state = !date ? 'nodate' : need.length ? 'need' : date > today ? 'upcoming' : 'done';
     const label = { need: `${need.length} need${need.length === 1 ? 's' : ''} results`, upcoming: 'upcoming', done: 'all results in', nodate: 'no date' }[state];
     const head = showHeads ? `<tr class="lg-day ${state}" id="lgday-${date || 'none'}"><td colspan="11"><b>${esc(dayLabel(date))}</b> <span class="lg-state">${label}</span>
       ${fillable.length ? ` <button class="btn" data-lguseday="${date}">Fill ${fillable.length} from league site</button>` : ''}</td></tr>` : '';
     return head + rows.map(({ g, i }) => {
-      const site = siteFor(sid, g), siteTxt = site ? `${site.home_score}–${site.away_score}${site.ot ? ' ' + site.ot : ''}` : '';
-      const differs = site && C.lgFinal(g) && (site.home_score !== g.home_score || site.away_score !== g.away_score);
+      const site = siteFor(sid, g), siteTxt = site ? `${site.home_score}–${site.away_score}${site.ot ? ' ' + site.ot : ''}${site.shots ? ` · shots ${site.home_shots}–${site.away_shots}` : ''}` : '';
+      const differs = site && C.lgFinal(g) && (site.home_score !== g.home_score || site.away_score !== g.away_score
+        || (site.shots && g.home_shots != null && (site.home_shots !== g.home_shots || site.away_shots !== g.away_shots)));
+      const use = fillsScore(g, site) || fillsShots(g, site);
       return `<tr class="${needsResult(g) ? 'lg-need' : ''}">
       <td class="small muted">${g.time ? C.fmt.time(g.time) : ''}</td>
       <td class="l"><select data-lg="${i}" data-k="home">${lgTeamOpts(sid, g.home)}</select></td>
@@ -508,7 +557,7 @@ function lgTable(sid, groups, sched, showHeads = true) {
       <td>${num(i, 'home_score', g.home_score)}</td><td>${num(i, 'away_score', g.away_score)}</td><td>${num(i, 'home_shots', g.home_shots)}</td><td>${num(i, 'away_shots', g.away_shots)}</td>
       <td><input type="checkbox" data-lg="${i}" data-k="playoff" ${g.playoff ? 'checked' : ''} title="Playoff games don't count in the standings"></td>
       <td class="l small">${g.home && g.home === g.away ? '<span style="color:var(--red)">same team twice</span>' : lgResult(g)}
-        ${site ? `<div class="lg-site${differs ? ' differs' : ''}">League site: ${siteTxt}${!C.lgFinal(g) ? ` <button class="linkbtn" data-lguse="${i}">use</button>` : differs ? ' (differs)' : ''}</div>` : ''}</td>
+        ${site ? `<div class="lg-site${differs ? ' differs' : ''}">League site: ${siteTxt}${use ? ` <button class="linkbtn" data-lguse="${i}">use${!fillsScore(g, site) ? ' shots' : ''}</button>` : ''}${differs ? ' (differs)' : ''}</div>` : ''}</td>
       <td><button class="x" data-dellg="${i}" title="Delete game">✕</button></td></tr>`;
     }).join('');
   }).join('');
@@ -525,7 +574,7 @@ function syncBox(s) {
     ${sc ? ` · fetched ${ago < 1 ? 'within the hour' : ago < 48 ? ago + ' h ago' : Math.round(ago / 24) + ' days ago'} · ${sc.games.length} games on ${sc.days.length} days` : SCHED_LOADING.has(s.id) ? ' · loading…' : err ? ` · <span style="color:var(--red)">couldn't load (${esc(err)})</span>` : ''}
     ${unknownTeams(s.id).length ? `<br><span style="color:var(--red)">Teams on the league site that aren't in the data yet: ${unknownTeams(s.id).map(n => `${esc(n)} <button class="linkbtn" data-tnew="${esc(n)}">add team</button>`).join(', ')}. Their games are skipped until they're added.</span>` : ''}</div>
     ${sc ? `<button class="btn pri" id="l-sync">Sync schedule</button>` : `<button class="btn" id="l-reload">Try again</button>`}
-    ${info('A GitHub job reads the league site every morning (and right after you publish a new schedule link). <b>Sync schedule</b> adds any games that are missing and fills in dates, times and home/away. It never changes a score: the league site’s results show next to each game, and you choose whether to use them.')}</div>
+    ${info('A GitHub job reads the league site every morning (and right after you publish a new schedule link). <b>Sync schedule</b> adds any games that are missing and fills in dates, times and home/away. It never changes a score: the league site’s results and shots on goal show next to each game, and you choose whether to use them. Shots are filled only into games that have none yet.')}</div>
     ${L.report ? `<div class="lg-report">${L.report}</div>` : ''}`;
 }
 function leagueTab() {
@@ -561,8 +610,10 @@ document.addEventListener('change', e => {
   g.winner = C.lgWinner(g); reindex(); render();
 });
 function useSite(i) {
-  const g = DATA.league_games[i], x = siteFor(g.season, g); if (!x || C.lgFinal(g)) return false;
-  g.home_score = x.home_score; g.away_score = x.away_score; g.ot = x.ot || null; g.winner = C.lgWinner(g); return true;
+  const g = DATA.league_games[i], x = siteFor(g.season, g), sc = fillsScore(g, x), sh = fillsShots(g, x);
+  if (sc) { g.home_score = x.home_score; g.away_score = x.away_score; g.ot = x.ot || null; g.winner = C.lgWinner(g); }
+  if (sh) { g.home_shots = x.home_shots; g.away_shots = x.away_shots; }
+  return sc || sh;
 }
 document.addEventListener('click', e => {
   const t = e.target; if (TAB !== 'league' && TAB !== 'game') return;

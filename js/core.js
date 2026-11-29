@@ -65,6 +65,10 @@ export const lineupPlayers = lu => lu ? [...(lu.g || []), ...(lu.f || []).flat()
 // a goalie who dressed but isn't the goalie of record: no skater or goalie stats for that game
 export const isBackupGoalie = (g, p) => p !== g.goalie && !!g.lineup && (g.lineup.g || []).includes(p);
 
+// Goals charged to the goalie of record. Empty-net goals don't count, and neither does the
+// shootout-winning goal that the league adds to the loser's final score (shootouts are tracked apart).
+export const shootoutLoss = g => g.ot === 'SO' && g.gf != null && g.ga != null && g.gf < g.ga;
+export const goalieGA = g => Math.max(0, (g.ga ?? 0) - (g.en_against ?? 0) - (shootoutLoss(g) ? 1 : 0));
 export function goalieSeasonLine(ix, season, pid) {
   const s = season;
   const entry = (s.roster || []).find(e => e.player === pid && e.pos === 'G');
@@ -81,7 +85,7 @@ export function goalieSeasonLine(ix, season, pid) {
     if (g.goalie !== pid) continue;
     line.gp++;
     const r = g.result; if (r === 'W') line.w++; else if (r === 'L') line.l++; else if (r === 'T') line.t++; else if (r === 'OTL') line.otl++;
-    const gaG = (g.ga ?? 0) - (g.en_against ?? 0); line.ga += gaG; if (gaG === 0) line.so++;  // empty-net goals don't count against the goalie
+    const gaG = goalieGA(g); line.ga += gaG; if (gaG === 0 && !shootoutLoss(g)) line.so++;  // only the shootout winner gets the shutout
     if (g.shots_against != null) { line.sa += g.shots_against; line.saGames++; line.gaS += gaG; }
     line.a += count(gameAssists(g), pid); line.g += g.goals.filter(x => x.scorer === pid).length;
   }
@@ -268,7 +272,7 @@ export function validate(data) {
       if (g.result === 'OTL' && !g.ot) warns.push(`${w}: OTL without OT/SO marked`);
       if (!g.forfeit && g.goals.length !== g.gf && !(g.ot === 'SO' && g.goals.length === g.gf - 1)) warns.push(`${w}: ${g.goals.length} goals logged but score says ${g.gf}`);
     }
-    if (g.en_against != null && (!Number.isInteger(g.en_against) || g.en_against < 0 || g.en_against > g.ga)) errs.push(`${w}: empty-net goals against must be between 0 and ${g.ga}`);
+    { const enMax = g.ga - (shootoutLoss(g) ? 1 : 0); if (g.en_against != null && (!Number.isInteger(g.en_against) || g.en_against < 0 || g.en_against > enMax)) errs.push(`${w}: empty-net goals against must be between 0 and ${enMax}`); }
     for (const p of g.roster || []) if (!P.has(p)) errs.push(`${w}: roster has unknown player "${p}"`);
     if (g.goalie && !P.has(g.goalie)) errs.push(`${w}: unknown goalie "${g.goalie}"`);
     const junk = Object.keys(g).filter(k => k.startsWith('_')); if (junk.length) errs.push(`${w}: has working fields that shouldn't be saved (${junk.join(', ')})`);

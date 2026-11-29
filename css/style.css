@@ -270,7 +270,7 @@ tr.lg-need td{background:#fffaf0}
 .lg-needs{background:#fff4de;border:1px solid #ecd9a6;border-radius:8px;padding:.45rem .8rem;font-size:.9rem}
 .lg-day td{text-align:left!important}
 .lg-table select{max-width:10.8rem}
-.lg-table input[type=number]{width:3.4rem!important}
+.lg-table input[data-digits]{width:3.4rem!important}
 .lg-table td:first-child{white-space:nowrap}
 /* delayed hover tips: abbreviated column headers and other short labels */
 .has-tip:not(th){position:relative}

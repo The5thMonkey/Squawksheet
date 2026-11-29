@@ -42,10 +42,53 @@ export function parseDay(html, date) {
       id, date, time: to24((cells[5].match(/<span>([^<]+)<\/span>/) || [])[1]),
       away: byName[norm(away_name)] || null, home: byName[norm(home_name)] || null, away_name, home_name,
       status: final ? 'final' : 'scheduled', decided: /\/OT/i.test(alt) ? 'OT' : /\/SO/i.test(alt) ? 'SO' : null,
-      away_score: final ? score(cells[1]) : null, home_score: final ? score(cells[3]) : null, status_text: alt || null,
+      away_score: final ? score(cells[1]) : null, home_score: final ? score(cells[3]) : null, home_shots: null, away_shots: null, status_text: alt || null,
     });
   }
   return games;
+}
+
+// ---------- shots on goal, from each finished game's page ----------
+// The game page (/game/show/<id>) has a box-score table headed SHOTS | 1 | 2 | 3 | OT1 | T with one row per team.
+const strip = h => decode(h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+export function parseShots(html) {
+  for (const t of html.match(/<table[\s\S]*?<\/table>/gi) || []) {
+    const rows = (t.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => [...r.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(m => strip(m[1])));
+    let hi = rows.findIndex(r => /^shots$/i.test(r[0] || ''));
+    if (hi < 0 && /<caption[^>]*>\s*shots\s*<\/caption>/i.test(t)) hi = rows.findIndex(r => r.some(c => /^(t|tot|total)$/i.test(c)));
+    if (hi < 0) continue;
+    const ti = rows[hi].findIndex((c, i) => i > 0 && /^(t|tot|total)$/i.test(c));
+    const out = rows.slice(hi + 1).filter(r => r[0] && /^\d+$/.test(r[ti >= 0 ? ti : r.length - 1] || '')).map(r => ({ name: r[0], shots: +r[ti >= 0 ? ti : r.length - 1] }));
+    if (out.length === 2) return out;
+  }
+  // fallback: plain text "SHOTS 1 2 3 OT1 T TeamA 9 15 10 0 34 TeamB 10 7 10 0 27"
+  const txt = strip(html), m = txt.match(/\bSHOTS((?:\s+(?:\d|OT\d?|SO))+)\s+T\b\s+(.+?)((?:\s+\d+)+)\s+(.+?)((?:\s+\d+)+)(?=\s|$)/i);
+  if (m) {
+    const n = m[1].trim().split(/\s+/).length + 1, a = m[3].trim().split(/\s+/), b = m[5].trim().split(/\s+/);
+    if (a.length >= n && b.length >= n) return [{ name: m[2].trim(), shots: +a[n - 1] }, { name: m[4].trim(), shots: +b[n - 1] }];
+  }
+  return null;
+}
+async function previous(sid) {
+  const repo = process.env.GITHUB_REPOSITORY; if (!repo) return {};
+  try { const r = await fetch(`https://raw.githubusercontent.com/${repo}/league-schedule/${sid}.json`); if (!r.ok) return {};
+    return Object.fromEntries(((await r.json()).games || []).filter(g => g.home_shots != null && g.away_shots != null).map(g => [g.id, g])); } catch { return {}; }
+}
+async function addShots(origin, sub, games, sid) {
+  const prev = await previous(sid); let fetched = 0, found = 0, failed = 0;
+  for (const g of games) {
+    if (g.status !== 'final') continue;
+    const p = prev[g.id];
+    if (p && p.home_score === g.home_score && p.away_score === g.away_score) { g.home_shots = p.home_shots; g.away_shots = p.away_shots; found++; continue; }
+    try {
+      const sh = parseShots(await get(`${origin}/game/show/${g.id}${sub ? `?subseason=${sub}` : ''}`)); fetched++;
+      await sleep(400);
+      if (!sh) continue;
+      const h = sh.find(x => norm(x.name) === norm(g.home_name)), a = sh.find(x => norm(x.name) === norm(g.away_name));
+      if (h && a && h !== a) { g.home_shots = h.shots; g.away_shots = a.shots; found++; }
+    } catch (e) { failed++; console.error(`  shots for game ${g.id}: ${e.message}`); }
+  }
+  console.log(`${sid}: shots for ${found} of ${games.filter(g => g.status === 'final').length} finished games (${fetched} game pages read${failed ? `, ${failed} failed` : ''})`);
 }
 
 async function season(s) {
@@ -64,6 +107,7 @@ async function season(s) {
     await sleep(400);   // be polite to the league site
   }
   games.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  await addShots(u.origin, sub, games, s.id);
   const unknown = [...new Set(games.flatMap(g => [!g.away && g.away_name, !g.home && g.home_name]).filter(Boolean))];
   console.log(`${s.id}: ${dates.length} days, ${games.length} games, ${games.filter(g => g.status === 'final').length} with results${unknown.length ? `; unknown teams: ${unknown.join(', ')}` : ''}`);
   return { season: s.id, url: s.schedule_url, fetched_at: new Date().toISOString(), days: dates, games, unknown_teams: unknown };

@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=522cee18c9';
-import * as C from './core.js?v=522cee18c9';
+import * as TR from './trophies.js?v=40f23daf41';
+import * as C from './core.js?v=40f23daf41';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -599,7 +599,7 @@ function pageTeam(code) {
   for (const g of fg) {
     const as = C.gameAssists(g);
     for (const p of g.roster) {
-      if (p === g.goalie) { const x = gk[p] ||= { pid: p, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0 }; x.gp++; x[{ W: 'w', L: 'l', T: 't', OTL: 'otl' }[g.result]]++; x.ga += g.ga; if (g.ga === 0) x.so++; continue; }
+      if (p === g.goalie) { const x = gk[p] ||= { pid: p, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0 }; x.gp++; x[{ W: 'w', L: 'l', T: 't', OTL: 'otl' }[g.result]]++; const ga = C.goalieGA(g); x.ga += ga; if (ga === 0 && !C.shootoutLoss(g)) x.so++; continue; }
       if (C.isBackupGoalie(g, p)) continue;
       const x = sk[p] ||= { pid: p, gp: 0, g: 0, a: 0, stars: 0 }; x.gp++;
       x.g += g.goals.filter(y => y.scorer === p).length; x.a += as.filter(y => y === p).length; if (g.stars.includes(p)) x.stars++;
