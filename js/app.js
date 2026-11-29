@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=e7bcff9364';
-import * as C from './core.js?v=e7bcff9364';
+import * as TR from './trophies.js?v=13caf4063b';
+import * as C from './core.js?v=13caf4063b';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -176,7 +176,8 @@ function bracketHtml(s) {
   const champ = b.champion ? `<div class="bk-champ"><div class="bk-trophy">🏆</div>${tchip(b.champion)}<div class="small muted">Stanley Keg</div></div>` : `<div class="bk-champ empty"><div class="bk-trophy">🏆</div><div class="small muted">Stanley Keg</div></div>`;
   const other = b.other.length ? `<p class="small muted bk-other">Also played: ${b.other.map(x => `${x.game ? glink(x.game, `${esc(tname(x.a))} ${x.af}–${x.bf} ${esc(tname(x.b))}`) : `${esc(tname(x.a))} ${x.af}–${x.bf} ${esc(tname(x.b))}`}${x.championship ? ' (marked as the final)' : ''}`).join(' · ')}</p>` : '';
   return `${b.projected ? `<p class="small muted bk-note">If the playoffs started today: seeds from the current standings. Results fill in as playoff games are entered.</p>` : ''}
-  <div class="bracket">${b.rounds.map((r, i) => `<div class="bk-col r${i}"><div class="bk-h">${names[i]}</div><div class="bk-ms">${r.map(matchHtml).join('')}${i === 2 ? champ : ''}</div></div>`).join('')}</div>${other}`;
+  <div class="bracket">${b.rounds.map((r, i) => `<div class="bk-col r${i}"><div class="bk-h">${names[i]}</div><div class="bk-ms">${r.map(matchHtml).join('')}</div></div>`).join('')}
+    <div class="bk-col r3"><div class="bk-h">Champion</div><div class="bk-ms">${champ}</div></div></div>${other}`;
 }
 
 const ordinal = n => n +(['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
