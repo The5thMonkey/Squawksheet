@@ -519,8 +519,9 @@ export function milestones(ix) {
   const latest = latestSeason(ix);
   const upcoming = ix.data.games.filter(g => g.season === latest.id && g.status !== 'final').sort((a, b) => ((a.date || '9') + (a.time || '')).localeCompare((b.date || '9') + (b.time || '')));
   out.playoffNext = !upcoming.length || !!upcoming[0].playoff;
-  // A playoff game next: playoff milestones only. Otherwise: total and regular season.
-  const splits = SPLITS.filter(sp => out.playoffNext ? sp.k === 'po' : sp.k !== 'po');
+  // All-game totals (regular season + playoffs) always show. A playoff game next adds the playoff split;
+  // otherwise the regular-season split.
+  const splits = SPLITS.filter(sp => sp.k === 'total' || (out.playoffNext ? sp.k === 'po' : sp.k === 'reg'));
   for (const sp of splits) for (const m of PSTATS) for (const [pid, c] of Object.entries(src[sp.k][m.src])) {
     if (!active.has(pid)) continue;
     const n = near(c[m.k] || 0, WITHIN[m.label], m.every50);
@@ -539,7 +540,7 @@ export function milestones(ix) {
     ['assists', 'total', ta], ['assists', 'reg', reg.team.a], ['assists', 'po', po.team.a],
   ];
   for (const [stat, split, v] of T) {
-    if ((split === 'po') !== out.playoffNext) continue;
+    if (split !== 'total' && (split === 'po') !== out.playoffNext) continue;
     const n = near(v, WITHIN[stat]); const sp = SPLITS.find(s => s.k === split);
     if (n) out.team.push({ stat, split, splitLabel: sp.label, since: stat === 'wins' ? null : sp.since, value: v, ...n });
   }

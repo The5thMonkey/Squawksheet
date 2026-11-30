@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=f8974c14d8';
-import * as C from './core.js?v=f8974c14d8';
+import * as TR from './trophies.js?v=b623e1202a';
+import * as C from './core.js?v=b623e1202a';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -121,7 +121,7 @@ function milestoneHtml() {
   const li = (m, who) => `<li class="${m.major ? 'major' : ''}">${who}: ${m.need} ${one(m.need, m.stat)} from ${m.target}${sl(m)} ${m.stat} <span class="muted">(${m.value})</span></li>`;
   const team = ms.team.length ? `<ul class="ms">${ms.team.map(m => li(m, 'Team')).join('')}</ul>` : '<p class="muted">None close right now.</p>';
   const pl = ms.players.length ? `<ul class="ms">${ms.players.map(m => li(m, esc(pname(m.player)))).join('')}</ul>` : '<p class="muted">None close right now.</p>';
-  return `<b>Milestones watch</b><br><b>Team</b>${team}<b>Players</b>${pl}<span class="muted small">Milestones every 25 up to 100, then every 50. Shown when within 1 game or win, 5 points, or 3 assists or goals; PIM every 50, within 6. Closest first. Bold = a multiple of 50. When the next game is a playoff game, only playoff milestones show. * Regular season / playoff splits count from F24 on (team wins go back to W22). PIM count from F25.</span>`;
+  return `<b>Milestones watch</b><br><b>Team</b>${team}<b>Players</b>${pl}<span class="muted small">Milestones every 25 up to 100, then every 50. Shown when within 1 game or win, 5 points, or 3 assists or goals; PIM every 50, within 6. Closest first. Bold = a multiple of 50. All-game totals (regular season + playoffs) always show; regular-season ones show until a playoff game is next, then playoff ones. * Regular season / playoff splits count from F24 on (team wins go back to W22). PIM count from F25.</span>`;
 }
 function shootoutBlock(g) {
   if (g.forfeit) return `<p class="small"><span class="pill T">Forfeit</span> ${tchip(g.opponent)} forfeited; awarded ${g.gf}–${g.ga}. No scorer is credited.</p>`;
