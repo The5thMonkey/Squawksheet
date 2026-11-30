@@ -665,3 +665,14 @@ body{overflow-x:clip}
 .hb-logos .tlogo{height:1.6rem;width:auto}
 @media (max-width:640px){ .hb-v{font-size:1.1rem} .hb-groups{gap:.6rem 1.2rem} .hb-items{gap:.4rem 1rem} }
 .est{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
+/* Records banner: record holders' photos and streak logo strips */
+.hb-item{display:flex;gap:.55rem;align-items:flex-start}
+.hb-photos{display:flex;gap:.25rem}
+.hb-photos img{width:3.2rem;height:3.2rem;object-fit:cover;border-radius:8px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);display:block}
+.hb-rec .hb-s a{font-weight:600}
+.hb-streak{flex-direction:column;gap:0}
+.hb-strip{display:flex;flex-wrap:wrap;gap:.2rem;margin-top:.3rem;max-width:26rem}
+.hb-strip a{display:block;line-height:0}
+.hb-strip .tlogo{height:1.6rem;width:auto}
+.hb-strip a.gs .tlogo,.hb-strip a.gs img{filter:grayscale(1);opacity:.75}
+@media (max-width:640px){ .hb-photos img{width:2.6rem;height:2.6rem} .hb-strip .tlogo{height:1.35rem} }

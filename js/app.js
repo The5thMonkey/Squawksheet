@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=d95b686211';
-import * as C from './core.js?v=d95b686211';
+import * as TR from './trophies.js?v=657c84b0e5';
+import * as C from './core.js?v=657c84b0e5';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -87,7 +87,7 @@ const whoList = t => t ? t.who.map(plink).join(' / ') + ` <span class="muted">($
 function wsqBanner(sub, groups = []) {
   const champs = IX.seasons.filter(s => s.champion), pres = IX.seasons.filter(s => s.presidents);
   const gs = groups.filter(g => g.items.length).map(g => `<div class="hb-group">${g.title ? `<div class="hb-title">${g.title}</div>` : ''}<div class="hb-items">${g.items.map(i =>
-    `<div class="hb-item"><div class="hb-k">${i.k}</div><div class="hb-v">${i.v}</div>${i.s ? `<div class="hb-s">${i.s}</div>` : ''}</div>`).join('')}</div></div>`).join('');
+    `<div class="hb-item${i.cls ? ' ' + i.cls : ''}">${i.pre || ''}<div><div class="hb-k">${i.k}</div><div class="hb-v">${i.v}</div>${i.s ? `<div class="hb-s">${i.s}</div>` : ''}${i.post || ''}</div></div>`).join('')}</div></div>`).join('');
   return `<section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>
   <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div>
   ${gs ? `<div class="hb-groups">${gs}</div>` : ''}</section>`;
@@ -534,15 +534,25 @@ function pageRecords() {
     const n = Math.max(0, ...out.map(r => r.length)); return { n, spans: out.filter(r => r.length === n && n > 0) }; };
   const ongoing = r => r[r.length - 1] === ordered[ordered.length - 1];
   const span = r => `${glink(r[0], C.fmt.date(r[0].date))} – ${glink(r[r.length - 1], C.fmt.date(r[r.length - 1].date))}${ongoing(r) ? ' <span class="pill champ">active</span>' : ''}`;
-  const streakCard = (k, x, sub) => `<div class="stat"><div class="k">${k}</div><div class="v">${x.n}</div><div class="s">${sub ? sub + '<br>' : ''}${x.spans.map(span).join('<br>') || '–'}</div></div>`;
   const winRun = runs(g => g.result === 'W'), unbeaten = runs(g => g.result !== 'L' && g.result !== 'OTL'), loseRun = runs(g => g.result === 'L' || g.result === 'OTL');
+  // banner: single-season records (with photos) and the three team streaks (with the opponents' logos, in order)
+  const ssTop = k => { const rows = ssSorted(k); if (!rows.length) return null; const top = rows.filter(r => r[k] === rows[0][k]); return { v: rows[0][k], top }; };
+  const recItem = (label, k) => { const t = ssTop(k); if (!t) return { k: label, v: '–' };
+    return { k: label, v: t.v, cls: 'hb-rec', pre: `<div class="hb-photos">${t.top.slice(0, 3).map(r => { const p = P(r.player); return p ? `<a href="#/player/${p.id}" title="${esc(p.name)}"><img src="${esc(photoOf(p))}" alt="${esc(p.name)}"></a>` : ''; }).join('')}</div>`,
+      s: t.top.map(r => `${plink(r.player)} ${slink(r.season)}`).join('<br>') }; };
+  const strip = (r, grey) => `<div class="hb-strip">${r.map(g => `<a href="#/game/${g.id}" class="${grey && grey(g) ? 'gs' : ''}" title="${esc(C.fmt.date(g.date))} vs ${esc(tname(g.opponent))}: ${g.result} ${g.gf}–${g.ga}">${tlogo(g.opponent, 'tlogo')}</a>`).join('')}</div>`;
+  const streakItem = (label, x, grey, cls = '') => ({ k: label, v: x.n ? `<span class="${cls}">${x.n}</span>` : '–', cls: 'hb-streak',
+    s: x.spans.map(span).join('<br>'), post: x.spans.map(r => strip(r, grey)).join('') });
+  const banner = wsqBanner(`Records ${info('Single-season records cover every season. Streaks run over every logged game, Fall 2024 on, oldest to newest; a losing streak counts OT and shootout losses, an unbeaten run counts wins and ties (tied games show greyed-out logos).')}`, [
+    { title: 'Single-season records', items: [recItem('Points', 'pts'), recItem('Goals', 'g'), recItem('Assists', 'a')] },
+    { title: 'Streaks <span class="hb-since">since F24</span>', items: [streakItem('Longest win streak', winRun), streakItem('Longest unbeaten run', unbeaten, g => g.result === 'T'), streakItem('Longest losing streak', loseRun, null, 'strk sL')] },
+  ]);
   const losses = [...fg].filter(g => g.ga > g.gf).sort((a, b) => (b.ga - b.gf) - (a.ga - a.gf) || (b.date > a.date ? 1 : -1)).slice(0, 5).map(g => `<tr><td class="l">${glink(g, `${C.fmt.date(g.date)} vs ${tchip(g.opponent)}`)}</td><td>${g.gf}–${g.ga}</td></tr>`).join('');
-  return `<h1>Records</h1>
+  return `${banner}<h1>Records</h1>
   <h2>Career</h2><div class="grid rec4">${lbox('Points', car.skaters, 'pts')}${lbox('Goals', car.skaters, 'g')}${lbox('Assists', car.skaters, 'a')}${lbox(`Points per game (<span class="has-tip" tabindex="0" data-tip="3 Full Seasons">${C.PPG_MIN_GP}+ GP</span>)`, car.skaters, 'ppg', v => v.toFixed(2), c => c.gp >= C.PPG_MIN_GP)}${lbox('Games played', car.skaters, 'gp')}${lbox('Squawk 🏆 points', car.skaters, 'cup')}${lbox('Penalty minutes', car.skaters, 'pim')}${lbox('Goalie wins', car.goalies, 'w')}</div>
   <h2>Single season</h2><div class="grid rec3">${sbox('Points', 'pts')}${sbox('Goals', 'g')}${sbox('Assists', 'a')}</div>
   <h2>Single game (F24 →)</h2><div class="grid rec3">${gbox('Points', 'PTS')}${gbox('Goals', 'G')}${gbox('Assists', 'A')}</div>
-  <h2>Team (F24 →)</h2><div class="grid g2 team-rec">${box('Biggest wins', wins)}${box('Biggest losses', losses)}</div>
-  <div class="grid g3" style="margin-top:1rem">${streakCard('Longest win streak', winRun)}${streakCard('Longest unbeaten run', unbeaten, 'wins + ties')}${streakCard('Longest losing streak', loseRun, 'losses + OT losses')}</div>`;
+  <h2>Team (F24 →)</h2><div class="grid g2 team-rec">${box('Biggest wins', wins)}${box('Biggest losses', losses)}</div>`;
 }
 
 // ---------- opponents ----------
@@ -615,8 +625,8 @@ function pageOpponents() {
     { k: 'gf', h: 'GF', f: x => T(x).gf, v: x => T(x).gf }, { k: 'ga', h: 'GA', f: x => T(x).ga, v: x => T(x).ga },
     { k: 'dif', h: 'Diff', f: x => sgn(T(x).gf - T(x).ga), v: x => T(x).gf - T(x).ga },
     { k: 'shp', h: 'SH%', title: 'Shooting percentage: goals ÷ shots on goal, in games with shot data (Fall 2024 on)', f: x => x.sf ? (x.gfS / x.sf * 100).toFixed(1) : '–', v: x => x.sf ? x.gfS / x.sf : null },
-    { k: 'strk', h: 'STRK', title: 'Current streak against this team, newest first, from the game log (Fall 2024 on). An OT or shootout loss is a loss; a tie ends a streak. + means it may go back further, to games before the log.',
-      f: x => { const c = strk(x); return c ? `<span class="strk s${c.r}">${c.r}${c.n}${c.open ? '+' : ''}</span>` : '–'; }, v: x => { const c = strk(x); return c ? (c.r === 'W' ? 1 : c.r === 'L' ? -1 : 0) * c.n : null; } },
+    { k: 'strk', h: 'STRK', title: 'Current streak against this team, newest first, from the game log (Fall 2024 on). An OT or shootout loss is a loss; a tie ends a streak.',
+      f: x => { const c = strk(x); return c ? `<span class="strk s${c.r}">${c.r}${c.n}</span>` : '–'; }, v: x => { const c = strk(x); return c ? (c.r === 'W' ? 1 : c.r === 'L' ? -1 : 0) * c.n : null; } },
     { k: 'last', h: 'Last meeting', l: 1, f: x => x.games.length ? `${glink(x.games.at(-1), C.fmt.date(x.games.at(-1).date))} ${resPill(x.games.at(-1))} ${score(x.games.at(-1))}` : '<span class="muted">before F24</span>', v: x => x.games.at(-1)?.date || '' },
   ];
   const note = era === 'all'
