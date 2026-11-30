@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -15897,9 +15897,9 @@
    ],
    "assists_unpaired": [],
    "stars": [
-    null,
-    null,
-    null
+    "sei-harris",
+    "nick-berry",
+    "thomas-fischer"
    ],
    "penalties": [
     {
