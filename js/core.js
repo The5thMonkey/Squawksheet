@@ -519,10 +519,10 @@ export function milestones(ix) {
   const latest = latestSeason(ix);
   const upcoming = ix.data.games.filter(g => g.season === latest.id && g.status !== 'final').sort((a, b) => ((a.date || '9') + (a.time || '')).localeCompare((b.date || '9') + (b.time || '')));
   out.playoffNext = !upcoming.length || !!upcoming[0].playoff;
-  // All-game totals (regular season + playoffs) always show. A playoff game next adds the playoff split;
-  // otherwise the regular-season split.
-  const splits = SPLITS.filter(sp => sp.k === 'total' || (out.playoffNext ? sp.k === 'po' : sp.k === 'reg'));
-  for (const sp of splits) for (const m of PSTATS) for (const [pid, c] of Object.entries(src[sp.k][m.src])) {
+  // Players: all-game totals only. Team: all-game totals always, plus the regular-season split until a playoff game
+  // is next, then the playoff split (below).
+  // players: all-game totals only
+  for (const sp of SPLITS.filter(x => x.k === 'total')) for (const m of PSTATS) for (const [pid, c] of Object.entries(src[sp.k][m.src])) {
     if (!active.has(pid)) continue;
     const n = near(c[m.k] || 0, WITHIN[m.label], m.every50);
     if (n) out.players.push({ player: pid, stat: m.label, split: sp.k, splitLabel: sp.label, since: sp.since, value: c[m.k] || 0, ...n });

@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=0f08d09dfa';
-import * as C from './core.js?v=0f08d09dfa';
+import * as TR from './trophies.js?v=6bf04aba0c';
+import * as C from './core.js?v=6bf04aba0c';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -82,6 +82,20 @@ function seasonSummary(s) {
 }
 const whoList = t => t ? t.who.map(plink).join(' / ') + ` <span class="muted">(${t.v})</span>` : '<span class="muted">–</span>';
 
+// ---------- the WinterSquawks banner (home, Seasons, Players, Opponents) ----------
+// groups: [{ title, items: [{ k, v, s? }] }] shown under the name.
+function wsqBanner(sub, groups = []) {
+  const champs = IX.seasons.filter(s => s.champion), pres = IX.seasons.filter(s => s.presidents);
+  const gs = groups.filter(g => g.items.length).map(g => `<div class="hb-group">${g.title ? `<div class="hb-title">${g.title}</div>` : ''}<div class="hb-items">${g.items.map(i =>
+    `<div class="hb-item"><div class="hb-k">${i.k}</div><div class="hb-v">${i.v}</div>${i.s ? `<div class="hb-s">${i.s}</div>` : ''}</div>`).join('')}</div></div>`).join('');
+  return `<section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>
+  <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div>
+  ${gs ? `<div class="hb-groups">${gs}</div>` : ''}</section>`;
+}
+const avg = (xs) => { const v = xs.filter(x => x != null && !Number.isNaN(x)); return v.length ? { v: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null; };
+const f1 = a => a ? a.v.toFixed(1) : '–';
+const seasonsNote = (a, total) => a && a.n < total ? `${a.n} seasons` : '';
+
 // ---------- pages ----------
 function pageHome() {
   const S = IX.seasons;
@@ -92,8 +106,7 @@ function pageHome() {
   const cg = IX.gamesBySeason[cur.id] || [];
   const last = [...cg].reverse().find(C.final), next = cg.find(g => g.status !== 'final');
   return `
-  <section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1><div class="sub">All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined.')}</div></div></div>
-  <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div></section>
+  ${wsqBanner(`All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined.')}`)}
   <div class="grid g4">
     <div class="stat"><div class="k">Stanley Kegs</div><div class="v">${champs.length}</div><div class="s">${champs.map(s => slink(s.id)).join(', ')}</div></div>
     <div class="stat"><div class="k">President's Trophies</div><div class="v">${pres.length}</div><div class="s">${pres.map(s => slink(s.id)).join(', ')}</div></div>
@@ -198,8 +211,27 @@ function seasonsTable(id) {
     { k: 'res', h: 'Result', l: 1, cls: 'wrap', f: x => `${x.s.champion ? '<span class="pill champ">🏆 Champions</span> ' : ''}${x.s.presidents ? '<span class="pill champ">🥇</span> ' : ''}${esc(x.s.champion ? '' : x.s.result || '')}`, nosort: 1 },
   ], rows, null);
 }
+// The Squawks' average season: their regular-season standings line, averaged over finished seasons.
+function seasonsBanner() {
+  const cur = C.latestSeason(IX), done = IX.seasons.filter(s => !(s === cur && (IX.gamesBySeason[s.id] || []).some(g => !C.final(g))));
+  const rows = done.map(s => { const x = seasonSummary(s), r = x.rec.reg;
+    const gs = (IX.gamesBySeason[s.id] || []).filter(C.final), shot = gs.filter(g => g.shots_for != null && g.shots_against != null);
+    return { place: C.place(s, IX.data), gp: r.gp, w: r.w, l: r.l, t: r.t, otl: r.otl, pts: C.points(IX.data, r), gf: x.gf, ga: x.ga,
+      dif: x.gf != null && x.ga != null ? x.gf - x.ga : null,
+      sf: s.tracking === 'game-log' && shot.length ? shot.reduce((n, g) => n + g.shots_for, 0) : null, sa: s.tracking === 'game-log' && shot.length ? shot.reduce((n, g) => n + g.shots_against, 0) : null,
+      gfS: shot.reduce((n, g) => n + (g.gf || 0), 0), so: s.tracking === 'game-log' ? gs.filter(g => g.ga === 0).length : null }; });
+  const N = rows.length, A = k => avg(rows.map(r => r[k])), sh = avg(rows.map(r => r.sf ? r.gfS / r.sf * 100 : null));
+  const it = (k, a, fmt = f1) => ({ k, v: fmt(a), s: seasonsNote(a, N) });
+  const sign = a => a ? (a.v > 0 ? '+' : '') + a.v.toFixed(1) : '–';
+  return wsqBanner(`Average season · ${N} finished seasons ${info('Regular season, per season, over every finished season (the current one is left out until it ends). GF, GA and Diff are the Seasons table\'s numbers, which include playoffs. Shots, SH% and shutouts are tracked from Fall 2024. Points: 2 per win, 1 per tie or OT/SO loss.')}`, [{ items: [
+    it('Finish', A('place'), a => a ? ordinal(Math.round(a.v)) + ` <span class="hb-s">(${a.v.toFixed(1)})</span>` : '–'),
+    { k: 'Record', v: `${f1(A('w'))}-${f1(A('l'))}-${f1(A('t'))}-${f1(A('otl'))}`, s: 'W-L-T-OTL' }, it('GP', A('gp')), it('PTS', A('pts')),
+    it('GF', A('gf')), it('GA', A('ga')), it('Diff', A('dif'), sign), it('SF', A('sf')), it('SA', A('sa')),
+    { k: 'SH%', v: sh ? sh.v.toFixed(1) : '–', s: seasonsNote(sh, N) }, it('SO', A('so')),
+  ] }]);
+}
 function pageSeasons() {
-  return `<h1>Seasons ${info('Goals for/against before Fall 2024 are the old Overview totals and include playoffs. Points: 2 per win, 1 per tie or OT/SO loss.')}</h1>${seasonsTable('seasons')}`;
+  return `${seasonsBanner()}<h1>Seasons ${info('Goals for/against before Fall 2024 are the old Overview totals and include playoffs. Points: 2 per win, 1 per tie or OT/SO loss.')}</h1>${seasonsTable('seasons')}`;
 }
 
 // Stanley Keg winner (left) and President's Trophy winner (right), in the Keg winner's colors
@@ -391,7 +423,7 @@ function pagePlayers() {
     { k: 'so', h: 'SO', title: 'Game-log era only' }, { k: 'sv', h: 'SV%', f: c => c.sa ? C.fmt.n3(1 - c.gaS / c.sa) : '–', v: c => c.sa ? 1 - c.gaS / c.sa : null, title: 'Games with shot data only' },
     { k: 'a', h: 'A' }, { k: 'cup', h: 'Squawk 🏆' }];
   const body = PL_STATE.tab === 'sk' ? table('car-sk', skCols, filt(car.skaters), { k: 'pts', asc: false }) : PL_STATE.tab === 'gk' ? table('car-gk', gkCols, filt(car.goalies), { k: 'gp', asc: false }) : shootoutTables(filt);
-  return `<h1>Players ${info('Squawk 🏆 points start in F24, penalties in F25. Before F24, games played are what the old league site listed.')}</h1>
+  return `${playersBanner()}<h1>Players ${info('Squawk 🏆 points start in F24, penalties in F25. Before F24, games played are what the old league site listed.')}</h1>
   <div class="tabs"><button data-pl-tab="sk" class="${PL_STATE.tab === 'sk' ? 'on' : ''}">Skaters</button><button data-pl-tab="gk" class="${PL_STATE.tab === 'gk' ? 'on' : ''}">Goalies</button><button data-pl-tab="so" class="${PL_STATE.tab === 'so' ? 'on' : ''}">Shootouts</button></div>
   <div class="controls"><label>Scope <select id="pl-scope">${Object.entries(SCOPES).map(([k, v]) => `<option value="${k}" ${k === PL_STATE.scope ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
   <label><input type="checkbox" id="pl-active" ${PL_STATE.active ? 'checked' : ''}> Current roster only</label></div>
@@ -403,6 +435,18 @@ document.addEventListener('change', e => {
   if (e.target.id === 'pl-active') { PL_STATE.active = e.target.checked; route(); }
 });
 
+// The average Squawks skater and goalie: the mean of every player's career totals (alumni included).
+function playersBanner() {
+  const car = C.careers(IX);
+  const sk = car.skaters.filter(c => c.gp > 0), gk = car.goalies.filter(c => c.gp > 0);
+  const m = (arr, f) => avg(arr.map(f));
+  const n2 = a => a ? a.v.toFixed(2) : '–', n3 = a => a ? a.v.toFixed(3).replace(/^0/, '') : '–';
+  return wsqBanner(`The average Squawk ${info(`Mean of each player\'s career totals: ${sk.length} skaters and ${gk.length} goalies, alumni included. Squawk 🏆 points count from Fall 2024 and PIM from Fall 2025, so players from before then add zeros. GAA and SV% are the mean of each goalie\'s career figure; SV% only for goalies with shot data. Shutouts count from Fall 2024.`)}`, [
+    { title: 'Skater', items: [{ k: 'Seasons', v: f1(m(sk, c => c.seasons)) }, { k: 'GP', v: f1(m(sk, c => c.gp)) }, { k: 'G', v: f1(m(sk, c => c.g)) }, { k: 'A', v: f1(m(sk, c => c.a)) }, { k: 'PIM', v: f1(m(sk, c => c.pim)) }, { k: 'Squawk 🏆', v: f1(m(sk, c => c.cup)) }] },
+    { title: 'Goalie', items: [{ k: 'Seasons', v: f1(m(gk, c => c.seasons)) }, { k: 'GP', v: f1(m(gk, c => c.gp)) }, { k: 'W', v: f1(m(gk, c => c.w)) }, { k: 'GAA', v: n2(m(gk, c => c.ga / c.gp)) },
+      { k: 'SV%', v: n3(m(gk.filter(c => c.sa), c => 1 - c.gaS / c.sa)) }, { k: 'SO', v: f1(m(gk, c => c.so)) }, { k: 'Squawk 🏆', v: f1(m(gk, c => c.cup)) }] },
+  ]);
+}
 function defaultPhoto(p) { const d = IX.data.meta.default_photos || {}; return p.goalie || p.position === 'G' ? d.goalie : d.skater; }
 // Main and ALT photos: one is picked at random each time the page opens.
 // Listed in the data (player.photos); if none are listed, look for img/players/<id>.jpg and <id>-alt.jpg.
@@ -498,23 +542,89 @@ function pageRecords() {
   <div class="grid g3" style="margin-top:1rem">${streakCard('Longest win streak', winRun)}${streakCard('Longest unbeaten run', unbeaten, 'wins + ties')}${streakCard('Longest losing streak', loseRun, 'losses + OT losses')}</div>`;
 }
 
-function pageOpponents() {
-  const agg = {};
-  for (const g of IX.data.games.filter(C.final)) {
-    const a = agg[g.opponent] ||= { opp: g.opponent, gp: 0, w: 0, l: 0, t: 0, otl: 0, gf: 0, ga: 0, po: 0, last: null };
-    a.gp++; a[{ W: 'w', L: 'l', T: 't', OTL: 'otl' }[g.result]]++; a.gf += g.gf; a.ga += g.ga; if (g.playoff) a.po++; a.last = g;
+// ---------- opponents ----------
+// Game-by-game order exists from Fall 2024 (the game log). A loss in OT or a shootout counts as a loss; a tie ends a streak.
+const oppRes = g => g.result === 'W' ? 'W' : g.result === 'T' ? 'T' : 'L';
+const logGames = () => IX.data.games.filter(C.final).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+function longestRuns(games) {   // longest W and L runs, oldest to newest
+  const best = { W: null, L: null }; let cur = null;
+  for (const g of games) {
+    const r = oppRes(g);
+    if (cur && cur.r === r) { cur.n++; cur.to = g; } else cur = { r, n: 1, from: g, to: g };
+    if (best[r] !== undefined && (!best[r] || cur.n > best[r].n)) best[r] = { ...cur };
   }
-  const leg = IX.data.legacy.head_to_head.map(h => ({ ...h, gp: ['w', 'l', 't', 'otl'].reduce((n, k) => n + (h.regular[k] || 0), 0) + ['w', 'l', 'otl'].reduce((n, k) => n + (h.playoffs[k] || 0), 0) }));
-  return `<h1>Opponents</h1>
-  <h2>Head to head, game-log era (F24 →)</h2>${table('opp', [
-    { k: 'opp', h: 'Opponent', l: 1, f: r => `${tlogo(r.opp, 'tlogo sm')} ${tlink(r.opp)}`, v: r => tname(r.opp) }, { k: 'gp', h: 'GP' }, { k: 'w', h: 'W' }, { k: 'l', h: 'L' }, { k: 't', h: 'T' }, { k: 'otl', h: 'OTL' },
-    { k: 'pct', h: 'Pt%', f: r => C.fmt.n3((2 * r.w + r.t + r.otl) / (2 * r.gp)), v: r => (2 * r.w + r.t + r.otl) / (2 * r.gp) }, { k: 'gf', h: 'GF' }, { k: 'ga', h: 'GA' },
-    { k: 'dif', h: 'Diff', f: r => (r.gf - r.ga > 0 ? '+' : '') + (r.gf - r.ga), v: r => r.gf - r.ga }, { k: 'po', h: 'Playoff GP' }, { k: 'last', h: 'Last meeting', l: 1, f: r => `${glink(r.last, C.fmt.date(r.last.date))} ${resPill(r.last)} ${score(r.last)}`, v: r => r.last.date }],
-    Object.values(agg), { k: 'gp', asc: false })}
-  <h2>All-time (old hand-kept table) ${info(esc(IX.data.legacy.head_to_head_note) + " Kept as it was; it can't be recalculated because games before F24 weren't logged one by one." + (IX.data.legacy.anomalies?.length ? `<br><br><b>${esc(IX.data.legacy.anomalies[0])}</b><br>${IX.data.legacy.anomalies.slice(1).map(esc).join('<br>')}` : ''))}</h2>
-  ${table('opp-leg', [{ k: 'opp', h: 'Opponent', l: 1, f: r => `${tlogo(r.opponent, 'tlogo sm')} ${tlink(r.opponent)}` }, { k: 'gp', h: 'GP' }, { k: 'rw', h: 'Reg W-L-T-OTL', f: r => `${r.regular.w}-${r.regular.l}-${r.regular.t}-${r.regular.otl}`, nosort: 1 }, { k: 'rgf', h: 'Reg GF-GA', f: r => `${r.regular.gf}-${r.regular.ga}`, nosort: 1 }, { k: 'pw', h: 'Playoff W-L-OTL', f: r => r.playoffs.w == null ? '–' : `${r.playoffs.w}-${r.playoffs.l}-${r.playoffs.otl}`, nosort: 1 }, { k: 'pgf', h: 'Playoff GF-GA', f: r => r.playoffs.gf == null ? '–' : `${r.playoffs.gf}-${r.playoffs.ga}`, nosort: 1 }], leg, { k: 'gp', asc: false })}
-`;
+  return best;
 }
+function currentRun(games) {   // newest first
+  const r = games.length ? oppRes(games.at(-1)) : null; let n = 0;
+  for (let i = games.length - 1; i >= 0 && oppRes(games[i]) === r; i--) n++;
+  return r ? { r, n, all: n === games.length } : null;
+}
+let OPP_STATE = { era: 'all' };
+function opponentsBanner() {
+  const tot = IX.seasons.map(seasonSummary).reduce((a, x) => { for (const p of ['reg', 'po']) for (const k of ['w', 'l', 't', 'otl']) a[p][k] += x.rec[p][k]; return a; },
+    { reg: { w: 0, l: 0, t: 0, otl: 0 }, po: { w: 0, l: 0, t: 0, otl: 0 } });
+  const rec = r => `${r.w}-${r.l}-${r.t}-${r.otl}`, all = { w: tot.reg.w + tot.po.w, l: tot.reg.l + tot.po.l, t: tot.reg.t + tot.po.t, otl: tot.reg.otl + tot.po.otl };
+  const gs = logGames(), any = longestRuns(gs);
+  const range = x => `${C.fmt.date(x.from.date)} – ${C.fmt.date(x.to.date)}`;
+  // longest run against one opponent (every team that shares the longest)
+  const per = {}; for (const g of gs) (per[g.opponent] ||= []).push(g);
+  const vsOne = r => { let n = 0, who = []; for (const [o, list] of Object.entries(per)) { const b = longestRuns(list)[r]; if (!b) continue; if (b.n > n) { n = b.n; who = [o]; } else if (b.n === n) who.push(o); } return n ? { n, who } : null; };
+  const one = (r) => { const x = vsOne(r); return x ? { v: `${x.n} <span class="hb-logos">${x.who.map(o => `<a href="#/team/${esc(o)}" title="vs ${esc(tname(o))}">${tlogo(o, 'tlogo')}</a>`).join('')}</span>`, s: x.who.length === 1 ? `vs ${esc(tname(x.who[0]))}` : `vs ${x.who.length} teams` } : { v: '–' }; };
+  const w1 = one('W'), l1 = one('L');
+  return wsqBanner(`All-time record ${info('W-L-T-OTL. Records cover every season. Streaks can only be measured from Fall 2024 on, where games are logged one by one; an OT or shootout loss counts as a loss and a tie ends a streak.')}`, [
+    { title: 'Record', items: [{ k: 'Overall', v: rec(all) }, { k: 'Regular season', v: rec(tot.reg) }, { k: 'Playoffs', v: rec(tot.po) }] },
+    { title: 'Longest streaks <span class="hb-since">since F24</span>', items: [
+      { k: 'Winning', v: any.W ? any.W.n : '–', s: any.W ? range(any.W) : '' }, { k: 'Losing', v: any.L ? `<span class="strk sL">${any.L.n}</span>` : '–', s: any.L ? range(any.L) : '' },
+      { k: 'Winning vs one team', ...w1 }, { k: 'Losing vs one team', ...l1, v: l1.v.replace(/^(\d+)/, '<span class="strk sL">$1</span>') }] },
+  ]);
+}
+function pageOpponents() {
+  const gs = logGames(), era = OPP_STATE.era;
+  const blank = o => ({ opp: o, reg: { w: 0, l: 0, t: 0, otl: 0, gf: 0, ga: 0 }, po: { w: 0, l: 0, t: 0, otl: 0, gf: 0, ga: 0 }, sf: 0, gfS: 0, shots: 0, games: [], prior: 0 });
+  const rows = {}, row = o => rows[o] ||= blank(o);
+  const addGame = (x, g) => { const p = g.playoff ? x.po : x.reg; p[{ W: 'w', L: 'l', T: 't', OTL: 'otl' }[g.result]]++; p.gf += g.gf; p.ga += g.ga; };
+  // the old hand-kept table runs through Summer 2026; the game log adds every season after it
+  const legacyEnd = 'S26', after = id => C.seasonSort({ id }, { id: legacyEnd }) > 0;
+  if (era === 'all') for (const h of IX.data.legacy.head_to_head) { const x = row(h.opponent);
+    for (const k of ['w', 'l', 't', 'otl', 'gf', 'ga']) x.reg[k] += h.regular[k] || 0; for (const k of ['w', 'l', 'otl', 'gf', 'ga']) x.po[k] += h.playoffs[k] || 0; }
+  for (const g of gs) { const x = row(g.opponent); x.games.push(g);
+    if (era === 'log' || after(g.season)) addGame(x, g);
+    if (g.shots_for != null) { x.sf += g.shots_for; x.gfS += g.gf; x.shots++; } }
+  // earlier meetings than the log: from the old table (its games minus the logged games through S26)
+  for (const h of IX.data.legacy.head_to_head) { const x = row(h.opponent), n = ['w', 'l', 't', 'otl'].reduce((a, k) => a + (h.regular[k] || 0), 0) + ['w', 'l', 'otl'].reduce((a, k) => a + (h.playoffs[k] || 0), 0);
+    x.prior = Math.max(0, n - x.games.filter(g => !after(g.season)).length); }
+  const list = Object.values(rows).filter(x => x.games.length || era === 'all');
+  const T = x => ({ w: x.reg.w + x.po.w, l: x.reg.l + x.po.l, t: x.reg.t + x.po.t, otl: x.reg.otl + x.po.otl, gf: x.reg.gf + x.po.gf, ga: x.reg.ga + x.po.ga });
+  const gp = x => { const t = T(x); return t.w + t.l + t.t + t.otl; };
+  const sgn = n => (n > 0 ? '+' : '') + n;
+  const pct = x => gp(x) ? (2 * T(x).w + T(x).t + T(x).otl) / (2 * gp(x)) : null;
+  const strk = x => { const c = currentRun(x.games); if (!c) return null; return { ...c, open: c.all && x.prior > 0 }; };
+  const cols = [
+    { k: 'opp', h: 'Opponent', l: 1, f: x => `${tlogo(x.opp, 'tlogo sm')} ${tlink(x.opp)}`, v: x => tname(x.opp) },
+    { k: 'gp', h: 'GP', f: gp, v: gp }, { k: 'w', h: 'W', f: x => T(x).w, v: x => T(x).w }, { k: 'l', h: 'L', f: x => T(x).l, v: x => T(x).l },
+    { k: 't', h: 'T', f: x => T(x).t, v: x => T(x).t }, { k: 'otl', h: 'OTL', f: x => T(x).otl, v: x => T(x).otl },
+    { k: 'pct', h: 'Pt%', title: 'Points percentage: (2 × W + T + OTL) ÷ (2 × GP)', f: x => C.fmt.n3(pct(x)), v: pct },
+    { k: 'gf', h: 'GF', f: x => T(x).gf, v: x => T(x).gf }, { k: 'ga', h: 'GA', f: x => T(x).ga, v: x => T(x).ga },
+    { k: 'dif', h: 'Diff', f: x => sgn(T(x).gf - T(x).ga), v: x => T(x).gf - T(x).ga },
+    { k: 'rw', h: 'Reg W-L-T-OTL', f: x => `${x.reg.w}-${x.reg.l}-${x.reg.t}-${x.reg.otl}`, nosort: 1 },
+    { k: 'rgf', h: 'Reg GF-GA', f: x => `${x.reg.gf}-${x.reg.ga}`, nosort: 1 },
+    { k: 'pw', h: 'Playoff W-L-OTL', f: x => x.po.w + x.po.l + x.po.otl ? `${x.po.w}-${x.po.l}-${x.po.otl}` : '–', nosort: 1 },
+    { k: 'pgf', h: 'Playoff GF-GA', f: x => x.po.w + x.po.l + x.po.otl ? `${x.po.gf}-${x.po.ga}` : '–', nosort: 1 },
+    { k: 'pdif', h: 'Playoff diff', f: x => x.po.w + x.po.l + x.po.otl ? sgn(x.po.gf - x.po.ga) : '–', v: x => x.po.w + x.po.l + x.po.otl ? x.po.gf - x.po.ga : null },
+    { k: 'shp', h: 'SH%', title: 'Shooting percentage: goals ÷ shots on goal, in games with shot data (Fall 2024 on)', f: x => x.sf ? (x.gfS / x.sf * 100).toFixed(1) : '–', v: x => x.sf ? x.gfS / x.sf : null },
+    { k: 'strk', h: 'STRK', title: 'Current streak against this team, newest first, from the game log (Fall 2024 on). An OT or shootout loss is a loss; a tie ends a streak. + means it may go back further, to games before the log.',
+      f: x => { const c = strk(x); return c ? `<span class="strk s${c.r}">${c.r}${c.n}${c.open ? '+' : ''}</span>` : '–'; }, v: x => { const c = strk(x); return c ? (c.r === 'W' ? 1 : c.r === 'L' ? -1 : 0) * c.n : null; } },
+    { k: 'last', h: 'Last meeting', l: 1, f: x => x.games.length ? `${glink(x.games.at(-1), C.fmt.date(x.games.at(-1).date))} ${resPill(x.games.at(-1))} ${score(x.games.at(-1))}` : '<span class="muted">before F24</span>', v: x => x.games.at(-1)?.date || '' },
+  ];
+  const note = era === 'all'
+    ? `${info(esc(IX.data.legacy.head_to_head_note) + ' Through Summer 2026, kept as it was; Fall 2026 on comes from the game log. SH%, STRK and Last meeting come from the game log (Fall 2024 on).' + (IX.data.legacy.anomalies?.length ? `<br><br><b>${esc(IX.data.legacy.anomalies[0])}</b><br>${IX.data.legacy.anomalies.slice(1).map(esc).join('<br>')}` : ''))}`
+    : info('Every game in the game log, Fall 2024 on.');
+  return `${opponentsBanner()}<h1>Opponents</h1>
+  <div class="tabs"><button data-opp-era="all" class="${era === 'all' ? 'on' : ''}">All time</button><button data-opp-era="log" class="${era === 'log' ? 'on' : ''}">Game-log era (F24 →)</button> ${note}</div>
+  ${table('opp-' + era, cols, list, { k: 'gp', asc: false })}`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-opp-era]'); if (b) { OPP_STATE.era = b.dataset.oppEra; route(); } });
 
 // ---------- trophy case data ----------
 const shortSeason = id => ({ W: 'W', S: 'S', F: 'F' }[id[0]] || '') + id.slice(1);

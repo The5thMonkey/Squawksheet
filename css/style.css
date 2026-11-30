@@ -651,3 +651,16 @@ body{overflow-x:clip}
 .bk-trophy{font-size:1.6rem;line-height:1}
 .bk-note,.bk-other{margin:.2rem 0 .5rem}
 .bk-champ .team{white-space:normal;overflow:visible}
+
+/* ---------- WinterSquawks banner: stat groups (Seasons, Players, Opponents) ---------- */
+.hb-groups{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;border-top:1px solid rgba(0,0,0,.12);padding-top:.8rem}
+.hb-title{font-family:var(--head);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sq-secondary);margin-bottom:.3rem;font-weight:700}
+.hb-since{color:var(--sq-black);opacity:.6;text-transform:none;letter-spacing:0;font-weight:400}
+.hb-items{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.hb-k{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.hb-v{font-family:var(--head);font-size:1.35rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.35rem}
+.hb-s{font-size:.72rem;opacity:.7;font-family:var(--body, inherit);font-weight:400}
+.hb-v .hb-s{font-size:.8rem;opacity:.7}
+.hb-logos{display:inline-flex;gap:.2rem}
+.hb-logos .tlogo{height:1.6rem;width:auto}
+@media (max-width:640px){ .hb-v{font-size:1.1rem} .hb-groups{gap:.6rem 1.2rem} .hb-items{gap:.4rem 1rem} }
