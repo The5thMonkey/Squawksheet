@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=b623e1202a';
-import * as C from './core.js?v=b623e1202a';
+import * as TR from './trophies.js?v=0f08d09dfa';
+import * as C from './core.js?v=0f08d09dfa';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -92,13 +92,13 @@ function pageHome() {
   const cg = IX.gamesBySeason[cur.id] || [];
   const last = [...cg].reverse().find(C.final), next = cg.find(g => g.status !== 'final');
   return `
-  <section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1><div class="sub">All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined, Winter 2022 onward.')}</div></div></div>
+  <section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>WinterSquawks</h1><div class="sub">All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined.')}</div></div></div>
   <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div></section>
   <div class="grid g4">
     <div class="stat"><div class="k">Stanley Kegs</div><div class="v">${champs.length}</div><div class="s">${champs.map(s => slink(s.id)).join(', ')}</div></div>
     <div class="stat"><div class="k">President's Trophies</div><div class="v">${pres.length}</div><div class="s">${pres.map(s => slink(s.id)).join(', ')}</div></div>
     <div class="stat"><div class="k">Seasons</div><div class="v">${S.length}</div><div class="s">${IX.seasons[0].name} – ${cur.name}</div></div>
-    <div class="stat"><div class="k">Games played</div><div class="v">${sums.reduce((a, x) => a + x.rec.reg.gp + x.rec.po.gp, 0)}</div><div class="s">${IX.data.games.filter(C.final).length} with game logs ${info('Every game, lineup, goal and three stars is logged from Fall 2024 on. Earlier seasons only have season totals.')}</div></div>
+    <div class="stat"><div class="k">Games played</div><div class="v">${sums.reduce((a, x) => a + x.rec.reg.gp + x.rec.po.gp, 0)}</div><div class="s">${IX.data.games.filter(C.final).length} with game logs</div></div>
   </div>
   <div class="grid g2">
     <div class="card"><h2 style="margin-top:0">${esc(cur.name)} ${seasonBadge(cur)}</h2>
@@ -117,11 +117,11 @@ function pageHome() {
 function milestoneHtml() {
   const ms = C.milestones(IX);
   const one = (n, stat) => n === 1 && stat !== 'PIM' ? stat.replace(/ies$/, 'y').replace(/s$/, '') : stat;
-  const sl = m => m.split === 'total' ? '' : ` ${m.splitLabel}${m.since ? '*' : ''}`;
+  const sl = m => m.split === 'total' ? '' : ` ${m.splitLabel}`;
   const li = (m, who) => `<li class="${m.major ? 'major' : ''}">${who}: ${m.need} ${one(m.need, m.stat)} from ${m.target}${sl(m)} ${m.stat} <span class="muted">(${m.value})</span></li>`;
   const team = ms.team.length ? `<ul class="ms">${ms.team.map(m => li(m, 'Team')).join('')}</ul>` : '<p class="muted">None close right now.</p>';
   const pl = ms.players.length ? `<ul class="ms">${ms.players.map(m => li(m, esc(pname(m.player)))).join('')}</ul>` : '<p class="muted">None close right now.</p>';
-  return `<b>Milestones watch</b><br><b>Team</b>${team}<b>Players</b>${pl}<span class="muted small">Milestones every 25 up to 100, then every 50. Shown when within 1 game or win, 5 points, or 3 assists or goals; PIM every 50, within 6. Closest first. Bold = a multiple of 50. All-game totals (regular season + playoffs) always show; regular-season ones show until a playoff game is next, then playoff ones. * Regular season / playoff splits count from F24 on (team wins go back to W22). PIM count from F25.</span>`;
+  return `<b>Milestones watch</b><br><b>Team</b>${team}<b>Players</b>${pl}`;
 }
 function shootoutBlock(g) {
   if (g.forfeit) return `<p class="small"><span class="pill T">Forfeit</span> ${tchip(g.opponent)} forfeited; awarded ${g.gf}–${g.ga}. No scorer is credited.</p>`;
