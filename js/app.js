@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=9507cead1a';
-import * as C from './core.js?v=9507cead1a';
+import * as TR from './trophies.js?v=933f22c21f';
+import * as C from './core.js?v=933f22c21f';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -92,6 +92,9 @@ function wsqBanner(sub, groups = []) {
   <div class="trophies stacked">${champs.length ? `<div title="Stanley Keg championships">${'🏆'.repeat(champs.length)}</div>` : ''}${pres.length ? `<div title="President's Trophies">${'🥇'.repeat(pres.length)}</div>` : ''}</div>
   ${gs ? `<div class="hb-groups">${gs}</div>` : ''}</section>`;
 }
+// SV% cell; games without shot data use the league's average shots per team per game, and are flagged
+const svCell = r => { if (!r.sa) return '–'; const v = C.fmt.n3(1 - r.gaS / r.sa);
+  return r.saEst ? `<span class="est" title="Includes ${r.saEst} game${r.saEst === 1 ? '' : 's'} without shot data, assumed at the league average of ${C.avgTeamShots(IX.data).toFixed(1)} shots against">${v}*</span>` : v; };
 const avg = (xs) => { const v = xs.filter(x => x != null && !Number.isNaN(x)); return v.length ? { v: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null; };
 const f1 = a => a ? a.v.toFixed(1) : '–';
 const seasonsNote = (a, total) => a && a.n < total ? `${a.n} seasons` : '';
@@ -272,7 +275,7 @@ function pageSeason(id) {
     { k: 'name', h: 'Goalie', l: 1, f: r => `${plink(r.pid)}${r.tags?.length ? ` <span class="muted small">(${esc(r.tags.join(', '))})</span>` : ''}`, v: r => pname(r.pid) },
     { k: 'gp', h: 'GP' }, { k: 'w', h: 'W' }, ...(tracked ? [{ k: 'l', h: 'L' }, { k: 't', h: 'T' }, { k: 'otl', h: 'OTL' }] : []),
     { k: 'ga', h: 'GA' }, { k: 'gaa', h: 'GAA', f: r => C.fmt.n2(r.gp ? r.ga / r.gp : null), v: r => r.gp ? r.ga / r.gp : null },
-    ...(tracked ? [{ k: 'so', h: 'SO' }, { k: 'sv', h: 'SV%', f: r => r.sa ? C.fmt.n3(1 - r.gaS / r.sa) : '–', v: r => r.sa ? 1 - r.gaS / r.sa : null, title: 'Only games with shot data' }, { k: 'cup', h: 'Squawk 🏆' }] : []),
+    ...(tracked ? [{ k: 'so', h: 'SO' }, { k: 'sv', h: 'SV%', f: svCell, v: r => r.sa ? 1 - r.gaS / r.sa : null, title: 'Games without shot data assume the league average shots per team per game (marked *)' }, { k: 'cup', h: 'Squawk 🏆' }] : []),
   ];
   const gameCols = [
     { k: 'date', h: 'Date', l: 1, f: g => glink(g, C.fmt.date(g.date) || '–') }, { k: 'time', h: 'Time', f: g => C.fmt.time(g.time), v: g => g.time || '' },
@@ -420,7 +423,7 @@ function pagePlayers() {
     { k: 'cup', h: 'Squawk 🏆' }, { k: 'pim', h: 'PIM' }];
   const gkCols = [name, { k: 'span', h: 'Seasons', f: c => `${c.seasons} <span class="muted small">${span(c)}</span>`, v: c => c.seasons },
     { k: 'gp', h: 'GP' }, { k: 'w', h: 'W' }, { k: 'ga', h: 'GA' }, { k: 'gaa', h: 'GAA', f: c => C.fmt.n2(c.gp ? c.ga / c.gp : null), v: c => c.gp ? c.ga / c.gp : null },
-    { k: 'so', h: 'SO', title: 'Game-log era only' }, { k: 'sv', h: 'SV%', f: c => c.sa ? C.fmt.n3(1 - c.gaS / c.sa) : '–', v: c => c.sa ? 1 - c.gaS / c.sa : null, title: 'Games with shot data only' },
+    { k: 'so', h: 'SO', title: 'Game-log era only' }, { k: 'sv', h: 'SV%', f: svCell, v: c => c.sa ? 1 - c.gaS / c.sa : null, title: 'Games without shot data assume the league average shots per team per game (marked *)' },
     { k: 'a', h: 'A' }, { k: 'cup', h: 'Squawk 🏆' }];
   const body = PL_STATE.tab === 'sk' ? table('car-sk', skCols, filt(car.skaters), { k: 'pts', asc: false }) : PL_STATE.tab === 'gk' ? table('car-gk', gkCols, filt(car.goalies), { k: 'gp', asc: false }) : shootoutTables(filt);
   return `${playersBanner()}<h1>Players ${info('Squawk 🏆 points start in F24, penalties in F25. Before F24, games played are what the old league site listed.')}</h1>
@@ -441,7 +444,7 @@ function playersBanner() {
   const sk = car.skaters.filter(c => c.gp > 0), gk = car.goalies.filter(c => c.gp > 0);
   const m = (arr, f) => avg(arr.map(f));
   const n2 = a => a ? a.v.toFixed(2) : '–', n3 = a => a ? a.v.toFixed(3).replace(/^0/, '') : '–';
-  return wsqBanner(`The average Squawk ${info(`Mean of each player\'s career totals: ${sk.length} skaters and ${gk.length} goalies, alumni included. Squawk 🏆 points count from Fall 2024 and PIM from Fall 2025, so players from before then add zeros. GAA is the mean of each goalie\'s career GAA. SV% is pooled: all goalies\' saves ÷ all their shots against, in games with shot data. Shutouts count from Fall 2024.`)}`, [
+  return wsqBanner(`The average Squawk ${info(`Mean of each player\'s career totals: ${sk.length} skaters and ${gk.length} goalies, alumni included. Squawk 🏆 points count from Fall 2024 and PIM from Fall 2025, so players from before then add zeros. GAA is the mean of each goalie\'s career GAA. SV% is pooled: all goalies\' saves ÷ all their shots against; games without shot data assume the league average of ${C.avgTeamShots(IX.data).toFixed(1)} shots per team per game. Shutouts count from Fall 2024.`)}`, [
     { title: 'Skater', items: [{ k: 'Seasons', v: f1(m(sk, c => c.seasons)) }, { k: 'GP', v: f1(m(sk, c => c.gp)) }, { k: 'G', v: f1(m(sk, c => c.g)) }, { k: 'A', v: f1(m(sk, c => c.a)) }, { k: 'PIM', v: f1(m(sk, c => c.pim)) }, { k: 'Squawk 🏆', v: f1(m(sk, c => c.cup)) }] },
     { title: 'Goalie', items: [{ k: 'Seasons', v: f1(m(gk, c => c.seasons)) }, { k: 'GP', v: f1(m(gk, c => c.gp)) }, { k: 'W', v: f1(m(gk, c => c.w)) }, { k: 'GAA', v: n2(m(gk, c => c.ga / c.gp)) },
       { k: 'SV%', v: (sa => sa ? (1 - gk.reduce((n, c) => n + c.gaS, 0) / sa).toFixed(3).replace(/^0/, '') : '–')(gk.reduce((n, c) => n + c.sa, 0)) }, { k: 'SO', v: f1(m(gk, c => c.so)) }, { k: 'Squawk 🏆', v: f1(m(gk, c => c.cup)) }] },

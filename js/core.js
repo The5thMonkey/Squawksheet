@@ -69,16 +69,29 @@ export const isBackupGoalie = (g, p) => p !== g.goalie && !!g.lineup && (g.lineu
 // shootout-winning goal that the league adds to the loser's final score (shootouts are tracked apart).
 export const shootoutLoss = g => g.ot === 'SO' && g.gf != null && g.ga != null && g.gf < g.ga;
 export const goalieGA = g => Math.max(0, (g.ga ?? 0) - (g.en_against ?? 0) - (shootoutLoss(g) ? 1 : 0));
+// Average shots on goal by one team in one game, over every game with shot data (the Squawks' games, both
+// sides, and the league games, both sides). Used in place of shots against where a goalie's game has none.
+const _avgShots = new WeakMap();
+export function avgTeamShots(data) {
+  if (_avgShots.has(data)) return _avgShots.get(data);
+  let t = 0, n = 0;
+  for (const g of data.games || []) if (g.status === 'final') for (const k of ['shots_for', 'shots_against']) if (g[k] != null) { t += g[k]; n++; }
+  for (const g of data.league_games || []) if (g.home && g.away && g.home !== 'WSQ' && g.away !== 'WSQ' && g.home_shots != null && g.away_shots != null) { t += g.home_shots + g.away_shots; n += 2; }
+  const v = n ? t / n : null; _avgShots.set(data, v); return v;
+}
 export function goalieSeasonLine(ix, season, pid) {
   const s = season;
   const entry = (s.roster || []).find(e => e.player === pid && e.pos === 'G');
   if (s.tracking !== 'game-log') {
     if (!entry || !entry.legacy) return null;
     const L = entry.legacy;
-    return { season: s.id, gp: L.gp ?? 0, w: L.w ?? 0, l: null, t: null, otl: null, ga: L.ga ?? 0, so: null, sa: null, g: L.pts_g ?? 0, a: L.pts_a ?? 0, cup: 0, verified: false, tags: entry.tags };
+    // no shot data before the game log: assume the league's average shots per team per game in each game
+    const est = avgTeamShots(ix.data), gp = L.gp ?? 0;
+    return { season: s.id, gp, w: L.w ?? 0, l: null, t: null, otl: null, ga: L.ga ?? 0, so: null, sa: est ? gp * est : null, saGames: 0, saEst: est ? gp : 0, gaS: est ? L.ga ?? 0 : 0, g: L.pts_g ?? 0, a: L.pts_a ?? 0, cup: 0, verified: false, tags: entry.tags };
   }
   const gs = (ix.gamesBySeason[s.id] || []).filter(final);
-  const line = { season: s.id, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0, sa: 0, saGames: 0, gaS: 0, g: 0, a: 0, cup: 0, verified: true, tags: entry?.tags || [] };
+  const line = { season: s.id, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0, sa: 0, saGames: 0, saEst: 0, gaS: 0, g: 0, a: 0, cup: 0, verified: true, tags: entry?.tags || [] };
+  const est = avgTeamShots(ix.data);
   const sp = starPoints(ix.data, s.id);
   for (const g of gs) {
     g.stars.forEach((st, i) => { if (st === pid && g.goalie === pid) line.cup += sp[i] || 0; });
@@ -87,6 +100,7 @@ export function goalieSeasonLine(ix, season, pid) {
     const r = g.result; if (r === 'W') line.w++; else if (r === 'L') line.l++; else if (r === 'T') line.t++; else if (r === 'OTL') line.otl++;
     const gaG = goalieGA(g); line.ga += gaG; if (gaG === 0 && !shootoutLoss(g)) line.so++;  // only the shootout winner gets the shutout
     if (g.shots_against != null) { line.sa += g.shots_against; line.saGames++; line.gaS += gaG; }
+    else if (est) { line.sa += est; line.saEst++; line.gaS += gaG; }   // no shots recorded: assume the league average
     line.a += count(gameAssists(g), pid); line.g += g.goals.filter(x => x.scorer === pid).length;
   }
   if (!line.gp) return null;
@@ -323,9 +337,9 @@ export function careers(ix, { includeExcluded = false, seasonFilter = null } = {
       }
       const gl = goalieSeasonLine(ix, s, pid);
       if (gl) {
-        const c = gk[pid] ||= { player: pid, seasons: 0, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0, sa: 0, saGames: 0, gaS: 0, g: 0, a: 0, cup: 0, first: s.id, last: s.id, champs: 0, pres: 0, lines: [] };
+        const c = gk[pid] ||= { player: pid, seasons: 0, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0, sa: 0, saGames: 0, saEst: 0, gaS: 0, g: 0, a: 0, cup: 0, first: s.id, last: s.id, champs: 0, pres: 0, lines: [] };
         c.seasons++; c.gp += gl.gp; c.w += gl.w; c.l += gl.l || 0; c.t += gl.t || 0; c.otl += gl.otl || 0; c.ga += gl.ga; c.so += gl.so || 0; c.a += gl.a; c.g += gl.g || 0; c.cup += gl.cup; c.last = s.id;
-        c.sa += gl.sa || 0; c.saGames += gl.saGames || 0; c.gaS += gl.gaS || 0;
+        c.sa += gl.sa || 0; c.saGames += gl.saGames || 0; c.saEst += gl.saEst || 0; c.gaS += gl.gaS || 0;
         if (!ix.players[pid]?.sub) { if (s.champion) c.champs++; if (s.presidents) c.pres++; } c.lines.push(gl);
       }
     }
