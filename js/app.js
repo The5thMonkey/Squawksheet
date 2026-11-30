@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=b5b4812580';
-import * as C from './core.js?v=b5b4812580';
+import * as TR from './trophies.js?v=a27b0cde17';
+import * as C from './core.js?v=a27b0cde17';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -609,7 +609,9 @@ function pageOpponents() {
     { k: 'opp', h: 'Opponent', l: 1, f: x => `${tlogo(x.opp, 'tlogo sm')} ${tlink(x.opp)}`, v: x => tname(x.opp) },
     { k: 'gp', h: 'GP', f: gp, v: gp }, { k: 'w', h: 'W', f: x => T(x).w, v: x => T(x).w }, { k: 'l', h: 'L', f: x => T(x).l, v: x => T(x).l },
     { k: 't', h: 'T', f: x => T(x).t, v: x => T(x).t }, { k: 'otl', h: 'OTL', f: x => T(x).otl, v: x => T(x).otl },
-    { k: 'pct', h: 'Pt%', title: 'Points percentage: (2 × W + T + OTL) ÷ (2 × GP)', f: x => C.fmt.n3(pct(x)), v: pct },
+    split === 'po'   // playoffs: win percentage (no points in the playoffs)
+      ? { k: 'wpct', h: 'Win%', title: 'Win percentage: W ÷ GP', f: x => C.fmt.n3(gp(x) ? T(x).w / gp(x) : null), v: x => gp(x) ? T(x).w / gp(x) : null }
+      : { k: 'pct', h: 'Pt%', title: 'Points percentage: (2 × W + T + OTL) ÷ (2 × GP)', f: x => C.fmt.n3(pct(x)), v: pct },
     { k: 'gf', h: 'GF', f: x => T(x).gf, v: x => T(x).gf }, { k: 'ga', h: 'GA', f: x => T(x).ga, v: x => T(x).ga },
     { k: 'dif', h: 'Diff', f: x => sgn(T(x).gf - T(x).ga), v: x => T(x).gf - T(x).ga },
     { k: 'shp', h: 'SH%', title: 'Shooting percentage: goals ÷ shots on goal, in games with shot data (Fall 2024 on)', f: x => x.sf ? (x.gfS / x.sf * 100).toFixed(1) : '–', v: x => x.sf ? x.gfS / x.sf : null },
