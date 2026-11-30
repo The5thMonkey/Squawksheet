@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=6bf04aba0c';
-import * as C from './core.js?v=6bf04aba0c';
+import * as TR from './trophies.js?v=9507cead1a';
+import * as C from './core.js?v=9507cead1a';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -441,10 +441,10 @@ function playersBanner() {
   const sk = car.skaters.filter(c => c.gp > 0), gk = car.goalies.filter(c => c.gp > 0);
   const m = (arr, f) => avg(arr.map(f));
   const n2 = a => a ? a.v.toFixed(2) : '–', n3 = a => a ? a.v.toFixed(3).replace(/^0/, '') : '–';
-  return wsqBanner(`The average Squawk ${info(`Mean of each player\'s career totals: ${sk.length} skaters and ${gk.length} goalies, alumni included. Squawk 🏆 points count from Fall 2024 and PIM from Fall 2025, so players from before then add zeros. GAA and SV% are the mean of each goalie\'s career figure; SV% only for goalies with shot data. Shutouts count from Fall 2024.`)}`, [
+  return wsqBanner(`The average Squawk ${info(`Mean of each player\'s career totals: ${sk.length} skaters and ${gk.length} goalies, alumni included. Squawk 🏆 points count from Fall 2024 and PIM from Fall 2025, so players from before then add zeros. GAA is the mean of each goalie\'s career GAA. SV% is pooled: all goalies\' saves ÷ all their shots against, in games with shot data. Shutouts count from Fall 2024.`)}`, [
     { title: 'Skater', items: [{ k: 'Seasons', v: f1(m(sk, c => c.seasons)) }, { k: 'GP', v: f1(m(sk, c => c.gp)) }, { k: 'G', v: f1(m(sk, c => c.g)) }, { k: 'A', v: f1(m(sk, c => c.a)) }, { k: 'PIM', v: f1(m(sk, c => c.pim)) }, { k: 'Squawk 🏆', v: f1(m(sk, c => c.cup)) }] },
     { title: 'Goalie', items: [{ k: 'Seasons', v: f1(m(gk, c => c.seasons)) }, { k: 'GP', v: f1(m(gk, c => c.gp)) }, { k: 'W', v: f1(m(gk, c => c.w)) }, { k: 'GAA', v: n2(m(gk, c => c.ga / c.gp)) },
-      { k: 'SV%', v: n3(m(gk.filter(c => c.sa), c => 1 - c.gaS / c.sa)) }, { k: 'SO', v: f1(m(gk, c => c.so)) }, { k: 'Squawk 🏆', v: f1(m(gk, c => c.cup)) }] },
+      { k: 'SV%', v: (sa => sa ? (1 - gk.reduce((n, c) => n + c.gaS, 0) / sa).toFixed(3).replace(/^0/, '') : '–')(gk.reduce((n, c) => n + c.sa, 0)) }, { k: 'SO', v: f1(m(gk, c => c.so)) }, { k: 'Squawk 🏆', v: f1(m(gk, c => c.cup)) }] },
   ]);
 }
 function defaultPhoto(p) { const d = IX.data.meta.default_photos || {}; return p.goalie || p.position === 'G' ? d.goalie : d.skater; }
