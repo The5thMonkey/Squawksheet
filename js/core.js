@@ -473,14 +473,14 @@ export function teamColor(data, code) { return (data.team_colors || {})[code] ||
 
 // ---------- milestones ----------
 // A potential milestone: the next multiple of 25 up to 100, then of 50 (125 isn't one; 150 is). Alert when within:
-// games 1, wins 1, points 5, assists 3, goals 3 (penalties 3). Multiples of 50 are `major`.
-// Sorted most likely first: fewest needed, then games, wins, points, assists, goals, penalties.
+// games 1, wins 1, points 5, assists 3, goals 3. PIM only at multiples of 50, within 6. Multiples of 50 are `major`.
+// Sorted most likely first: fewest needed, then games, wins, points, assists, goals, PIM.
 // Three variations: total (all seasons), regular season and playoffs. Regular/playoff splits only exist
 // game by game from F24 on, except team wins, which the old sheets split all the way back.
 export const nextMilestone = v => v < 100 ? (Math.floor(v / 25) + 1) * 25 : (Math.floor(v / 50) + 1) * 50;
-function near(value, within) { const target = nextMilestone(value); const need = target - value; return need <= within ? { target, need, major: target % 50 === 0 } : null; }
-const WITHIN = { games: 1, 'goalie games': 1, wins: 1, points: 5, assists: 3, goals: 3, penalties: 3 };
-const LIKELY = ['games', 'goalie games', 'wins', 'points', 'assists', 'goals', 'penalties'];
+function near(value, within, every50) { const target = every50 ? (Math.floor(value / 50) + 1) * 50 : nextMilestone(value); const need = target - value; return need <= within ? { target, need, major: target % 50 === 0 } : null; }
+const WITHIN = { games: 1, 'goalie games': 1, wins: 1, points: 5, assists: 3, goals: 3, PIM: 6 };
+const LIKELY = ['games', 'goalie games', 'wins', 'points', 'assists', 'goals', 'PIM'];
 function gameSplit(ix, pick) {
   const sk = {}, gk = {}, team = { g: 0, a: 0, w: 0 };
   for (const g of ix.data.games.filter(final)) {
@@ -489,11 +489,11 @@ function gameSplit(ix, pick) {
     for (const p of g.roster) {
       if (p === g.goalie) { const x = gk[p] ||= { gp: 0, w: 0 }; x.gp++; if (g.result === 'W') x.w++; continue; }
       if (isBackupGoalie(g, p)) continue;
-      const x = sk[p] ||= { gp: 0, g: 0, a: 0, pts: 0, pen: 0 };
+      const x = sk[p] ||= { gp: 0, g: 0, a: 0, pts: 0, pim: 0 };
       x.gp++; const G = g.goals.filter(y => y.scorer === p).length, A = gameAssists(g).filter(y => y === p).length;
       x.g += G; x.a += A; x.pts += G + A;
     }
-    for (const p of g.penalties || []) if (sk[p.player]) sk[p.player].pen += p.count;
+    for (const p of g.penalties || []) if (sk[p.player]) sk[p.player].pim += p.pim || 0;
   }
   return { sk, gk, team };
 }
@@ -505,7 +505,7 @@ export const SPLITS = [
 const PSTATS = [
   { k: 'gp', label: 'games', src: 'sk' }, { k: 'gp', label: 'goalie games', src: 'gk' }, { k: 'w', label: 'wins', src: 'gk' },
   { k: 'pts', label: 'points', src: 'sk' }, { k: 'a', label: 'assists', src: 'sk' }, { k: 'g', label: 'goals', src: 'sk' },
-  { k: 'pen', label: 'penalties', src: 'sk' },
+  { k: 'pim', label: 'PIM', src: 'sk', every50: true },
 ];
 export function milestones(ix) {
   const out = { team: [], players: [] };
@@ -519,10 +519,11 @@ export function milestones(ix) {
   const latest = latestSeason(ix);
   const upcoming = ix.data.games.filter(g => g.season === latest.id && g.status !== 'final').sort((a, b) => ((a.date || '9') + (a.time || '')).localeCompare((b.date || '9') + (b.time || '')));
   out.playoffNext = !upcoming.length || !!upcoming[0].playoff;
-  const splits = SPLITS.filter(sp => sp.k !== 'po' || out.playoffNext);
+  // A playoff game next: playoff milestones only. Otherwise: total and regular season.
+  const splits = SPLITS.filter(sp => out.playoffNext ? sp.k === 'po' : sp.k !== 'po');
   for (const sp of splits) for (const m of PSTATS) for (const [pid, c] of Object.entries(src[sp.k][m.src])) {
     if (!active.has(pid)) continue;
-    const n = near(c[m.k] || 0, WITHIN[m.label]);
+    const n = near(c[m.k] || 0, WITHIN[m.label], m.every50);
     if (n) out.players.push({ player: pid, stat: m.label, split: sp.k, splitLabel: sp.label, since: sp.since, value: c[m.k] || 0, ...n });
   }
   // team
@@ -538,7 +539,7 @@ export function milestones(ix) {
     ['assists', 'total', ta], ['assists', 'reg', reg.team.a], ['assists', 'po', po.team.a],
   ];
   for (const [stat, split, v] of T) {
-    if (split === 'po' && !out.playoffNext) continue;
+    if ((split === 'po') !== out.playoffNext) continue;
     const n = near(v, WITHIN[stat]); const sp = SPLITS.find(s => s.k === split);
     if (n) out.team.push({ stat, split, splitLabel: sp.label, since: stat === 'wins' ? null : sp.since, value: v, ...n });
   }
