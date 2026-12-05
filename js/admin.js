@@ -1,5 +1,5 @@
-import * as C from './core.js?v=933357d59b';
-import * as LU from './lineup.js?v=933357d59b';
+import * as C from './core.js?v=fba6adcd2e';
+import * as LU from './lineup.js?v=fba6adcd2e';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -129,6 +129,7 @@ function gameTab() {
   const cand = [...new Set([...(s.roster || []).map(e => e.player), ...f.roster])];
   const others = DATA.players.filter(p => !cand.includes(p.id) && !(f._extra || []).includes(p.id)).sort((a, b) => a.name.localeCompare(b.name));
   const inGame = f.roster.filter(p => p !== f.goalie);
+  const played = f.roster;   // scorers and assists: everyone who played, goalies included
   const popts = (sel, list = inGame, blank = '—') => `<option value="">${blank}</option>` + list.map(p => `<option value="${p}" ${p === sel ? 'selected' : ''}>${esc(pname(p))}</option>`).join('');
   const goalieCand = [...new Set([...cand.filter(p => IX.players[p]?.goalie), ...DATA.players.filter(p => p.goalie).map(p => p.id)])];
   const autoRes = autoResult(f);
@@ -168,9 +169,9 @@ function gameTab() {
   <h3 style="margin-top:1rem">Goals <span class="muted small">(${f.goals.length}${f.gf != null ? ' of ' + f.gf : ''})</span></h3>
   <div class="goalrow muted small"><span>#</span><span>Scorer</span><span>Assist 1</span><span>Assist 2</span><span>Video link (optional)</span><span></span></div>
   ${f.goals.map((x, i) => `<div class="goalrow"><span>${i + 1}</span>
-    <select data-goal="${i}" data-k="scorer">${popts(x.scorer)}</select>
-    <select data-goal="${i}" data-k="a1">${popts(x.a1, inGame, 'unassisted')}</select>
-    <select data-goal="${i}" data-k="a2">${popts(x.a2)}</select>
+    <select data-goal="${i}" data-k="scorer">${popts(x.scorer, played)}</select>
+    <select data-goal="${i}" data-k="a1">${popts(x.a1, played, 'unassisted')}</select>
+    <select data-goal="${i}" data-k="a2">${popts(x.a2, played)}</select>
     <input type="url" placeholder="https://youtu.be/…" data-goal="${i}" data-k="video" value="${esc(x.video || '')}">
     <button class="x" data-delgoal="${i}" title="Remove goal">✕</button></div>`).join('')}
   <button class="btn" id="g-addgoal">+ Goal</button>
