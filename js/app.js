@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=657c84b0e5';
-import * as C from './core.js?v=657c84b0e5';
+import * as TR from './trophies.js?v=933357d59b';
+import * as C from './core.js?v=933357d59b';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -74,8 +74,7 @@ function seasonSummary(s) {
   const gf = rec.computed ? rec.reg.gf + rec.po.gf : rec.gfAll, ga = rec.computed ? rec.reg.ga + rec.po.ga : rec.gaAll;
   // points leader & cup leader computed from lines
   const lines = [];
-  const pids = new Set((s.roster || []).map(e => e.player));
-  for (const g of IX.gamesBySeason[s.id] || []) for (const p of g.roster) pids.add(p);
+  const pids = C.seasonPeople(IX, s);
   for (const pid of pids) { const l = C.skaterSeasonLine(IX, s, pid); if (l) lines.push({ pid, ...l }); const gl = C.goalieSeasonLine(IX, s, pid); if (gl?.cup) lines.push({ pid, pts: -1, cup: gl.cup }); }
   const top = (k) => { const m = Math.max(...lines.map(l => l[k] ?? 0)); return m > 0 ? { v: m, who: lines.filter(l => l[k] === m).map(l => l.pid) } : null; };
   return { s, rec, all, gf, ga, pl: top('pts'), cup: s.tracking === 'game-log' ? top('cup') : null };
@@ -258,9 +257,9 @@ function pageSeason(id) {
   const s = IX.seasonById[id]; if (!s) return notFound();
   const x = seasonSummary(s); const gs = IX.gamesBySeason[id] || [];
   const i = IX.seasons.indexOf(s), prev = IX.seasons[i - 1], next = IX.seasons[i + 1];
-  const pids = new Set((s.roster || []).map(e => e.player)); for (const g of gs) for (const p of g.roster) pids.add(p);
+  const pids = C.seasonPeople(IX, s);
   const sk = [], gk = [];
-  for (const pid of pids) { const l = C.skaterSeasonLine(IX, s, pid); if (l && (l.gp || l.g || l.a)) sk.push({ pid, ...l }); const gl = C.goalieSeasonLine(IX, s, pid); if (gl) gk.push({ pid, ...gl }); }
+  for (const pid of pids) { const l = C.skaterSeasonLine(IX, s, pid); if (l && (l.gp || l.g || l.a || l.cup)) sk.push({ pid, ...l }); const gl = C.goalieSeasonLine(IX, s, pid); if (gl) gk.push({ pid, ...gl }); }
   const tracked = s.tracking === 'game-log';
   const ver = C.verification(IX, s);
   const skCols = [
@@ -517,7 +516,7 @@ function pageRecords() {
     return rbox(title, leaders(rows, r => r.player, r => r[k], f), box('Top 10', lb(arr, k, f, 10, min)));
   };
   // single season
-  const ss = []; for (const s of IX.seasons) for (const e of new Set([...(s.roster || []).map(e => e.player), ...(IX.gamesBySeason[s.id] || []).flatMap(g => g.roster)])) { const l = C.skaterSeasonLine(IX, s, e); if (l) ss.push({ player: e, season: s.id, ...l }); }
+  const ss = []; for (const s of IX.seasons) for (const e of C.seasonPeople(IX, s)) { const l = C.skaterSeasonLine(IX, s, e); if (l) ss.push({ player: e, season: s.id, ...l }); }
   const ssSorted = k => [...ss].sort((a, b) => b[k] - a[k]);
   const sbox = (title, k) => rbox(title, leaders(ssSorted(k), r => r.player, r => r[k], v => v, r => slink(r.season)), box('Top 10', sb(k)));
   const sb = (k) => ssSorted(k).slice(0, 10).map((c, i) => `<tr><td class="l">${i + 1}. ${plink(c.player)} <span class="muted small">${c.season}</span></td><td>${c[k]}</td></tr>`).join('');

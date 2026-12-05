@@ -1,5 +1,5 @@
-import * as C from './core.js?v=657c84b0e5';
-import * as LU from './lineup.js?v=657c84b0e5';
+import * as C from './core.js?v=933357d59b';
+import * as LU from './lineup.js?v=933357d59b';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -12,6 +12,18 @@ const pname = id => IX.players[id]?.name ?? id;
 let TAB = 'game';
 function info(html) { return `<span class="info" tabindex="0">i<span class="tip">${html}</span></span>`; }
 
+// People by name: a player's name or nickname, ignoring case, accents, dots and extra spaces.
+const nameKey = n => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[.]/g, '').replace(/\s+/g, ' ').trim();
+function findPerson(name) {
+  const k = nameKey(name);
+  return (DATA.players.find(p => nameKey(p.name) === k) || DATA.players.find(p => (p.nicknames || []).some(n => nameKey(n) === k)))?.id || null;
+}
+// A new person (e.g. a three-stars pick who doesn't play): same shape as any player, no number or position.
+function newPerson(name) {
+  let id = slug(name) || 'person', n = 2; while (DATA.players.some(p => p.id === id)) id = `${slug(name)}-${n++}`;
+  DATA.players.push({ id, name, number: null, position: null, goalie: false, sub: false, nicknames: [], links: [], initials: {}, photos: [] });
+  return id;
+}
 function reindex() { IX = C.index(DATA); saveDraft(); updateStatus(); }
 function saveDraft() { try { const s = JSON.stringify(DATA); if (s !== ORIGINAL) localStorage.setItem(DRAFT_KEY, s); else localStorage.removeItem(DRAFT_KEY); } catch { } }
 function dirty() { return JSON.stringify(DATA) !== ORIGINAL; }
@@ -164,7 +176,9 @@ function gameTab() {
   <button class="btn" id="g-addgoal">+ Goal</button>
   ${f.assists_unpaired?.length ? `<p class="small" style="margin-top:.6rem"><b>Unpaired assists (old sheet):</b> ${f.assists_unpaired.map(pname).map(esc).join(', ')}<br>${info("These came from the old grid, which didn't tie assists to goals. Leave them, or clear them once you've entered assists on each goal above.")} <a href="#" id="g-clearun">clear</a></p>` : ''}
   <h3 style="margin-top:1rem">Three stars</h3>
-  <div class="row">${[0, 1, 2].map(i => `<label>${['1st ⭐', '2nd ⭐⭐', '3rd ⭐⭐⭐'][i]}<select data-star="${i}">${popts(f.stars[i], f.roster)}</select></label>`).join('')}</div>
+  <div class="row">${[0, 1, 2].map(i => `<label>${['1st ⭐', '2nd ⭐⭐', '3rd ⭐⭐⭐'][i]}<input data-star="${i}" list="star-names" autocomplete="off" placeholder="Type a name" value="${f.stars[i] ? esc(pname(f.stars[i])) : ''}"></label>`).join('')}
+    ${info('Anyone can be a star. Type a name: if it matches a player, past or present (or a nickname), the Squawk Cup points go to them. A name that matches nobody adds a new person to the stats, like Jill Miller; typing that name again later is the same person.')}</div>
+  <datalist id="star-names">${[...new Set([...f.roster, ...DATA.players.map(p => p.id)])].map(p => `<option value="${esc(pname(p))}">`).join('')}</datalist>
   ${f.ot === 'SO' ? shootoutForm(f, popts) : ''}
   <h3 style="margin-top:1rem">Penalties</h3>
   ${f.penalties.map((p, i) => `<div class="penrow"><select data-pen="${i}" data-k="player">${popts(p.player, f.roster)}</select>
@@ -260,7 +274,14 @@ document.addEventListener('change', e => {
   }
   if (t.dataset.roster) { const p = t.dataset.roster; f.roster = t.checked ? [...f.roster, p] : f.roster.filter(x => x !== p); return render(); }
   if (t.dataset.goal !== undefined && t.tagName === 'SELECT') { f.goals[+t.dataset.goal][t.dataset.k] = t.value || null; return; }
-  if (t.dataset.star !== undefined) { f.stars[+t.dataset.star] = t.value || null; return; }
+  if (t.dataset.star !== undefined) {   // a typed name: an existing person, or (after asking) a new one
+    const i = +t.dataset.star, name = t.value.trim().replace(/\s+/g, ' ');
+    if (!name) { f.stars[i] = null; return; }
+    const id = findPerson(name);
+    if (id) { f.stars[i] = id; t.value = pname(id); return; }
+    if (!confirm(`Nobody named "${name}" is in the stats yet. Add ${name} as a new person?`)) { t.value = f.stars[i] ? pname(f.stars[i]) : ''; return; }
+    f.stars[i] = newPerson(name); reindex(); return render();
+  }
   if (t.dataset.so) { const so = f.shootout ||= { goals: [], misses: [], goalie: f.goalie || null, saves: null, ga: null }; so[t.dataset.so] = t.dataset.so === 'goalie' ? (t.value || null) : (t.value === '' ? null : +t.value); return; }
   if (t.dataset.sog !== undefined) { f.shootout.goals[+t.dataset.sog] = t.value || null; return; }
   if (t.dataset.som !== undefined) { f.shootout.misses[+t.dataset.som] = t.value || null; return; }

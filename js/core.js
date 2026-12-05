@@ -43,17 +43,18 @@ export function skaterSeasonLine(ix, season, pid) {
   const line = { season: s.id, gp: 0, g: 0, a: 0, pts: 0, cup: 0, pen: 0, pim: 0, vg: 0, gwg: 0, verified: true, number: entry?.number, pos: entry?.pos, tags: entry?.tags || [] };
   const sp = starPoints(ix.data, s.id);
   for (const g of gs) {
+    // Squawk Cup points go to whoever got the star, in the lineup or not (the goalie of record's go on the goalie line)
+    if (g.goalie !== pid) g.stars.forEach((st, i) => { if (st === pid) line.cup += sp[i] || 0; });
     if (!g.roster.includes(pid) || g.goalie === pid || isBackupGoalie(g, pid)) continue;
     line.gp++;
     const goals = g.goals.filter(x => x.scorer === pid);
     line.g += goals.length; line.vg += goals.filter(x => x.video).length;
     line.a += count(gameAssists(g), pid);
-    g.stars.forEach((st, i) => { if (st === pid) line.cup += sp[i] || 0; });
     for (const p of g.penalties || []) if (p.player === pid) { line.pen += p.count; line.pim += p.pim; }
   }
   line.pts = line.g + line.a;
-  if (!line.gp && !entry) return null;
-  if (!line.gp && entry?.pos === 'G') return null;
+  if (!line.gp && !line.cup && !entry) return null;
+  if (!line.gp && !line.cup && entry?.pos === 'G') return null;
   return line;
 }
 
@@ -321,16 +322,19 @@ export function nextSeasonId(id) {
 }
 
 // ---------- careers ----------
+// Everyone with a line in a season: the season roster, every game lineup, and every three-stars pick (stars can go
+// to anyone, including people who don't play, like Jill Miller).
+export const seasonPeople = (ix, s) => new Set([...(s.roster || []).map(e => e.player),
+  ...(ix.gamesBySeason[s.id] || []).flatMap(g => [...(g.roster || []), ...(g.stars || []).filter(Boolean)])]);
 export function careers(ix, { includeExcluded = false, seasonFilter = null } = {}) {
   const sk = {}, gk = {};
   for (const s of ix.seasons) {
     if (!includeExcluded && !s.in_totals) continue;
     if (seasonFilter && !seasonFilter(s)) continue;
-    const pids = new Set((s.roster || []).map(e => e.player));
-    for (const g of ix.gamesBySeason[s.id] || []) for (const p of g.roster || []) pids.add(p);
+    const pids = seasonPeople(ix, s);
     for (const pid of pids) {
       const l = skaterSeasonLine(ix, s, pid);
-      if (l && (l.gp || l.g || l.a)) {
+      if (l && (l.gp || l.g || l.a || l.cup)) {
         const c = sk[pid] ||= { player: pid, seasons: 0, gp: 0, g: 0, a: 0, pts: 0, cup: 0, pen: 0, pim: 0, vg: 0, first: s.id, last: s.id, champs: 0, pres: 0, lines: [] };
         c.seasons++; c.gp += l.gp; c.g += l.g; c.a += l.a; c.pts += l.pts; c.cup += l.cup; c.pen += l.pen; c.pim += l.pim; c.vg += l.vg; c.last = s.id;
         if (s.champion) c.champs++; if (s.presidents) c.pres++; c.lines.push(l);
