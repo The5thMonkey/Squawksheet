@@ -676,3 +676,8 @@ body{overflow-x:clip}
 .hb-strip .tlogo{height:1.6rem;width:auto}
 .hb-strip a.gs .tlogo,.hb-strip a.gs img{filter:grayscale(1);opacity:.75}
 @media (max-width:640px){ .hb-photos img{width:2.6rem;height:2.6rem} .hb-strip .tlogo{height:1.35rem} }
+
+/* ---------- the clipboard hangs on the bottom shelf, right of the TV and partly behind the Squawk Cup ---------- */
+.tc-pucks-wrap .tc-clip{position:absolute;left:calc(48% + 2.6rem);bottom:calc(100% - 1.2rem);z-index:0;width:clamp(84px,8.4vw,118px);filter:brightness(.9)}
+.tc-pucks-wrap .tc-clip:hover{filter:none}
+@media (max-width:700px){ .tc-pucks-wrap .tc-clip{display:none} }

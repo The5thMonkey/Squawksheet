@@ -1,5 +1,5 @@
-import * as C from './core.js?v=fba6adcd2e';
-import * as LU from './lineup.js?v=fba6adcd2e';
+import * as C from './core.js?v=78689ba184';
+import * as LU from './lineup.js?v=78689ba184';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -129,7 +129,7 @@ function gameTab() {
   const cand = [...new Set([...(s.roster || []).map(e => e.player), ...f.roster])];
   const others = DATA.players.filter(p => !cand.includes(p.id) && !(f._extra || []).includes(p.id)).sort((a, b) => a.name.localeCompare(b.name));
   const inGame = f.roster.filter(p => p !== f.goalie);
-  const played = f.roster;   // scorers and assists: everyone who played, goalies included
+  const played = f.roster;   // scorers, assists and shootout shooters: everyone who played, goalies included
   const popts = (sel, list = inGame, blank = '—') => `<option value="">${blank}</option>` + list.map(p => `<option value="${p}" ${p === sel ? 'selected' : ''}>${esc(pname(p))}</option>`).join('');
   const goalieCand = [...new Set([...cand.filter(p => IX.players[p]?.goalie), ...DATA.players.filter(p => p.goalie).map(p => p.id)])];
   const autoRes = autoResult(f);
@@ -214,9 +214,9 @@ function shootoutForm(f, popts) {
   <div class="row"><label>Our goalie<select data-so="goalie"><option value="">—</option>${gcand.map(p => `<option value="${p}" ${p === so.goalie ? 'selected' : ''}>${esc(pname(p))}</option>`).join('')}</select></label>
     <label>Saves<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-so="saves" value="${so.saves ?? ''}"></label>
     <label>Goals allowed<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-so="ga" value="${so.ga ?? ''}"></label></div>
-  <div class="row">${(so.goals || []).map((p, i) => `<label>Shootout goal ${i + 1}<select data-sog="${i}">${popts(p)}</select></label> <button class="x" data-delsog="${i}">✕</button>`).join('')}
+  <div class="row">${(so.goals || []).map((p, i) => `<label>Shootout goal ${i + 1}<select data-sog="${i}">${popts(p, played)}</select></label> <button class="x" data-delsog="${i}">✕</button>`).join('')}
     <button class="btn" id="g-addsog">+ Shootout goal</button></div>
-  <div class="row">${(so.misses || []).map((p, i) => `<label>Shootout miss ${i + 1}<select data-som="${i}">${popts(p)}</select></label> <button class="x" data-delsom="${i}">✕</button>`).join('')}
+  <div class="row">${(so.misses || []).map((p, i) => `<label>Shootout miss ${i + 1}<select data-som="${i}">${popts(p, played)}</select></label> <button class="x" data-delsom="${i}">✕</button>`).join('')}
     <button class="btn" id="g-addsom">+ Shootout miss</button></div>`;
 }
 function autoResult(f) {

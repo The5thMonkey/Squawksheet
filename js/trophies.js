@@ -989,10 +989,12 @@ function micSVG() {
   </svg>`;
 }
 // A clipboard leaning in the back corner of the top shelf
+// Hangs from a nail on the back wall by a loop of string through the clip.
 function clipboardSVG() {
-  return `<svg viewBox="0 0 110 150" class="cl-svg" role="img" aria-label="Clipboard: Players too good for this league: SAM">
-  <ellipse cx="62" cy="148" rx="44" ry="2.4" fill="#000" opacity=".35"/>
-  <g transform="rotate(8 60 148)">
+  return `<svg viewBox="0 -26 116 176" class="cl-svg" role="img" aria-label="Clipboard: Players too good for this league: SAM">
+  <path d="M58 -20 L46 4 M58 -20 L70 4" stroke="#e8e1cf" stroke-width="1.8" fill="none"/>
+  <circle cx="58" cy="-21" r="3.4" fill="#8a8f94" stroke="${INK}" stroke-width="1.4"/><circle cx="57" cy="-22" r="1" fill="#f1f1f1"/>
+  <g transform="rotate(3 58 -20)">
     <rect x="12" y="10" width="92" height="138" rx="6" fill="#a8743c" stroke="${INK}" stroke-width="2.4"/>
     <path d="M18 16 L98 16" stroke="#c99560" stroke-width="2" opacity=".7"/>
     <rect x="20" y="22" width="76" height="118" fill="#fbfaf4" stroke="#bdbbb0" stroke-width="1"/>
@@ -1060,7 +1062,7 @@ export function trophyCase(ctx) {
       <div class="tc-spots" aria-hidden="true"><i></i><i></i><i></i></div>
       ${ctx.runnerUps.length ? `<div class="tc-rail-wrap"><div class="tc-rail"></div><div class="tc-medals">${medals}</div>
         </div>` : ''}
-      <div class="tc-shelf tc-top"><div class="tc-clip" title="Players too good for this league">${clipboardSVG()}</div>
+      <div class="tc-shelf tc-top">
         ${ctx.papers?.length ? `<div class="tc-papers" aria-label="Front pages">${ctx.papers.map(paperFrame).join('')}</div>` : ''}
         ${ctx.artRoss.length ? `<button class="tc-item tc-mini" type="button" data-trophy="ross" aria-label="Art Ross Trophy: see the winners">
           <div class="tc-mini-ross">${artRoss(ctx.artRoss, false)}</div><div class="tc-card">Art Ross Trophy<br><b>Points leaders</b></div></button>` : '<div></div>'}
@@ -1071,7 +1073,7 @@ export function trophyCase(ctx) {
           <div class="tc-mini-rocket">${rocketSVG(ctx.rocket)}</div><div class="tc-card">"Rocket" Richard Trophy<br><b>Goal leaders</b></div></button>` : '<div></div>'}
       </div>
       <div class="tc-board"><span class="tc-scratch">${scratchSVG()}</span></div>
-      <div class="tc-shelf tc-level2"><div class="tc-mic" title="Hot dogs and karaoke?">${micSVG()}</div><div class="tc-foil" title="Somebody had hot dogs">${foilPileSVG()}</div><div class="tc-jersey" aria-hidden="true">${jerseySVG()}</div>${pres}<div class="tc-pucks-wrap">${tvHTML()}${ctx.cups.length ? `<button class="tc-item tc-pucks" type="button" data-trophy="pucks" aria-label="Squawk Cup winners: look at the pucks">${puckPileSVG(ctx.cups, true)}<div class="tc-card">Squawk 🏆 winners<br><b>${ctx.cups.length} season${ctx.cups.length === 1 ? '' : 's'}</b></div></button>` : ''}</div>
+      <div class="tc-shelf tc-level2"><div class="tc-mic" title="Hot dogs and karaoke?">${micSVG()}</div><div class="tc-foil" title="Somebody had hot dogs">${foilPileSVG()}</div><div class="tc-jersey" aria-hidden="true">${jerseySVG()}</div>${pres}<div class="tc-pucks-wrap">${tvHTML()}<div class="tc-clip" title="Players too good for this league">${clipboardSVG()}</div>${ctx.cups.length ? `<button class="tc-item tc-pucks" type="button" data-trophy="pucks" aria-label="Squawk Cup winners: look at the pucks">${puckPileSVG(ctx.cups, true)}<div class="tc-card">Squawk 🏆 winners<br><b>${ctx.cups.length} season${ctx.cups.length === 1 ? '' : 's'}</b></div></button>` : ''}</div>
         <div class="tc-squawkcup has-tip" title="The Squawk Cup">${squawkCupSVG()}<div class="tc-baseball" title="A worn-out baseball">${baseballSVG()}</div></div></div>
       <div class="tc-board"></div>
       <span class="tc-squives">${squivesSVG()}</span>${stickyHTML()}
