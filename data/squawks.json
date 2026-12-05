@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-05",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -5632,6 +5632,13 @@
       "skater"
      ],
      "initials": "BsV"
+    },
+    {
+     "player": "jill-miller",
+     "pos": "F",
+     "number": null,
+     "tags": [],
+     "initials": "JM"
     },
     {
      "player": "mark-kinz",
@@ -12957,6 +12964,7 @@
     "jeff-stackhouse",
     "michael-dunn-bernstein",
     "nick-berry",
+    "jill-miller",
     "chayne-husband"
    ],
    "goalie": "ben-volinski",
@@ -16026,23 +16034,116 @@
    "date": "2026-12-04",
    "time": "23:35",
    "opponent": "AMW",
-   "result": null,
+   "result": "W",
    "ot": null,
-   "gf": null,
-   "ga": null,
+   "gf": 7,
+   "ga": 1,
    "playoff": false,
    "championship": false,
-   "roster": [],
-   "goalie": null,
-   "goals": [],
+   "roster": [
+    "dennis-griffis",
+    "sei-harris",
+    "will-murphy",
+    "chayne-husband",
+    "michael-dunn-bernstein",
+    "sean-henderson",
+    "evan-baechler",
+    "thomas-fischer",
+    "robert-otero",
+    "evan-miller",
+    "mark-kinz"
+   ],
+   "goalie": "dennis-griffis",
+   "goals": [
+    {
+     "scorer": "will-murphy",
+     "a1": "chayne-husband",
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "sei-harris",
+     "a1": "thomas-fischer",
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "robert-otero",
+     "a1": "will-murphy",
+     "a2": null,
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "chayne-husband",
+     "a1": "mark-kinz",
+     "a2": "dennis-griffis",
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "evan-miller",
+     "a1": "sei-harris",
+     "a2": "sean-henderson",
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "evan-baechler",
+     "a1": "sean-henderson",
+     "a2": "mark-kinz",
+     "video": null,
+     "verified": false
+    },
+    {
+     "scorer": "evan-miller",
+     "a1": "sean-henderson",
+     "a2": null,
+     "video": null,
+     "verified": false
+    }
+   ],
    "assists_unpaired": [],
-   "stars": [],
+   "stars": [
+    "sean-henderson",
+    "will-murphy",
+    "randy-margolis"
+   ],
    "penalties": [],
-   "shots_for": null,
-   "shots_against": null,
+   "shots_for": 34,
+   "shots_against": 10,
    "links": [],
    "source": "season-tab",
-   "status": "scheduled"
+   "status": "final",
+   "lineup": {
+    "f": [
+     [
+      "sei-harris",
+      "will-murphy",
+      "chayne-husband"
+     ],
+     [
+      "michael-dunn-bernstein",
+      "sean-henderson",
+      "evan-baechler"
+     ]
+    ],
+    "d": [
+     [
+      "thomas-fischer",
+      "robert-otero"
+     ],
+     [
+      "evan-miller",
+      "mark-kinz"
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   }
   }
  ],
  "awards": [
@@ -22174,23 +22275,25 @@
    "championship": false,
    "source_id": "45763484",
    "date": "2026-12-04",
-   "time": "20:45"
+   "time": "20:45",
+   "ot": null
   },
   {
    "season": "F26",
    "slot": "10:05 PM",
    "home": "HMR",
    "away": "NOR",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 3,
+   "away_score": 4,
    "home_shots": null,
    "away_shots": null,
-   "winner": null,
+   "winner": "AwayOT",
    "playoff": false,
    "championship": false,
    "source_id": "45763486",
    "date": "2026-12-04",
-   "time": "22:10"
+   "time": "22:10",
+   "ot": "SO"
   },
   {
    "season": "F26",
