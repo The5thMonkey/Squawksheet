@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -15945,7 +15945,8 @@
     "goalie": "ben-volinski",
     "saves": 2,
     "ga": 1
-   }
+   },
+   "notes": "Arguably the most competitive game this season. Puck Fiction's showboat star player ran the show. On to the shootout and despite his efforts to avoid it, the team forced him go in the 4th because you play to win the game."
   },
   {
    "id": "F26-13",
@@ -16112,7 +16113,7 @@
     "randy-margolis"
    ],
    "penalties": [],
-   "shots_for": 34,
+   "shots_for": 26,
    "shots_against": 10,
    "links": [],
    "source": "season-tab",
@@ -16143,7 +16144,45 @@
     "g": [
      "dennis-griffis"
     ]
-   }
+   },
+   "notes": "With coach Randy \"Give em the boot\" Margolis on the bench, the Squawks asserted their dominance over the flightless mammals. If Mikey and #10 hadn't tried wrastlin' throughout the game, Meow could've easily been mistaken for the Bandits."
+  },
+  {
+   "id": "F26-15",
+   "season": "F26",
+   "date": "2026-12-11",
+   "time": "20:40",
+   "opponent": "NOR",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": true,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [],
+    "d": [],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled"
   }
  ],
  "awards": [
@@ -22250,27 +22289,28 @@
    "slot": "7:15 PM",
    "home": "CHF",
    "away": "FIC",
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
+   "home_score": 3,
+   "away_score": 4,
+   "home_shots": 33,
+   "away_shots": 31,
+   "winner": "Away",
    "playoff": false,
    "championship": false,
    "source_id": "45763483",
    "date": "2026-12-04",
-   "time": "19:20"
+   "time": "19:20",
+   "ot": null
   },
   {
    "season": "F26",
    "slot": "8:40 PM",
    "home": "DKM",
    "away": "BDB",
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
+   "home_score": 4,
+   "away_score": 2,
+   "home_shots": 37,
+   "away_shots": 14,
+   "winner": "Home",
    "playoff": false,
    "championship": false,
    "source_id": "45763484",
@@ -22284,10 +22324,10 @@
    "home": "HMR",
    "away": "NOR",
    "home_score": 3,
-   "away_score": 4,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": "AwayOT",
+   "away_score": 3,
+   "home_shots": 31,
+   "away_shots": 31,
+   "winner": "Tie",
    "playoff": false,
    "championship": false,
    "source_id": "45763486",
