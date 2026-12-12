@@ -45,7 +45,7 @@ const M = {
   wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
   bot:   { name: 'Points per game against the bottom 2, above career average', nick: 'Bottom Feeder Merchant', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
-  ben:   { name: 'Points per game against the bottom 2, compared with career average (the smallest difference)', nick: 'A Benevolent God', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
+  ben:   { name: 'Points per game against the bottom 2, compared with career average (the lowest)', nick: 'A Benevolent God', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
   gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
   bpts:  { name: 'Most points in one game', nick: 'Career Night', fmt: v => plural(v, 'point'), kind: -0.3 },
   bg:    { name: 'Most goals in one game', nick: 'Big Game Hunter', fmt: v => plural(v, 'goal'), kind: -0.3 },
@@ -172,9 +172,9 @@ export function boards(ix, C) {
   // The teams are worked out season by season from that season's division standings, so an unfinished season uses the
   // standings as they are now and the numbers move week to week.
   //  Big Game Performer: every playoff game, plus regular-season games against the season's top 2 (the other two of the top 3
-  //    when the Squawks are top 2). Qualifies at +0.20 or more (owner), not by rank.
+  //    when the Squawks are top 2). Qualifies at +0.15 or more (owner), not by rank.
   //  Bottom Feeder Merchant / A Benevolent God: regular-season games against the season's bottom 2 (the other two of the bottom
-  //    3 when the Squawks are bottom 2); the highest and the lowest differences.
+  //    3 when the Squawks are bottom 2); the top 3 highest and the top 3 lowest differences (owner: top 3 for these, no threshold).
   const car = {}; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l?.gp) { const r = car[e.player] ||= { gp: 0, pts: 0 }; r.gp += l.gp; r.pts += l.g + l.a; } }
   const pick2 = list => (list.slice(0, 2).includes('WSQ') ? list.slice(0, 3) : list.slice(0, 2)).filter(t => t !== 'WSQ');
   const topT = {}, botT = {};
@@ -183,7 +183,7 @@ export function boards(ix, C) {
     return Object.entries(o).filter(([p, r]) => r.gp >= 5 && car[p]?.gp).map(([p, r]) => { const a = r.pts / r.gp, cp = car[p].pts / car[p].gp;
       return { p, v: a - cp, gp: r.gp, ppg: a, career: cp, note: `${n2(a)} in ${r.gp} games vs ${n2(cp)} over a career` }; }); };
   push('bgp', { id: 'allTime', label: 'Playoffs and games against each season\'s top 2, since Fall 2024', w: 0 },
-    diffRows(g => g.playoff || topT[g.season]?.has(g.opponent)), { min: 'at least 5 big games', qualify: r => r.v >= 0.2 });
+    diffRows(g => g.playoff || topT[g.season]?.has(g.opponent)), { min: 'at least 5 big games', qualify: r => r.v >= 0.15 });
   const bot = diffRows(g => !g.playoff && botT[g.season]?.has(g.opponent));
   push('bot', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot.filter(r => r.v > 0), { min: 'at least 5 games' });
   push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot, { min: 'at least 5 games' });
