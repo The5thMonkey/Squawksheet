@@ -728,3 +728,19 @@ body{overflow-x:clip}
 @media (max-width:640px){
   .led-d,.led-c{height:1.25rem} .led{padding:.28rem .35rem .1rem;border-radius:.45rem;gap:.08rem} .led-g{padding-bottom:.65rem;gap:.08rem} .led-u{font-size:.48rem;letter-spacing:.06em}
   .ng-opp{font-size:1.05rem;gap:.4rem} .ng-opp .tlogo{width:2.2rem;height:2.2rem} .ng-top{gap:.45rem} .ng-when{font-size:.95rem} }
+
+/* ---------- home page: player spotlight (the next-game card while there's no next game) ---------- */
+.sp .sp-p{transform:translate(-50%,-50%)}
+.sp .sp-p .ng-ph{width:24cqw;height:24cqw}
+.sp .sp-p .ng-no{left:calc(50% + 7.5cqw);top:0;font-size:max(10px,3.6cqw)}
+.sp .sp-p .ng-nm{font-size:max(11px,4cqw);margin-top:.35em}
+.sp-box{position:absolute;left:7%;right:7%;top:53%;background:#ffffffeb;border:2px solid #16212b;border-radius:10px;padding:2.2cqw 3cqw;box-shadow:0 4px 10px #0003;text-align:center}
+.sp-stat{font:700 max(12px,4.2cqw)/1.15 var(--head);color:var(--sq-black);text-transform:uppercase}
+.sp-nick{display:block;color:var(--sq-secondary);text-transform:none;font-size:.95em;margin-top:.15em}
+.sp-filter{font-size:max(10px,2.9cqw);color:#55606b;margin-top:.35em}
+.sp-val{margin-top:.45em;font:700 max(14px,5.6cqw)/1.1 var(--head);color:var(--sq-black)}
+.sp-rank{display:inline-block;background:var(--sq-primary);border:2px solid #16212b;border-radius:6px;padding:.05em .4em;font-size:.7em;vertical-align:.15em;margin-left:.2em}
+.sp-extra{font-size:max(10px,2.8cqw);color:#55606b;margin-top:.25em}
+.sp-top{list-style:none;margin:.7em 0 0;padding:.5em 0 0;border-top:1px solid #c9d4de;font-size:max(10px,3cqw);text-align:left}
+.sp-top li{display:grid;grid-template-columns:2.6em 1fr auto;gap:.5em;padding:.12em .3em;border-radius:4px}
+.sp-top li.me{background:#a6c1da55;font-weight:700}

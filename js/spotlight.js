@@ -1,0 +1,263 @@
+// Player spotlight: shown on the home page while there's no next game. One player a day (changes at midnight Pacific),
+// each with a stat they rank top 3 in. "Top 3" means at most three players are at or above their value, so a big tie
+// doesn't count. Stats are cut by filters (era, season, term, year, playoffs, home/away, opponent, wins/losses...) to find
+// something everyone leads in. Combinations already shown elsewhere on the site (season, career and vs-team tables) are
+// left out. Everything here is worked out in the browser from data/squawks.json; nothing is stored.
+
+const ORD = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+const n2 = v => v == null ? '–' : (Math.round(v * 100) / 100).toFixed(2);
+const pct = v => v == null ? '–' : (v * 100).toFixed(1) + '%';
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+// Metrics. kind decides how interesting a pick is (lower = preferred); fmt renders a value; asc = lower is better.
+const M = {
+  // skater counts and rates (game log)
+  g:     { name: 'Goals', nick: 'Lamp Lighter', fmt: v => plural(v, 'goal') },
+  a:     { name: 'Assists', nick: 'The Setup Man', fmt: v => plural(v, 'assist') },
+  pts:   { name: 'Points', nick: 'Point Machine', fmt: v => plural(v, 'point') },
+  a1:    { name: 'Primary assists', nick: 'First Pass', fmt: v => plural(v, 'primary assist'), kind: 0.2 },
+  gwg:   { name: 'Game-winning goals', nick: 'The Closer', fmt: v => plural(v, 'game-winner'), kind: -0.3 },
+  unast: { name: 'Unassisted goals', nick: 'Solo Act', fmt: v => plural(v, 'unassisted goal'), kind: -0.2 },
+  mpg:   { name: 'Multi-point games', nick: 'Multi-Tool', fmt: v => plural(v, 'multi-point game'), kind: -0.2 },
+  mgg:   { name: 'Multi-goal games', nick: 'Double Trouble', fmt: v => plural(v, 'multi-goal game'), kind: -0.2 },
+  hat:   { name: 'Hat tricks', nick: 'Triples is best', fmt: v => plural(v, 'hat trick'), kind: -0.4 },
+  stars: { name: 'Three-star selections', nick: 'Star Power', fmt: v => plural(v, 'star'), kind: 0.1 },
+  first: { name: 'First stars', nick: 'Top Billing', fmt: v => plural(v, 'first star'), kind: -0.1 },
+  pim:   { name: 'Penalty minutes', nick: 'Sin Bin Regular', fmt: v => `${v} PIM`, kind: 0.2 },
+  gp:    { name: 'Games played', nick: 'Always There', fmt: v => plural(v, 'game'), kind: 0.8 },
+  gpg:   { name: 'Goals per game', nick: 'Sniper, keep Sniping', fmt: v => `${n2(v)} goals per game`, rate: 1 },
+  ppg:   { name: 'Points per game', nick: 'Production Line', fmt: v => `${n2(v)} points per game`, rate: 1 },
+  ag:    { name: 'Assists per goal', nick: 'Johnny Appleseed', fmt: v => `${n2(v)} assists per goal`, rate: 1, kind: -0.2 },
+  win:   { name: 'Win % in the lineup', nick: 'Good Luck Charm', fmt: v => `${pct(v)} wins`, rate: 1, kind: 0.3 },
+  // goalies (game log)
+  gw:    { name: 'Goalie wins', nick: 'Winning Ways', fmt: v => plural(v, 'win') },
+  gso:   { name: 'Shutouts', nick: 'Brick Wall', fmt: v => plural(v, 'shutout'), kind: -0.2 },
+  sv:    { name: 'Saves', nick: 'Busy Night Shift', fmt: v => plural(v, 'save') },
+  low:   { name: 'Games allowing one goal or fewer', nick: 'Lockdown', fmt: v => plural(v, 'game'), kind: -0.1 },
+  gaa:   { name: 'Goals against average', nick: 'Kryptonite', fmt: v => `${n2(v)} GAA`, rate: 1, asc: 1 },
+  svp:   { name: 'Save percentage', nick: 'The Vault', fmt: v => `${(v).toFixed(3).replace(/^0/, '')} save %`, rate: 1 },
+  // streaks and single games (every logged game)
+  iron:  { name: 'Consecutive games played', nick: 'Iron Man', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sg:    { name: 'Consecutive games with a goal', nick: "We're Going Streaking!", fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sp:    { name: 'Consecutive games with a point', nick: 'Hot Hand', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sa:    { name: 'Consecutive games with an assist', nick: 'Assembly Line', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sstar: { name: 'Consecutive games as a three star', nick: 'Star Search', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
+  bpts:  { name: 'Most points in one game', nick: 'Career Night', fmt: v => plural(v, 'point'), kind: -0.3 },
+  bg:    { name: 'Most goals in one game', nick: 'Big Game Hunter', fmt: v => plural(v, 'goal'), kind: -0.3 },
+  ba:    { name: 'Most assists in one game', nick: 'Dish Night', fmt: v => plural(v, 'assist'), kind: -0.3 },
+  bsv:   { name: 'Most saves in one game', nick: 'Standing on His Head', fmt: v => plural(v, 'save'), kind: -0.3 },
+  duo:   { name: 'Goals set up by each other', nick: 'Dynamic Duo', fmt: v => plural(v, 'goal'), kind: -0.6, pair: 1 },
+  // season totals (every season, including before the game log)
+  tg:    { name: 'Goals', nick: 'Lamp Lighter', fmt: v => plural(v, 'goal') },
+  ta:    { name: 'Assists', nick: 'The Setup Man', fmt: v => plural(v, 'assist') },
+  tpts:  { name: 'Points', nick: 'Point Machine', fmt: v => plural(v, 'point') },
+  tgpa:  { name: 'Goals per assist', nick: 'Pure Finisher', fmt: v => `${n2(v)} goals per assist`, rate: 1, kind: -0.2 },
+  tag:   { name: 'Assists per goal', nick: 'Johnny Appleseed', fmt: v => `${n2(v)} assists per goal`, rate: 1, kind: -0.2 },
+  dpts:  { name: 'Points as a defenseman', nick: 'Leading Actor in a Supporting Role', fmt: v => plural(v, 'point'), kind: -0.4 },
+  pace:  { name: 'Best single-season goals per game', nick: 'On Pace', fmt: v => `${n2(v)} goals per game`, rate: 1, kind: -0.2 },
+  glue:  { name: 'Squawk Cup points per season', nick: 'Glue Guy', fmt: v => `${n2(v)} Cup points per season`, rate: 1, kind: -0.3 },
+  tgw:   { name: 'Goalie wins', nick: 'Winning Ways', fmt: v => plural(v, 'win') },
+};
+
+// Combinations the site already shows somewhere (season and career tables, team pages), so never spotlighted.
+const SHOWN = { all: ['gp', 'g', 'a', 'pts', 'ppg', 'gpg', 'pim', 'gw', 'gso', 'gaa', 'svp'], season: ['gp', 'g', 'a', 'pts', 'ppg', 'gpg', 'pim', 'gw', 'gso', 'gaa', 'svp'], opp: ['gp', 'g', 'a', 'pts', 'ppg', 'stars'] };
+
+// Home/away for every logged game: the game's own field, else the league site's row for the same game (league rows have no
+// dates, so they're paired by opponent and playoff flag in order, and only when the counts agree).
+function homeAwayMap(ix, games) {
+  const out = {};
+  const bySeason = {};
+  for (const g of games) (bySeason[g.season] ||= []).push(g);
+  for (const [sid, gs] of Object.entries(bySeason)) {
+    const rows = {}; for (const x of ix.data.league_games || []) if (x.season === sid && (x.home === 'WSQ' || x.away === 'WSQ') && x.home_score != null) (rows[`${x.home === 'WSQ' ? x.away : x.home}|${!!x.playoff}`] ||= []).push(x);
+    const mine = {}; for (const g of gs) (mine[`${g.opponent}|${!!g.playoff}`] ||= []).push(g);
+    for (const [k, list] of Object.entries(mine)) { const L = rows[k]; if (L && L.length === list.length) list.forEach((g, i) => { out[g.id] = L[i].home === 'WSQ' ? 'home' : 'away'; }); }
+  }
+  for (const g of games) if (g.home_away) out[g.id] = g.home_away;
+  return out;
+}
+
+export function boards(ix, C) {
+  const tname = c => ix.data.teams[c] || c;
+  const seasons = ix.seasons;
+  const games = seasons.flatMap(s => ix.gamesBySeason[s.id] || []).filter(C.final);
+  const ha = homeAwayMap(ix, games);
+  const skatersOf = g => g.roster.filter(p => p !== g.goalie && !C.isBackupGoalie(g, p));
+  const sOf = id => ix.seasonById[id];
+  // per-game facts
+  const facts = games.map(g => {
+    const sk = skatersOf(g), goals = {}, ast = {}, a1 = {}, un = {};
+    for (const x of g.goals) { goals[x.scorer] = (goals[x.scorer] || 0) + 1; if (x.a1) { ast[x.a1] = (ast[x.a1] || 0) + 1; a1[x.a1] = (a1[x.a1] || 0) + 1; } else un[x.scorer] = (un[x.scorer] || 0) + 1; if (x.a2) ast[x.a2] = (ast[x.a2] || 0) + 1; }
+    for (const p of g.assists_unpaired || []) ast[p] = (ast[p] || 0) + 1;
+    // game-winner: the Squawks goal that put them one past the other team's final total (not in shootout games, and only
+    // when every goal is logged)
+    const gwg = g.result === 'W' && g.ot !== 'SO' && g.goals.length === g.gf ? g.goals[g.ga]?.scorer : null;
+    const pim = {}; for (const p of g.penalties || []) pim[p.player] = (pim[p.player] || 0) + (p.pim || 0);
+    const gaG = C.goalieGA(g);
+    return { g, sk, goals, ast, a1, un, gwg, pim, gaG, saves: g.shots_against != null ? g.shots_against - gaG : null };
+  });
+  // filters over logged games
+  const F = [{ id: 'all', label: 'Since Fall 2024 (every logged game)', w: 0, test: () => true }];
+  for (const s of seasons) if ((ix.gamesBySeason[s.id] || []).some(C.final)) F.push({ id: 'season', label: s.name, w: 0.4, test: g => g.season === s.id });
+  for (const t of ['Winter', 'Summer', 'Fall']) F.push({ id: 'term', label: `${t} seasons, since Fall 2024`, w: 0.35, test: g => sOf(g.season)?.term === t });
+  F.push({ id: 'po', label: 'Playoffs, since Fall 2024', w: 0.3, test: g => g.playoff }, { id: 'reg', label: 'Regular season, since Fall 2024', w: 0.3, test: g => !g.playoff },
+    { id: 'champ', label: 'Championship games', w: 0.3, test: g => g.championship },
+    { id: 'home', label: 'Home games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'home' }, { id: 'away', label: 'Away games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'away' },
+    { id: 'wins', label: 'In wins, since Fall 2024', w: 0.5, test: g => g.result === 'W' }, { id: 'loss', label: 'In losses, since Fall 2024', w: 0.5, test: g => g.result === 'L' || g.result === 'OTL' },
+    { id: 'close', label: 'One-goal games, since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) === 1 },
+    { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
+  for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}, since Fall 2024`, w: 0.6, test: g => g.opponent === c });
+
+  const out = [];
+  const push = (metric, filter, rows, extra = {}) => {
+    if (SHOWN[filter.id]?.includes(metric)) return;
+    const m = M[metric]; rows = rows.filter(r => r.v != null && (m.asc ? true : r.v > 0));
+    if (!rows.length) return;
+    rows.sort((a, b) => m.asc ? a.v - b.v : b.v - a.v);
+    out.push({ metric, m, filter, rows, ...extra });
+  };
+  const add = (o, k, v = 1) => { o[k] = (o[k] || 0) + v; };
+  for (const f of F) {
+    const fs = facts.filter(x => f.test(x.g)); if (!fs.length) continue;
+    const S = {}; const sk = p => S[p] ||= { gp: 0, g: 0, a: 0, a1: 0, gwg: 0, unast: 0, mpg: 0, mgg: 0, hat: 0, stars: 0, first: 0, pim: 0, w: 0 };
+    const Gl = {}; const gl = p => Gl[p] ||= { gp: 0, w: 0, so: 0, sv: 0, svGames: 0, gaS: 0, ga: 0, low: 0 };
+    for (const x of fs) {
+      const { g } = x;
+      for (const p of x.sk) { const r = sk(p); const gg = x.goals[p] || 0, aa = x.ast[p] || 0;
+        r.gp++; r.g += gg; r.a += aa; r.a1 += x.a1[p] || 0; r.unast += x.un[p] || 0; r.pim += x.pim[p] || 0;
+        if (x.gwg === p) r.gwg++; if (gg + aa >= 2) r.mpg++; if (gg >= 2) r.mgg++; if (gg >= 3) r.hat++; if (g.result === 'W') r.w++;
+        g.stars.forEach((st, i) => { if (st === p) { r.stars++; if (i === 0) r.first++; } }); }
+      if (g.goalie) { const r = gl(g.goalie); r.gp++; if (g.result === 'W') r.w++; r.ga += x.gaG;
+        if (x.gaG === 0 && !C.shootoutLoss(g)) r.so++; if (x.gaG <= 1) r.low++;
+        if (x.saves != null) { r.sv += x.saves; r.svGames++; r.gaS += x.gaG; } }
+    }
+    const skRows = k => Object.entries(S).map(([p, r]) => ({ p, v: r[k] }));
+    for (const k of ['g', 'a', 'a1', 'gwg', 'unast', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
+    push('pts', f, Object.entries(S).map(([p, r]) => ({ p, v: r.g + r.a })));
+    const maxGP = Math.max(0, ...Object.values(S).map(r => r.gp)), minGP = Math.max(3, Math.ceil(maxGP * 0.3));
+    const rated = Object.entries(S).filter(([, r]) => r.gp >= minGP);
+    push('gpg', f, rated.map(([p, r]) => ({ p, v: r.g / r.gp, n: r.gp })), { min: `at least ${minGP} games` });
+    push('ppg', f, rated.map(([p, r]) => ({ p, v: (r.g + r.a) / r.gp, n: r.gp })), { min: `at least ${minGP} games` });
+    push('win', f, rated.map(([p, r]) => ({ p, v: r.w / r.gp, n: r.gp })), { min: `at least ${minGP} games` });
+    push('ag', f, Object.entries(S).filter(([, r]) => r.g >= 2 && r.g + r.a >= 6).map(([p, r]) => ({ p, v: r.a / r.g })), { min: 'at least 2 goals and 6 points' });
+    const glRows = k => Object.entries(Gl).map(([p, r]) => ({ p, v: r[k] }));
+    push('gw', f, glRows('w')); push('gso', f, glRows('so')); push('sv', f, glRows('sv')); push('low', f, glRows('low'));
+    const gMax = Math.max(0, ...Object.values(Gl).map(r => r.gp)), gMin = Math.max(2, Math.ceil(gMax * 0.3));
+    push('gaa', f, Object.entries(Gl).filter(([, r]) => r.gp >= gMin).map(([p, r]) => ({ p, v: r.ga / r.gp })), { min: `at least ${gMin} games in goal` });
+    push('svp', f, Object.entries(Gl).filter(([, r]) => r.svGames >= gMin).map(([p, r]) => ({ p, v: r.sv / (r.sv + r.gaS) })), { min: `at least ${gMin} games with shots` });
+  }
+  // streaks and single-game bests over every logged game, in date order
+  const ALL = F[0];
+  const streak = (pred, played) => { const best = {}, cur = {}, from = {}, span = {};
+    for (const x of facts) for (const p of played(x)) { if (pred(x, p)) { if (!cur[p]) from[p] = x.g.date; cur[p] = (cur[p] || 0) + 1; if (cur[p] > (best[p] || 0)) { best[p] = cur[p]; span[p] = [from[p], x.g.date]; } } else cur[p] = 0; }
+    return Object.entries(best).map(([p, v]) => ({ p, v, span: span[p] })); };
+  const allPlayed = x => [...x.sk, ...(x.g.goalie ? [x.g.goalie] : [])];
+  // Iron Man: every team game in a row, as a skater or the goalie of record
+  { const best = {}, cur = {}, from = {}, span = {}; const everyone = new Set(facts.flatMap(allPlayed));
+    for (const x of facts) { const here = new Set(allPlayed(x)); for (const p of everyone) { if (here.has(p)) { if (!cur[p]) from[p] = x.g.date; cur[p] = (cur[p] || 0) + 1; if (cur[p] > (best[p] || 0)) { best[p] = cur[p]; span[p] = [from[p], x.g.date]; } } else cur[p] = 0; } }
+    push('iron', ALL, Object.entries(best).map(([p, v]) => ({ p, v, span: span[p] }))); }
+  push('sg', ALL, streak((x, p) => (x.goals[p] || 0) > 0, x => x.sk));
+  push('sp', ALL, streak((x, p) => (x.goals[p] || 0) + (x.ast[p] || 0) > 0, x => x.sk));
+  push('sa', ALL, streak((x, p) => (x.ast[p] || 0) > 0, x => x.sk));
+  push('sstar', ALL, streak((x, p) => x.g.stars.includes(p), allPlayed));
+  push('gws', ALL, streak((x, p) => x.g.result === 'W', x => x.g.goalie ? [x.g.goalie] : []));
+  const best = f => { const b = {}; for (const x of facts) for (const [p, v, gid] of f(x)) if (v > (b[p]?.v || 0)) b[p] = { p, v, game: gid }; return Object.values(b); };
+  push('bpts', ALL, best(x => x.sk.map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0), x.g.id])));
+  push('bg', ALL, best(x => x.sk.map(p => [p, x.goals[p] || 0, x.g.id])));
+  push('ba', ALL, best(x => x.sk.map(p => [p, x.ast[p] || 0, x.g.id])));
+  push('bsv', ALL, best(x => x.g.goalie && x.saves != null ? [[x.g.goalie, x.saves, x.g.id]] : []));
+  // Dynamic Duo: goals where one of the two scored and the other assisted, either way round
+  for (const f of [ALL, F.find(x => x.id === 'po')].filter(Boolean)) {
+    const pr = {};
+    for (const x of facts) if (f.test(x.g)) for (const q of x.g.goals) for (const a of [q.a1, q.a2]) if (a && a !== q.scorer) add(pr, [q.scorer, a].sort().join('|'));
+    push('duo', f, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v })));
+  }
+  // season totals, every season (before the game log too)
+  const lines = []; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l && l.gp) lines.push({ s, p: e.player, l, pos: e.pos }); }
+  const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v })); };
+  const first = seasons[0]?.name;
+  // ratios from season totals: goals per assist (at least 6 points and 1 assist) and assists per goal (6 points, 1 goal)
+  const ratio = (sel, num, den) => { const o = {}; for (const x of lines) if (sel(x)) { const r = o[x.p] ||= { g: 0, a: 0 }; r.g += x.l.g; r.a += x.l.a; }
+    return Object.entries(o).filter(([, r]) => r.g + r.a >= 6 && r[den] >= 1).map(([p, r]) => ({ p, v: r[num] / r[den] })); };
+  const legacyEnd = seasons.filter(s => s.tracking !== 'game-log').at(-1)?.name;
+  const totalFilters = [
+    ...['Winter', 'Summer', 'Fall'].map(t => ({ f: { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, sel: x => x.s.term === t })),
+    ...[...new Set(seasons.map(s => s.year))].map(y => ({ f: { id: 'year', label: `Calendar year ${y} (${seasons.filter(s => s.year === y).map(s => s.term).join(', ')})`, w: 0.35 }, sel: x => x.s.year === y })),
+    ...(legacyEnd ? [{ f: { id: 'preLog', label: `${first} – ${legacyEnd} (before the game log)`, w: 0.3 }, sel: x => x.s.tracking !== 'game-log' }] : []),
+    { f: { id: 'allTime', label: `Every season, since ${first}`, w: 0 }, sel: () => true, only: ['dpts', 'tgpa', 'tag'] },
+    // single seasons: only what the season tables don't already show (points on defense, the two ratios)
+    ...seasons.map(s => ({ f: { id: 'season1', label: s.name, w: 0.45 }, sel: x => x.s === s, only: ['dpts', 'tgpa', 'tag'] })),
+  ];
+  for (const { f, sel, only } of totalFilters) {
+    const want = k => !only || only.includes(k);
+    if (want('tg')) push('tg', f, tot(sel, l => l.g)); if (want('ta')) push('ta', f, tot(sel, l => l.a)); if (want('tpts')) push('tpts', f, tot(sel, l => l.g + l.a));
+    if (want('dpts')) push('dpts', f.id === 'allTime' ? { ...f, label: `Seasons listed on defense, since ${first}` } : { ...f, label: `${f.label}, seasons listed on defense` }, tot(x => sel(x) && x.pos === 'D', l => l.g + l.a));
+    if (want('tgpa')) push('tgpa', f, ratio(sel, 'g', 'a'), { min: 'at least 6 points' });
+    if (want('tag')) push('tag', f, ratio(sel, 'a', 'g'), { min: 'at least 6 points' });
+  }
+  { const b = {}; for (const x of lines) if (x.l.gp >= 8) { const v = x.l.g / x.l.gp; if (v > (b[x.p]?.v || 0)) b[x.p] = { p: x.p, v, season: x.s.name }; }
+    push('pace', { id: 'allTime', label: `One season, since ${first}`, w: 0 }, Object.values(b), { min: 'at least 8 games that season' }); }
+  { const o = {}; for (const s of seasons) if (s.tracking === 'game-log') for (const p of Object.keys(ix.players)) {
+      const a = C.skaterSeasonLine(ix, s, p), b = C.goalieSeasonLine(ix, s, p);   // a goalie's stars sit on the goalie line
+      if ((a?.gp || 0) + (b?.gp || 0) > 0) { const r = o[p] ||= { n: 0, cup: 0 }; r.n++; r.cup += (a?.cup || 0) + (b?.cup || 0); } }
+    push('glue', { id: 'allTime', label: 'Per season played, since Fall 2024', w: 0 }, Object.entries(o).filter(([, r]) => r.n >= 2).map(([p, r]) => ({ p, v: r.cup / r.n })), { min: 'at least 2 seasons' }); }
+  { const gls = []; for (const s of seasons) for (const e of s.roster || []) if (e.pos === 'G') { const l = C.goalieSeasonLine(ix, s, e.player); if (l && l.gp) gls.push({ s, p: e.player, l }); }
+    for (const t of ['Winter', 'Summer', 'Fall']) { const o = {}; for (const x of gls) if (x.s.term === t) add(o, x.p, x.l.w || 0); push('tgw', { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, Object.entries(o).map(([p, v]) => ({ p, v }))); }
+    for (const y of [...new Set(seasons.map(s => s.year))]) { const o = {}; for (const x of gls) if (x.s.year === y) add(o, x.p, x.l.w || 0); push('tgw', { id: 'year', label: `Calendar year ${y}`, w: 0.35 }, Object.entries(o).map(([p, v]) => ({ p, v }))); } }
+  return out;
+}
+
+// Every top-3 finish for each player, best first.
+export function candidates(bds) {
+  const by = {};
+  for (const b of bds) {
+    const better = r => b.m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length;
+    const atOrAbove = r => b.m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
+    for (const r of b.rows) {
+      if (atOrAbove(r) > 3) break;
+      const rank = better(r) + 1;
+      const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
+      const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
+      for (const p of r.pair || [r.p]) (by[p] ||= []).push({ b, r, rank, score, tied: atOrAbove(r) - rank });
+    }
+  }
+  // a Dynamic Duo row goes to only one of the two (the one with fewer other picks), so the pair isn't spotlighted twice a cycle
+  for (const b of bds) for (const r of b.rows) if (r.pair) {
+    const [x, y] = r.pair, nx = (by[x] || []).length, ny = (by[y] || []).length, drop = nx < ny || (nx === ny && x < y) ? y : x;
+    if (by[drop]) by[drop] = by[drop].filter(c => c.r !== r);
+  }
+  for (const p in by) {
+    by[p].sort((x, y) => x.score - y.score || x.b.metric.localeCompare(y.b.metric));
+    // one pick per metric, so the rotation moves between different kinds of stat
+    const seen = new Set(); by[p] = by[p].filter(c => !seen.has(c.b.metric) && seen.add(c.b.metric));
+  }
+  return by;
+}
+
+// Who's in the rotation: everyone who has played a game for the Squawks (skater or goalie), in any season.
+export function pool(ix, C) {
+  const ps = new Set();
+  for (const s of ix.seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player) || C.goalieSeasonLine(ix, s, e.player); if (l?.gp) ps.add(e.player); }
+  // a fixed shuffle (by a hash of the id) so the order isn't alphabetical but stays the same every day
+  const h = s => { let x = 2166136261; for (const ch of s) x = Math.imul(x ^ ch.charCodeAt(0), 16777619); return x >>> 0; };
+  return [...ps].sort((a, b) => h(a) - h(b) || a.localeCompare(b));
+}
+
+// Day number in Los Angeles (changes at midnight Pacific).
+export function laDay(now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now).map(x => [x.type, x.value]));
+  return Math.floor(Date.UTC(+p.year, +p.month - 1, +p.day) / 864e5);
+}
+
+export function pick(ix, C, day = laDay()) {
+  const P = pool(ix, C); if (!P.length) return null;
+  const by = candidates(boards(ix, C));
+  const pid = P[((day % P.length) + P.length) % P.length], cycle = Math.floor(day / P.length);
+  const list = by[pid] || [];
+  const c = list.length ? list[cycle % Math.min(4, list.length)] : null;
+  return { pid, c, day, poolSize: P.length };
+}
+
+export const fmtValue = (b, v) => b.m.fmt(v);
+export const ordinal = ORD;

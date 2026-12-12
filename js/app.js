@@ -1,5 +1,6 @@
-import * as TR from './trophies.js?v=5210b72d8e';
-import * as C from './core.js?v=5210b72d8e';
+import * as TR from './trophies.js?v=c05610c946';
+import * as SP from './spotlight.js?v=c05610c946';
+import * as C from './core.js?v=c05610c946';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -174,7 +175,7 @@ function ledClock(g, now = new Date()) {
 setInterval(() => document.querySelectorAll('[data-clock]').forEach(el => { const g = IX?.data.games.find(x => x.id === el.dataset.clock); if (g) el.innerHTML = ledClock(g); }), 1000);
 
 function nextGameCard(next, cur) {
-  if (!next) return `<div class="card ng ng-none"><h2 style="margin-top:0">Next game</h2><p class="muted">Nothing on the schedule yet.</p></div>`;
+  if (!next) return spotlightCard();
   const s = IX.seasonById[next.season], lu = next.lineup || { f: [], d: [], g: [] };
   const num = id => (s.roster || []).find(e => e.player === id)?.number ?? P(id)?.number ?? '';
   const short = id => { const n = pname(id).trim().split(/\s+/); return n.length > 1 ? `${n[0][0]}. ${n.slice(1).join(' ')}` : n[0]; };
@@ -234,6 +235,49 @@ function nextGameExtras(next, cur, lineup) {
       ${ms.length ? `<ul class="ms">${ms.slice(0, 4).map(m => `<li>${plink(m.player)}: ${m.need} ${one(m.need, m.stat)} from ${m.target} ${m.stat}</li>`).join('')}</ul>` : `<div class="muted">${lineup.length > 1 ? 'None close in this lineup' : 'Shown once the lines are in'}</div>`}</div>
   </div>`;
 }
+// ---------- player spotlight (home page, while there's no next game) ----------
+// One player a day, changing at midnight Pacific, with a stat they're top 3 in (js/spotlight.js finds it).
+let SPOT = null;   // boards are worked out once per page load
+function spotlightCard() {
+  SPOT ||= { by: SP.candidates(SP.boards(IX, C)), pool: SP.pool(IX, C) };
+  // players with no top-3 stat anywhere are skipped in the rotation
+  const pool = SPOT.pool.filter(p => SPOT.by[p]?.length);
+  const day = SP.laDay();
+  if (!pool.length) return `<div class="card ng"><div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div></div><div class="ng-ice">${iceSVG(null)}</div></div>`;
+  // first time round (from 12 Dec 2026) everyone gets their best stat; each later round moves to their next one
+  const START = 20799, k = day - START, n = pool.length;
+  const pid = pool[((k % n) + n) % n], cycle = Math.max(0, Math.floor(k / n));
+  const list = SPOT.by[pid], c = list[cycle % Math.min(4, list.length)], b = c.b, m = b.m;
+  const num = id => { for (const s of [...IX.seasons].reverse()) { const e = (s.roster || []).find(x => x.player === id); if (e?.number) return e.number; } return P(id)?.number ?? ''; };
+  const photo = id => esc(pickPhoto(P(id)) || `img/players/${id}.jpg`), fallback = id => esc(defaultPhoto(P(id) || {}));
+  const who = c.r.pair || [pid];
+  const tok = (id, x) => `<div class="ng-p sp-p" style="left:${x}%;top:37.5%"><a class="ng-me" href="#/player/${id}" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">#${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(pname(id))}</span></a></div>`;
+  const rankTxt = r => (r.tied ? 'T-' : '') + SP.ordinal(r.rank);
+  // the top 3 (everyone at or above third place), with this player highlighted
+  const atOrAbove = r => m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
+  const top = b.rows.filter(r => atOrAbove(r) <= 3);
+  const rowName = r => r.pair ? r.pair.map(x => esc(pname(x))).join(' &amp; ') : esc(pname(r.p));
+  const rk = r => 1 + (m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length);
+  const extra = c.r.span ? `${C.fmt.date(c.r.span[0])} – ${C.fmt.date(c.r.span[1])}` : c.r.game ? `<a href="#/game/${c.r.game}">${esc(C.fmt.date(IX.data.games.find(g => g.id === c.r.game)?.date) || 'the game')}</a>` : c.r.season ? esc(c.r.season) : '';
+  const date = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
+  return `<div class="card ng sp" data-spot-day="${day}">
+    <div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div>
+      <div class="ng-when"><span class="ng-day">${esc(date)}</span> <span class="muted small">No game on the schedule yet · a new player every day at midnight</span></div></div>
+    <div class="ng-ice">${iceSVG(null)}
+      ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
+      <div class="sp-box">
+        <div class="sp-stat">${esc(m.name)} <span class="sp-nick">(${esc(m.nick)})</span></div>
+        <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div>
+        <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b> <span class="sp-rank">${rankTxt(c)}</span></div>
+        ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
+        <ol class="sp-top">${top.map(r => `<li class="${(r.pair || [r.p]).includes(pid) ? 'me' : ''}"><span>${SP.ordinal(rk(r))}</span><span>${rowName(r)}</span><span>${esc(m.fmt(r.v))}</span></li>`).join('')}</ol>
+      </div>
+    </div>
+  </div>`;
+}
+// at midnight Pacific, swap in the next player if the home page is open
+setInterval(() => { const el = document.querySelector('[data-spot-day]'); if (el && +el.dataset.spotDay !== SP.laDay()) el.outerHTML = spotlightCard(); }, 60000);
+
 // centre-ice logo when the Squawks are home: blue (#659cc3) and red (#a90707) are the main colours in primary.png / alternate.png
 const CENTER_LOGO = [{ src: 'img/logos/primary.png', fill: '#659cc3', w: 240 }, { src: 'img/logos/alternate.png', fill: '#a90707', w: 240 },
   { src: 'img/logos/secondary.png', fill: '#fff', w: 200 }][Math.floor(Math.random() * 3)];
@@ -245,7 +289,7 @@ function iceSVG(home) {
   const rink = `M0 0 H${W} V${H - 280} A280 280 0 0 1 ${W - 280} ${H} H280 A280 280 0 0 1 0 ${H - 280} Z`;
   // Squawks at home: one of the three Squawks logos, picked at random each page load. The blue and red logos sit on a centre
   // circle tinted with their own main colour at 25%, so their see-through parts and the rest of the circle read as one tint.
-  const sq = home === 'WSQ' ? CENTER_LOGO : null;
+  const sq = home === 'WSQ' || !home ? CENTER_LOGO : null;   // no home team known yet: a Squawks logo
   const logo = sq ? `<circle cx="${cx}" cy="170" r="147" fill="${sq.fill}" opacity="${sq.fill === '#fff' ? '.75' : '.25'}"/><image href="${sq.src}" x="${cx - sq.w / 2}" y="${170 - sq.w / 2}" width="${sq.w}" height="${sq.w}" preserveAspectRatio="xMidYMid meet"/>`
     : home && tlogoSrc(home) ? `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="${cx - 120}" y="50" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
     : `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".8"/><text x="${cx}" y="184" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="42" font-weight="700" fill="#1f5fbf" opacity=".7">DIV 4</text>`;
