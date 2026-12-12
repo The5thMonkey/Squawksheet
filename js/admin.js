@@ -1,5 +1,5 @@
-import * as C from './core.js?v=8f416d4653';
-import * as LU from './lineup.js?v=8f416d4653';
+import * as C from './core.js?v=da97c816cd';
+import * as LU from './lineup.js?v=da97c816cd';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -625,7 +625,7 @@ function leagueTab() {
     <p class="small muted" style="flex:1;min-width:260px;margin:0">Every game in the division that the Squawks <b>aren't</b> in. The Squawks' own games come from the Game tab, so they're never entered twice.</p></div>
   ${syncBox(s)}
   ${s.standings_from_games ? '' : `<p class="lb-legacy">${esc(s.name)}'s standings on the site are a snapshot copied from the sheet. <button class="btn" id="l-live">Use these games for ${esc(s.name)}'s standings</button></p>`}
-  <h3>Standings ${info('2 points for a win, 1 for a tie or an overtime/shootout loss. A shootout can end tied (1 point each). Order: points, then wins, goal difference, goals for. Playoff games don\'t count.')}</h3>
+  <h3>Standings ${info('2 points for a win, 1 for a tie or an overtime/shootout loss. A shootout can end tied (1 point each). Order: points, then wins, goal difference, goals for. Playoff games don\'t count toward the record (GP, W, L, T, OTL, PTS); GF, GA and shots include them.')}</h3>
   <div class="tw"><table><thead><tr><th>#</th><th class="l">Team</th><th>GP</th><th>W</th><th>L</th><th>T</th><th>OTL</th><th>PTS</th><th>GF</th><th>GA</th><th>DIFF</th><th>SF</th><th>SA</th></tr></thead><tbody>
   ${st.map((r, k) => `<tr${r.team === 'WSQ' ? ' style="font-weight:700"' : ''}><td>${k + 1}</td><td class="l">${esc(DATA.teams[r.team] || r.team)}</td><td>${r.gp}</td><td>${r.w}</td><td>${r.l}</td><td>${r.t}</td><td>${r.otl}</td><td>${r.pts}</td><td>${r.gf}</td><td>${r.ga}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td>${r.shots ? r.sf : ''}</td><td>${r.shots ? r.sa : ''}</td></tr>`).join('')}
   </tbody></table></div>

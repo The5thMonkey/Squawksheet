@@ -142,6 +142,9 @@ export function place(s, data) {
 // Seasons with standings_from_games: true work their standings out from the games instead of a copied snapshot:
 // the Squawks' own games come from the game log, every other game from league_games.
 // 2 points for a win, 1 for a tie or an overtime/shootout loss. Order: points, then wins, goal difference, goals for.
+// The record (GP, W, L, T, OTL, PTS) counts regular-season games only. Goal and shot totals (gf, ga, sf, sa, shots, gfS,
+// shutouts, gpAll) count every game, regular season and playoffs (owner, 2026-12-12). The order uses the regular-season goal
+// difference and goals (rgf, rga), so playoff games never reorder the standings or the bracket seeds.
 export const LG_DECIDED = { null: 'Regulation', OT: 'Overtime', SO: 'Shootout' };
 export const lgOT = g => g.ot !== undefined ? g.ot : ((g.winner || '').endsWith('OT') ? 'OT' : null);
 export const lgFinal = g => g.home_score != null && g.away_score != null;
@@ -151,29 +154,31 @@ export function lgWinner(g) { // same coding as the imported sheet: Home, Away, 
 }
 export function computeStandings(data, sid) {
   const rows = {};
-  const row = t => rows[t] ||= { team: t, gp: 0, w: 0, l: 0, t: 0, otl: 0, t_otl: 0, pts: 0, gf: 0, ga: 0, sf: 0, sa: 0, shots: 0, gfS: 0, shutouts: 0 };
-  const add = (t, f, a, res, sf, sa) => {
-    const r = row(t); r.gp++; r.gf += f; r.ga += a; if (a === 0) r.shutouts++;   // shutout: the opponent's final score is 0
-    if (sf != null && sa != null) { r.sf += sf; r.sa += sa; r.shots++; r.gfS += f; }   // gfS: goals in games with shot data (for shooting %)
+  const row = t => rows[t] ||= { team: t, gp: 0, w: 0, l: 0, t: 0, otl: 0, t_otl: 0, pts: 0, rgf: 0, rga: 0, gpAll: 0, gf: 0, ga: 0, sf: 0, sa: 0, shots: 0, gfS: 0, shutouts: 0 };
+  const add = (t, f, a, res, sf, sa, po) => {
+    const r = row(t); r.gpAll++; r.gf += f; r.ga += a; if (a === 0) r.shutouts++;   // shutout: the opponent's final score is 0
+    if (sf != null && sa != null) { r.sf += sf; r.sa += sa; r.shots++; r.gfS += f; }   // shots: games with shot data; gfS: goals in them (shooting %)
+    if (po) return;
+    r.gp++; r.rgf += f; r.rga += a;
     if (res === 'W') { r.w++; r.pts += 2; } else if (res === 'T') { r.t++; r.t_otl++; r.pts += 1; } else if (res === 'OTL') { r.otl++; r.t_otl++; r.pts += 1; } else r.l++;
   };
   const opp = { W: 'L', L: 'W', T: 'T', OTL: 'W' };
   for (const g of data.league_games || []) {
-    if (g.season !== sid || g.playoff || g.home === 'WSQ' || g.away === 'WSQ') continue;
-    if (g.home) row(g.home); if (g.away) row(g.away);
+    if (g.season !== sid || g.home === 'WSQ' || g.away === 'WSQ') continue;
+    if (!g.playoff) { if (g.home) row(g.home); if (g.away) row(g.away); }
     if (!lgFinal(g) || !g.home || !g.away) continue;
     const hr = g.home_score > g.away_score ? 'W' : g.home_score === g.away_score ? 'T' : lgOT(g) ? 'OTL' : 'L';
     const ar = hr === 'W' ? (lgOT(g) ? 'OTL' : 'L') : hr === 'T' ? 'T' : 'W';
-    add(g.home, g.home_score, g.away_score, hr, g.home_shots, g.away_shots);
-    add(g.away, g.away_score, g.home_score, ar, g.away_shots, g.home_shots);
+    add(g.home, g.home_score, g.away_score, hr, g.home_shots, g.away_shots, !!g.playoff);
+    add(g.away, g.away_score, g.home_score, ar, g.away_shots, g.home_shots, !!g.playoff);
   }
   for (const g of data.games || []) {
-    if (g.season !== sid || g.playoff || g.status !== 'final' || !g.result || !g.opponent) continue;
-    add('WSQ', g.gf, g.ga, g.result, g.shots_for, g.shots_against);
-    add(g.opponent, g.ga, g.gf, g.result === 'W' && g.ot ? 'OTL' : opp[g.result], g.shots_against, g.shots_for);
+    if (g.season !== sid || g.status !== 'final' || !g.result || !g.opponent) continue;
+    add('WSQ', g.gf, g.ga, g.result, g.shots_for, g.shots_against, !!g.playoff);
+    add(g.opponent, g.ga, g.gf, g.result === 'W' && g.ot ? 'OTL' : opp[g.result], g.shots_against, g.shots_for, !!g.playoff);
   }
   row('WSQ');
-  return Object.values(rows).sort((a, b) => b.pts - a.pts || b.w - a.w || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.team.localeCompare(b.team));
+  return Object.values(rows).sort((a, b) => b.pts - a.pts || b.w - a.w || (b.rgf - b.rga) - (a.rgf - a.rga) || b.rgf - a.rgf || a.team.localeCompare(b.team));
 }
 export const seasonStandings = (data, s) => s.standings_from_games ? computeStandings(data, s.id) : (s.standings || []);
 

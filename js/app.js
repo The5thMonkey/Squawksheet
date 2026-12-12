@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=8f416d4653';
-import * as C from './core.js?v=8f416d4653';
+import * as TR from './trophies.js?v=da97c816cd';
+import * as C from './core.js?v=da97c816cd';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -126,7 +126,7 @@ function pageHome() {
       <h3 style="margin-top:1rem">Recent games ${info('The last 10 games with a game log, newest first. Can include games from earlier seasons.')}</h3>
       <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
       <p><a href="#/season/${cur.id}">Full season page →</a></p>
-      <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}, regular season. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
+      <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}. The record (W, L, T, OTL, PTS) is regular season only; GF, GA, DIFF, SH% and SO include the playoffs. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
         ${standingsExt(cur, 'home-st')}</div></div>
     ${nextGameCard(next, cur)}
   </div>
@@ -427,8 +427,15 @@ function pageSeason(id) {
   const st = C.seasonStandings(IX.data, s), live = !!s.standings_from_games;
   const stCols = live ? [{ k: 'rk', h: '#', f: r => st.indexOf(r) + 1, v: r => st.indexOf(r) }, { k: 'team', h: 'Team', l: 1, f: r => r.team === 'WSQ' ? tchip(r.team) : `<a class="tl" href="#/team/${esc(r.team)}">${tchip(r.team)}</a>`, v: r => tname(r.team) },
       { k: 'gp', h: 'GP' }, { k: 'w', h: 'W' }, { k: 'l', h: 'L' }, { k: 't', h: 'T' }, { k: 'otl', h: 'OTL', title: 'Overtime and shootout losses' }, { k: 'pts', h: 'PTS' },
-      { k: 'gf', h: 'GF' }, { k: 'ga', h: 'GA' }, { k: 'diff', h: 'DIFF', f: r => (r.gf - r.ga > 0 ? '+' : '') + (r.gf - r.ga), v: r => r.gf - r.ga },
-      ...(st.some(r => r.shots) ? [{ k: 'sf', h: 'SF', title: 'Shots for' }, { k: 'sa', h: 'SA', title: 'Shots against' }] : [])]
+      { k: 'gf', h: 'GF', title: 'Goals for, regular season and playoffs' }, { k: 'ga', h: 'GA', title: 'Goals against, regular season and playoffs' },
+      { k: 'diff', h: 'DIFF', f: r => (r.gf - r.ga > 0 ? '+' : '') + (r.gf - r.ga), v: r => r.gf - r.ga },
+      ...(st.some(r => r.shots) ? [{ k: 'sf', h: 'SF', title: 'Shots for, regular season and playoffs (games with shot data)' }, { k: 'sa', h: 'SA', title: 'Shots against, regular season and playoffs (games with shot data)' },
+        { k: 'sdiff', h: 'SDIFF', title: 'Shot differential: SF − SA', f: r => r.shots ? (r.sf - r.sa > 0 ? '+' : '') + (r.sf - r.sa) : '–', v: r => r.shots ? r.sf - r.sa : null }] : []),
+      { k: 'gpg', h: 'GPG', title: 'Goals per game: GF ÷ every game played, regular season and playoffs', f: r => C.fmt.n2(r.gpAll ? r.gf / r.gpAll : null), v: r => r.gpAll ? r.gf / r.gpAll : null },
+      { k: 'gaa', h: 'GAA', title: 'Goals against average: GA ÷ every game played, regular season and playoffs', f: r => C.fmt.n2(r.gpAll ? r.ga / r.gpAll : null), v: r => r.gpAll ? r.ga / r.gpAll : null },
+      ...(st.some(r => r.shots) ? [
+        { k: 'spg', h: 'SPG', title: 'Shots per game: SF ÷ games with shot data, regular season and playoffs', f: r => C.fmt.n2(r.shots ? r.sf / r.shots : null), v: r => r.shots ? r.sf / r.shots : null },
+        { k: 'saa', h: 'SAA', title: 'Shots against average: SA ÷ games with shot data, regular season and playoffs', f: r => C.fmt.n2(r.shots ? r.sa / r.shots : null), v: r => r.shots ? r.sa / r.shots : null }] : [])]
     : [{ k: 'team', h: 'Team', l: 1, f: r => tchip(r.team) },
     ...['w', 'l', 't_otl', 'pts', 'gp', 'gf', 'ga'].filter(k => st.some(r => r[k] != null)).map(k => ({ k, h: { w: 'W', l: 'L', t_otl: 'T/OTL', pts: 'PTS', gp: 'GP', gf: 'GF', ga: 'GA' }[k], f: r => r[k] ?? '' }))];
   return `
@@ -438,12 +445,12 @@ function pageSeason(id) {
   <div style="text-align:right"><div class="big">${C.fmt.rec4(x.rec.reg)}</div><div class="sub">W-L-T-OTL · ${C.points(IX.data, x.rec.reg)} pts${C.place(s, IX.data) ? ' · ' + ordinal(C.place(s, IX.data)) : ''}</div>
   <div class="sub">${s.champion ? '🏆 STANLEY KEG CHAMPIONS' : esc(s.result || '')}${s.presidents ? ' · 🥇 President\'s Trophy' : ''}</div></div></section>
   ${winnersBand(s)}
+  ${st.length ? `<div class="st-po"><div><h2>Division standings ${info(live ? 'Worked out from every game in the division: the Squawks\' games from the game log, the rest from the league games entered on the stats page. The record (GP, W, L, T, OTL, PTS) is regular season only; goal and shot totals and averages include the playoffs. 2 points for a win, 1 for a tie or an overtime/shootout loss.' : 'Snapshot copied from the season tab.')}</h2>${table('st-' + id, stCols, st, null)}</div>
+  <div><h2>Playoffs</h2>${bracketHtml(s)}</div></div>` : ''}
   <h2>Skaters</h2>${table('sk-' + id, skCols, sk, { k: 'pts', asc: false }, { total: tot })}
   <h2>Goalies</h2>${table('gk-' + id, gkCols, gk, { k: 'gp', asc: false })}
-  ${gs.length ? `<h2>Games</h2>${table('gm-' + id, gameCols, gs, null)}` : ''}
-  ${st.length ? `<div class="st-po"><div><h2>Division standings ${info(live ? 'Worked out from every game in the division: the Squawks\' games from the game log, the rest from the league games entered on the stats page. 2 points for a win, 1 for a tie or an overtime/shootout loss.' : 'Snapshot copied from the season tab.')}</h2>${table('st-' + id, stCols, st, null)}</div>
-  <div><h2>Playoffs</h2>${bracketHtml(s)}</div></div>` : ''}
   ${leadersBlock(s)}
+  ${gs.length ? `<h2>Games</h2>${table('gm-' + id, gameCols, gs, null)}` : ''}
   ${storyBlock(s)}`;
 }
 function initials(pid, sid) { const p = P(pid); if (!p) return pid; return p.initials?.[sid] || p.name.split(' ').map(w => w[0]).join(''); }
