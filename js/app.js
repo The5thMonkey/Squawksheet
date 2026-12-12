@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=a334cfe345';
-import * as C from './core.js?v=a334cfe345';
+import * as TR from './trophies.js?v=bf87a5b17d';
+import * as C from './core.js?v=bf87a5b17d';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -107,6 +107,8 @@ function pageHome() {
   const cur = C.latestSeason(IX); const cs = seasonSummary(cur);
   const cg = IX.gamesBySeason[cur.id] || [];
   const last = [...cg].reverse().find(C.final), next = cg.find(g => g.status !== 'final');
+  // last 10 logged games, newest first, across seasons
+  const recent = S.flatMap(s => IX.gamesBySeason[s.id] || []).filter(C.final).slice(-10).reverse();
   return `
   ${wsqBanner(`All-time ${tot.w}-${tot.l}-${tot.t}-${tot.otl} ${info('W-L-T-OTL, regular season and playoffs combined.')}`)}
   <div class="grid g4">
@@ -121,8 +123,8 @@ function pageHome() {
       <dt>Last game</dt><dd>${last ? `${glink(last, `${C.fmt.date(last.date)} vs ${tchip(last.opponent)}`)} ${resPill(last)} ${score(last)}` : '–'}</dd>
       <dt><span class="hovertip" tabindex="0">Next game ⓘ<span class="tip wide">${milestoneHtml()}</span></span></dt><dd>${next ? `${C.fmt.date(next.date)} ${C.fmt.time(next.time)} vs ${tchip(next.opponent)}` : '–'}</dd>
       <dt>Points leader</dt><dd>${whoList(cs.pl)}</dd><dt>Squawk 🏆 leader</dt><dd>${whoList(cs.cup)}</dd></div>
-      <h3 style="margin-top:1rem">Recent games</h3>
-      <div class="tw"><table><tbody>${cg.filter(C.final).slice(-6).reverse().map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
+      <h3 style="margin-top:1rem">Recent games ${info('The last 10 games with a game log, newest first. Can include games from earlier seasons.')}</h3>
+      <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
       <p><a href="#/season/${cur.id}">Full season page →</a></p>
       <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}, regular season. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
         ${standingsExt(cur, 'home-st')}</div></div>
@@ -134,7 +136,6 @@ function pageHome() {
 // Line 1, D pair 1 and the goalie in position (photos, numbers, names) with the players behind them in each spot listed
 // underneath (names only); the home team's logo at centre ice; then the date/time/countdown, the opponent, head-to-head
 // and milestones in reach for tonight's lineup.
-const RINK = 'Winterhawks Skating Center';
 const laOffset = d => { try { const s = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' }).formatToParts(d).find(x => x.type === 'timeZoneName')?.value || 'GMT-8';
   const m = s.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? `${m[1].startsWith('-') ? '-' : '+'}${String(Math.abs(+m[1])).padStart(2, '0')}:${m[2] || '00'}` : '-08:00'; } catch { return '-08:00'; } };
 const gameStart = g => g?.date ? new Date(`${g.date}T${g.time || '12:00'}:00${laOffset(new Date(`${g.date}T12:00:00Z`))}`) : null;
@@ -176,11 +177,10 @@ function nextGameCard(next, cur) {
     round = m ? `${['Quarterfinal', 'Semifinal', 'Final'][m.round]} · ${m.a === 'WSQ' ? m.seedA : m.seedB} vs ${m.a === 'WSQ' ? m.seedB : m.seedA}` : next.championship ? 'Final' : 'Playoffs'; }
   const w = whenText(next);
   return `<div class="card ng">
+    <div class="ng-head"><a class="ng-opp" href="#/team/${esc(next.opponent)}">${tlogo(next.opponent, 'tlogo')}<span>${esc(tname(next.opponent))}</span></a>
+      <div class="ng-when">${round ? `<span class="ng-round">${esc(round)}</span>` : ''}<span class="ng-day">${esc(w.day)}</span> <span class="ng-cd" data-countdown="${next.id}">${esc(w.rel)}</span></div></div>
     <div class="ng-ice">${iceSVG(home)}${spots.map(token).join('')}</div>
     ${anyLines ? '' : `<p class="ng-soon">Lines coming soon${goalie ? ` · ${plink(goalie)} in goal` : ''}</p>`}
-    <div class="ng-bar"><span class="ng-vs">vs ${tlogo(next.opponent, 'tlogo sm')} <a href="#/team/${esc(next.opponent)}">${esc(tname(next.opponent))}</a></span>
-      ${round ? `<span class="ng-round">${esc(round)}</span>` : ''}${next.home_away ? `<span class="muted">${next.home_away === 'home' ? 'Home' : 'Away'}</span>` : ''}
-      <span><b>${esc(w.day)}</b> <span class="ng-cd" data-countdown="${next.id}">${esc(w.rel)}</span></span><span class="muted">${RINK}</span></div>
     ${nextGameExtras(next, cur, [...new Set([goalie, ...(lu.f || []).flat(), ...(lu.d || []).flat(), ...(lu.g || [])].filter(Boolean))])}
   </div>`;
 }

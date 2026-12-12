@@ -699,8 +699,13 @@ body{overflow-x:clip}
 .ng-bk a b{color:var(--sq-secondary);margin-right:.25em}
 .ng-bk a:hover{border-color:var(--sq-secondary)}
 .ng-soon{text-align:center;margin:.35rem 0 0;color:#55606b;font-style:italic;font-size:.88rem}
-.ng-bar{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center;margin:.6rem 0 .3rem;font-size:.9rem}
-.ng-vs{display:inline-flex;align-items:center;gap:.35rem;font-weight:700}
+.ng-head{margin:0 0 .7rem}
+.ng-opp{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--sq-black);font:700 clamp(1.5rem,2.6vw,2rem)/1.1 var(--head);text-transform:uppercase;letter-spacing:.01em}
+.ng-opp .tlogo{width:3.2rem;height:3.2rem;object-fit:contain}
+.ng-opp:hover span{color:var(--sq-secondary)}
+.ng-when{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;margin-top:.35rem;font:600 1.15rem/1.2 var(--head)}
+.ng-day{color:var(--sq-black)}
+.ng-when .ng-round{font-size:.85rem}
 .ng-round{background:#e3262f;color:#fff;border-radius:999px;padding:.08rem .6rem;font-weight:700;font-size:.78rem}
 .ng-cd{color:var(--sq-secondary);font-weight:700}
 .ng-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.6rem}
