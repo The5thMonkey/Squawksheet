@@ -1,5 +1,5 @@
-import * as C from './core.js?v=efe22d12f2';
-import * as LU from './lineup.js?v=efe22d12f2';
+import * as C from './core.js?v=06f8521a38';
+import * as LU from './lineup.js?v=06f8521a38';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;

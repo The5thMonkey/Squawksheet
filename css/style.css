@@ -763,3 +763,9 @@ body{overflow-x:clip}
 .sp-dig:hover{background:var(--sq-secondary)}
 .sp-dig:focus-visible{outline:3px solid var(--sq-primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){ .sp-flip{transition:none} }
+/* Hide the face that's turned away at the halfway point of the flip. backface-visibility alone isn't enough in every
+   browser: the photo tokens are positioned layers of their own and some browsers (Safari) keep drawing them. */
+.sp-front,.sp-back{transition:visibility 0s linear .35s}
+.sp.flipped .sp-front,.sp:not(.flipped) .sp-back{visibility:hidden}
+.sp-front *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){ .sp-front,.sp-back{transition:none} }
