@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=b5a79e9981';
-import * as C from './core.js?v=b5a79e9981';
+import * as TR from './trophies.js?v=8f416d4653';
+import * as C from './core.js?v=8f416d4653';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -178,7 +178,7 @@ function nextGameCard(next, cur) {
   const s = IX.seasonById[next.season], lu = next.lineup || { f: [], d: [], g: [] };
   const num = id => (s.roster || []).find(e => e.player === id)?.number ?? P(id)?.number ?? '';
   const short = id => { const n = pname(id).trim().split(/\s+/); return n.length > 1 ? `${n[0][0]}. ${n.slice(1).join(' ')}` : n[0]; };
-  const photo = id => { const p = P(id); return esc(p?.photos?.[0] || `img/players/${id}.jpg`); };
+  const photo = id => { const p = P(id); return esc(pickPhoto(p) || `img/players/${id}.jpg`); };
   const fallback = id => esc(defaultPhoto(P(id) || {}));
   const goalie = next.goalie || lu.g?.[0] || null;
   const f1 = lu.f?.[0] || [], d1 = lu.d?.[0] || [];
@@ -589,11 +589,19 @@ function playersBanner() {
       { k: 'SV%', v: (sa => sa ? (1 - gk.reduce((n, c) => n + c.gaS, 0) / sa).toFixed(3).replace(/^0/, '') : '–')(gk.reduce((n, c) => n + c.sa, 0)) }, { k: 'SO', v: f1(m(gk, c => c.so)) }, { k: 'Squawk 🏆', v: f1(m(gk, c => c.cup)) }] },
   ]);
 }
+// A player with several photos (player.photos) gets one picked at random each time the page loads. The pick is kept for
+// the rest of the visit, so the same person shows the same photo on every page until the next reload.
+const PHOTO_PICK = new Map();
+function pickPhoto(p) {
+  if (!p?.photos?.length) return null;
+  if (!PHOTO_PICK.has(p.id)) PHOTO_PICK.set(p.id, p.photos[Math.floor(Math.random() * p.photos.length)]);
+  return PHOTO_PICK.get(p.id);
+}
 function defaultPhoto(p) { const d = IX.data.meta.default_photos || {}; return p.goalie || p.position === 'G' ? d.goalie : d.skater; }
-// Main and ALT photos: one is picked at random each time the page opens.
-// Listed in the data (player.photos); if none are listed, look for img/players/<id>.jpg and <id>-alt.jpg.
+// Player page photo: the random pick from player.photos (see pickPhoto); if none are listed, look for
+// img/players/<id>.jpg and <id>-alt.jpg and pick one of those that exist.
 function loadPlayerPhoto(p) {
-  const cands = p.photos?.length ? p.photos : [`img/players/${p.id}.jpg`, `img/players/${p.id}-alt.jpg`];
+  const cands = p.photos?.length ? [pickPhoto(p)] : [`img/players/${p.id}.jpg`, `img/players/${p.id}-alt.jpg`];
   const ok = src => new Promise(res => { const i = new Image(); i.onload = () => res(src); i.onerror = () => res(null); i.src = src; });
   Promise.all(cands.map(ok)).then(found => {
     const have = found.filter(Boolean); if (!have.length) return;
@@ -640,7 +648,7 @@ function pageRecords() {
   const box = (title, rows) => `<div class="tw"><table><thead><tr><th class="l">${title}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   car.skaters.forEach(c => { c.ppg = c.gp ? c.pts / c.gp : 0; });
   // leader card(s) shown above a ranking: everyone tied for #1 gets their photo
-  const photoOf = p => p.photos?.[0] || defaultPhoto(p);
+  const photoOf = p => pickPhoto(p) || defaultPhoto(p);
   const leaders = (rows, pid, val, fmt = v => v, note = () => '') => {
     if (!rows.length) return '';
     const best = fmt(val(rows[0]), rows[0]);
