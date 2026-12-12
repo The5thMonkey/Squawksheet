@@ -45,7 +45,7 @@ const M = {
   wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
   bot:   { name: 'Points per game against the bottom 2, above career average', nick: 'Bottom Feeder Merchant', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
-  ben:   { name: 'Points per game against the bottom 2, compared with career average (the lowest)', nick: 'A Benevolent God', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
+  ben:   { name: 'Points per game against the bottom 2, below career average', nick: 'A Benevolent God', fmt: v => `${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
   gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
   bpts:  { name: 'Most points in one game', nick: 'Career Night', fmt: v => plural(v, 'point'), kind: -0.3 },
   bg:    { name: 'Most goals in one game', nick: 'Big Game Hunter', fmt: v => plural(v, 'goal'), kind: -0.3 },
@@ -186,7 +186,8 @@ export function boards(ix, C) {
     diffRows(g => g.playoff || topT[g.season]?.has(g.opponent)), { min: 'at least 5 big games', qualify: r => r.v >= 0.15 });
   const bot = diffRows(g => !g.playoff && botT[g.season]?.has(g.opponent));
   push('bot', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot.filter(r => r.v > 0), { min: 'at least 5 games' });
-  push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot, { min: 'at least 5 games' });
+  // ranked among everyone, but only shown for a player below their career average (owner)
+  push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot, { min: 'at least 5 games', qualify: (r, top3) => top3 && r.v < 0 });
   const best = f => { const b = {}; for (const x of facts) for (const [p, v, gid] of f(x)) if (v > (b[p]?.v || 0)) b[p] = { p, v, game: gid }; return Object.values(b); };
   push('bpts', ALL, best(x => x.sk.map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0), x.g.id])));
   push('bg', ALL, best(x => x.sk.map(p => [p, x.goals[p] || 0, x.g.id])));
@@ -239,7 +240,8 @@ export function candidates(bds, inRotation = () => true) {
     const better = r => b.m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length;
     const atOrAbove = r => b.m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
     for (const r of b.rows) {
-      if (b.qualify ? !b.qualify(r) : atOrAbove(r) > 3) { if (b.qualify) continue; break; }
+      const inTop3 = atOrAbove(r) <= 3;
+      if (b.qualify ? !b.qualify(r, inTop3) : !inTop3) { if (b.qualify) continue; break; }
       const rank = better(r) + 1;
       const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
       const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
