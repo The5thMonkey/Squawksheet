@@ -23,7 +23,7 @@ const M = {
   hat:   { name: 'Hat tricks', nick: 'Triples is best', fmt: v => plural(v, 'hat trick'), kind: -0.4 },
   stars: { name: 'Three-star selections', nick: 'Star Power', fmt: v => plural(v, 'star'), kind: 0.1 },
   first: { name: 'First stars', nick: 'Top Billing', fmt: v => plural(v, 'first star'), kind: -0.1 },
-  pim:   { name: 'Penalty minutes', nick: 'Sin Bin Regular', fmt: v => `${v} PIM`, kind: 0.2 },
+  pim:   { name: 'Penalty minutes', nick: 'Straight to Jail', fmt: v => `${v} PIM`, kind: 0.2 },
   gp:    { name: 'Games played', nick: 'Always There', fmt: v => plural(v, 'game'), kind: 0.8 },
   gpg:   { name: 'Goals per game', nick: 'Sniper, keep Sniping', fmt: v => `${n2(v)} goals per game`, rate: 1 },
   ppg:   { name: 'Points per game', nick: 'Production Line', fmt: v => `${n2(v)} points per game`, rate: 1 },
@@ -41,9 +41,11 @@ const M = {
   sg:    { name: 'Consecutive games with a goal', nick: "We're Going Streaking!", fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sp:    { name: 'Consecutive games with a point', nick: 'Hot Hand', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sa:    { name: 'Consecutive games with an assist', nick: 'Assembly Line', fmt: v => plural(v, 'straight game'), kind: -0.5 },
-  sstar: { name: 'Consecutive games as a three star', nick: 'Star Search', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sstar: { name: 'Consecutive games as one of the three stars', nick: 'Star Boy', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
-  bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
+  bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
+  bot:   { name: 'Points per game against the bottom 2, above career average', nick: 'Bottom Feeder Merchant', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
+  ben:   { name: 'Points per game against the bottom 2, compared with career average (the smallest difference)', nick: 'A Benevolent God', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
   gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
   bpts:  { name: 'Most points in one game', nick: 'Career Night', fmt: v => plural(v, 'point'), kind: -0.3 },
   bg:    { name: 'Most goals in one game', nick: 'Big Game Hunter', fmt: v => plural(v, 'goal'), kind: -0.3 },
@@ -114,7 +116,7 @@ export function boards(ix, C) {
   const out = [];
   const push = (metric, filter, rows, extra = {}) => {
     if (SHOWN[filter.id]?.includes(metric)) return;
-    const m = M[metric]; rows = rows.filter(r => r.v != null && (m.asc ? true : r.v > 0));
+    const m = M[metric]; rows = rows.filter(r => r.v != null && (m.asc || m.signed ? true : r.v > 0));
     if (!rows.length) return;
     rows.sort((a, b) => m.asc ? a.v - b.v : b.v - a.v);
     out.push({ metric, m, filter, rows, ...extra });
@@ -166,17 +168,25 @@ export function boards(ix, C) {
   push('sstar', ALL, streak((x, p) => x.g.stars.includes(p), allPlayed));
   push('gws', ALL, streak((x, p) => x.g.result === 'W', x => x.g.goalie ? [x.g.goalie] : []));
   push('wall', ALL, streak((x, p) => x.gaG <= 2, x => x.g.goalie ? [x.g.goalie] : []));
-  // Big Game Performer: points per game in big games minus career points per game (every season, before the game log too).
-  // Big games: every playoff game, plus regular-season games against the season's top 2 in the standings (the other two of
-  // the top 3 when the Squawks are top 2 themselves), added up across seasons. At least 5 big games.
-  { const big = {};
-    for (const s of seasons) { const st = C.seasonStandings(ix.data, s).map(r => r.team); if (!st.length) continue;
-      big[s.id] = new Set((st.slice(0, 2).includes('WSQ') ? st.slice(0, 3) : st.slice(0, 2)).filter(t => t !== 'WSQ')); }
-    const bg = {}; for (const x of facts) if (x.g.playoff || big[x.g.season]?.has(x.g.opponent)) for (const p of x.sk) { const r = bg[p] ||= { gp: 0, pts: 0 }; r.gp++; r.pts += (x.goals[p] || 0) + (x.ast[p] || 0); }
-    const car = {}; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l?.gp) { const r = car[e.player] ||= { gp: 0, pts: 0 }; r.gp += l.gp; r.pts += l.g + l.a; } }
-    push('bgp', { id: 'allTime', label: 'Playoffs and games against the top teams, since Fall 2024', w: 0 },
-      Object.entries(bg).filter(([p, r]) => r.gp >= 5 && car[p]?.gp).map(([p, r]) => { const bp = r.pts / r.gp, cp = car[p].pts / car[p].gp;
-        return { p, v: bp - cp, note: `${n2(bp)} in ${r.gp} big games vs ${n2(cp)} over a career` }; }), { min: 'at least 5 big games' }); }
+  // Points per game in a set of games minus career points per game (every season, before the game log too); at least 5 games.
+  // The teams are worked out season by season from that season's division standings, so an unfinished season uses the
+  // standings as they are now and the numbers move week to week.
+  //  Big Game Performer: every playoff game, plus regular-season games against the season's top 2 (the other two of the top 3
+  //    when the Squawks are top 2). Qualifies at +0.20 or more (owner), not by rank.
+  //  Bottom Feeder Merchant / A Benevolent God: regular-season games against the season's bottom 2 (the other two of the bottom
+  //    3 when the Squawks are bottom 2); the highest and the lowest differences.
+  const car = {}; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l?.gp) { const r = car[e.player] ||= { gp: 0, pts: 0 }; r.gp += l.gp; r.pts += l.g + l.a; } }
+  const pick2 = list => (list.slice(0, 2).includes('WSQ') ? list.slice(0, 3) : list.slice(0, 2)).filter(t => t !== 'WSQ');
+  const topT = {}, botT = {};
+  for (const s of seasons) { const st = C.seasonStandings(ix.data, s).map(r => r.team); if (!st.length) continue; topT[s.id] = new Set(pick2(st)); botT[s.id] = new Set(pick2([...st].reverse())); }
+  const diffRows = sel => { const o = {}; for (const x of facts) if (sel(x.g)) for (const p of x.sk) { const r = o[p] ||= { gp: 0, pts: 0 }; r.gp++; r.pts += (x.goals[p] || 0) + (x.ast[p] || 0); }
+    return Object.entries(o).filter(([p, r]) => r.gp >= 5 && car[p]?.gp).map(([p, r]) => { const a = r.pts / r.gp, cp = car[p].pts / car[p].gp;
+      return { p, v: a - cp, gp: r.gp, ppg: a, career: cp, note: `${n2(a)} in ${r.gp} games vs ${n2(cp)} over a career` }; }); };
+  push('bgp', { id: 'allTime', label: 'Playoffs and games against each season\'s top 2, since Fall 2024', w: 0 },
+    diffRows(g => g.playoff || topT[g.season]?.has(g.opponent)), { min: 'at least 5 big games', qualify: r => r.v >= 0.2 });
+  const bot = diffRows(g => !g.playoff && botT[g.season]?.has(g.opponent));
+  push('bot', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot.filter(r => r.v > 0), { min: 'at least 5 games' });
+  push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot, { min: 'at least 5 games' });
   const best = f => { const b = {}; for (const x of facts) for (const [p, v, gid] of f(x)) if (v > (b[p]?.v || 0)) b[p] = { p, v, game: gid }; return Object.values(b); };
   push('bpts', ALL, best(x => x.sk.map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0), x.g.id])));
   push('bg', ALL, best(x => x.sk.map(p => [p, x.goals[p] || 0, x.g.id])));
@@ -229,7 +239,7 @@ export function candidates(bds, inRotation = () => true) {
     const better = r => b.m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length;
     const atOrAbove = r => b.m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
     for (const r of b.rows) {
-      if (atOrAbove(r) > 3) break;
+      if (b.qualify ? !b.qualify(r) : atOrAbove(r) > 3) { if (b.qualify) continue; break; }
       const rank = better(r) + 1;
       const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
       const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
