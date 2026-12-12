@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -16168,10 +16168,10 @@
    "date": "2026-12-11",
    "time": "20:45",
    "opponent": "NOR",
-   "result": null,
+   "result": "L",
    "ot": null,
-   "gf": null,
-   "ga": null,
+   "gf": 1,
+   "ga": 2,
    "playoff": true,
    "championship": false,
    "roster": [
@@ -16223,16 +16223,24 @@
      "dennis-griffis"
     ]
    },
-   "goals": [],
+   "goals": [
+    {
+     "scorer": "sei-harris",
+     "a1": "jeff-stackhouse",
+     "a2": "michael-dunn-bernstein",
+     "video": null,
+     "verified": false
+    }
+   ],
    "assists_unpaired": [],
    "stars": [
-    null,
-    null,
-    null
+    "eric-hickey",
+    "jeff-stackhouse",
+    "sei-harris"
    ],
    "penalties": [],
-   "shots_for": null,
-   "shots_against": null,
+   "shots_for": 46,
+   "shots_against": 9,
    "links": [],
    "source": "entry",
    "status": "scheduled",
@@ -22492,6 +22500,21 @@
    "winner": null,
    "playoff": true,
    "championship": true
+  },
+  {
+   "season": "F26",
+   "date": "2026-12-11",
+   "time": null,
+   "home": "FIC",
+   "away": "BDB",
+   "home_score": 4,
+   "away_score": 1,
+   "home_shots": 38,
+   "away_shots": 15,
+   "ot": null,
+   "winner": "Home",
+   "playoff": true,
+   "championship": false
   }
  ],
  "legacy": {
