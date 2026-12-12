@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=de36209058';
-import * as SP from './spotlight.js?v=de36209058';
-import * as C from './core.js?v=de36209058';
+import * as TR from './trophies.js?v=360a64f830';
+import * as SP from './spotlight.js?v=360a64f830';
+import * as C from './core.js?v=360a64f830';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -262,18 +262,53 @@ function spotlightCard() {
   return `<div class="card ng sp" data-spot-day="${day}">
     <div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div>
       <div class="ng-when"><span class="ng-day">${esc(date)}</span> <span class="muted small">No game on the schedule yet · a new player every day at midnight</span></div></div>
-    <div class="ng-ice">${iceSVG(null)}
-      ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
-      <div class="sp-box">
-        <div class="sp-nick">${esc(m.nick)}</div>
-        <div class="sp-stat">${esc(m.name)}</div>
-        <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div>
-        <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
-        ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
+    <div class="ng-ice sp-ice"><div class="sp-flip">
+      <div class="sp-face sp-front">${iceSVG(null)}
+        ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
+        <div class="sp-box">
+          <div class="sp-nick">${esc(m.nick)}</div>
+          <div class="sp-stat">${esc(m.name)}</div>
+          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div>
+          <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
+          ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
+        </div>
       </div>
-    </div>
+      <div class="sp-face sp-back" aria-hidden="true">${spotlightBack(c, who)}</div>
+    </div></div>
+    <button type="button" class="sp-dig" aria-expanded="false">Click to Dig In</button>
   </div>`;
 }
+// The back of the flipped ice: the games or seasons behind the stat, for this player only.
+function spotlightBack(c, who) {
+  const b = c.b, m = b.m, t = c.r.det ? c.r.det() : null;
+  const game = id => IX.data.games.find(g => g.id === id);
+  const cell = v => {
+    if (v == null) return '';
+    if (typeof v !== 'object') return esc(String(v));
+    if (v.g) { const g = game(v.g); return g ? glink(g, esc(C.fmt.date(g.date) || g.id)) : esc(v.g); }
+    if (v.r) { const g = game(v.r); return g ? `${resPill(g)} ${glink(g, score(g))}` : ''; }
+    if (v.t) return esc(tname(v.t));
+    if (v.s) return slink(v.s);
+    if (v.p) return esc(pname(v.p));
+    if (v.ps) return v.ps.map(x => esc(pname(x))).join(', ');
+    return '';
+  };
+  const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Why', 'Scored', 'Assisted', 'Pos'].includes(h);
+  return `<div class="sp-bk-head"><div class="sp-nick">${esc(m.nick)}</div>
+      <div class="sp-bk-who">${who.map(id => esc(pname(id))).join(' &amp; ')} · <b>${esc(m.fmt(c.r.v))}</b></div>
+      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div></div>
+    ${t ? `<div class="sp-bk-tw"><table class="sp-bk"><thead><tr>${t.head.map(h => `<th class="${num(h) ? '' : 'l'}">${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+      ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr></tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}
+    ${t?.notes?.length ? `<div class="sp-bk-notes">${t.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}`;
+}
+// "Click to Dig In": flip the ice like a card to show the breakdown, and back again
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.sp-dig'); if (!btn) return;
+  const card = btn.closest('.sp'), on = card.classList.toggle('flipped');
+  btn.textContent = on ? 'Flip back to the ice' : 'Click to Dig In'; btn.setAttribute('aria-expanded', String(on));
+  card.querySelector('.sp-back')?.setAttribute('aria-hidden', String(!on)); card.querySelector('.sp-front')?.setAttribute('aria-hidden', String(on));
+});
 // at midnight Pacific, swap in the next player if the home page is open
 setInterval(() => { const el = document.querySelector('[data-spot-day]'); if (el && +el.dataset.spotDay !== SP.laDay()) el.outerHTML = spotlightCard(); }, 60000);
 

@@ -740,3 +740,26 @@ body{overflow-x:clip}
 .sp-filter{font-size:max(10px,2.9cqw);color:#55606b;margin-top:.35em}
 .sp-val{margin-top:.45em;font:700 max(14px,5.6cqw)/1.1 var(--head);color:var(--sq-black)}
 .sp-extra{font-size:max(10px,2.8cqw);color:#55606b;margin-top:.25em}
+
+/* ---------- player spotlight: "Click to Dig In" flips the ice over to show the breakdown ---------- */
+.sp-ice{perspective:1800px}
+.sp-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.25,1)}
+.sp.flipped .sp-flip{transform:rotateY(180deg)}
+.sp-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sp.flipped .sp-front,.sp:not(.flipped) .sp-back{pointer-events:none}
+.sp-back{transform:rotateY(180deg);background:#fff;border:3px solid #16212b;border-radius:2.5cqw 2.5cqw 33cqw 33cqw / 2.5cqw 2.5cqw 24cqw 24cqw;overflow:auto;padding:4cqw 4cqw 10cqw;box-shadow:inset 0 0 0 6px #a6c1da55}
+.sp-bk-head{text-align:center;margin-bottom:2.5cqw}
+.sp-bk-who{font:600 max(11px,3.4cqw)/1.3 var(--head);color:var(--sq-black);margin-top:.3em}
+.sp-bk-tw{overflow-x:auto}
+.sp-bk{width:100%;border-collapse:collapse;font-size:max(10px,2.7cqw)}
+.sp-bk th{background:#16212b;color:#fff;font:600 max(9px,2.4cqw) var(--head);text-transform:uppercase;letter-spacing:.04em;padding:.4em .45em;text-align:right;position:sticky;top:0}
+.sp-bk td{padding:.3em .45em;border-bottom:1px solid #e1e7ed;text-align:right;white-space:nowrap}
+.sp-bk .l{text-align:left}
+.sp-bk tfoot td{font-weight:700;border-top:2px solid #16212b;border-bottom:0}
+.sp-bk .pill{font-size:.85em}
+.sp-bk-notes{margin-top:2.5cqw;font-size:max(10px,2.8cqw);color:#3b4650}
+.sp-bk-notes p{margin:.3em 0}
+.sp-dig{display:block;margin:.8rem auto 0;background:#16212b;color:#fff;border:0;border-radius:999px;padding:.55rem 1.3rem;font:700 .95rem var(--head);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:0 3px 0 var(--sq-secondary)}
+.sp-dig:hover{background:var(--sq-secondary)}
+.sp-dig:focus-visible{outline:3px solid var(--sq-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ .sp-flip{transition:none} }
