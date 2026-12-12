@@ -15007,7 +15007,8 @@
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-02",
@@ -15086,7 +15087,8 @@
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-03",
@@ -15157,7 +15159,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-04",
@@ -15232,7 +15235,8 @@
    "shots_against": 8,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F26-05",
@@ -15300,7 +15304,8 @@
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F26-06",
@@ -15379,7 +15384,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F26-07",
@@ -15483,7 +15489,8 @@
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-08",
@@ -15607,7 +15614,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-09",
@@ -15648,7 +15656,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-10",
@@ -15733,7 +15742,8 @@
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F26-11",
@@ -15831,7 +15841,8 @@
     "g": [
      "dennis-griffis"
     ]
-   }
+   },
+   "home_away": "away"
   },
   {
    "id": "F26-12",
@@ -15946,7 +15957,8 @@
     "saves": 2,
     "ga": 1
    },
-   "notes": "Arguably the most competitive game this season. Puck Fiction's showboat star player ran the show. On to the shootout and despite his efforts to avoid it, the team forced him go in the 4th because you play to win the game."
+   "notes": "Arguably the most competitive game this season. Puck Fiction's showboat star player ran the show. On to the shootout and despite his efforts to avoid it, the team forced him go in the 4th because you play to win the game.",
+   "home_away": "away"
   },
   {
    "id": "F26-13",
@@ -16027,7 +16039,8 @@
     "g": [
      "dennis-griffis"
     ]
-   }
+   },
+   "home_away": "away"
   },
   {
    "id": "F26-14",
@@ -16145,7 +16158,8 @@
      "dennis-griffis"
     ]
    },
-   "notes": "With coach Randy \"Give em the boot\" Margolis on the bench, the Squawks asserted their dominance over the flightless mammals. If Mikey and #10 hadn't tried wrastlin' throughout the game, Meow could've easily been mistaken for the Bandits."
+   "notes": "With coach Randy \"Give em the boot\" Margolis on the bench, the Squawks asserted their dominance over the flightless mammals. If Mikey and #10 hadn't tried wrastlin' throughout the game, Meow could've easily been mistaken for the Bandits.",
+   "home_away": "away"
   },
   {
    "id": "F26-15",

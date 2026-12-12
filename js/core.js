@@ -285,9 +285,12 @@ export function mergeSchedule(data, sid, sched, newSquawksGame) {
       if (!g) {
         const other = data.games.find(x => x.season === sid && x.date === s.date);
         if (other) { rep.notes.push(`${s.date}: league site has the Squawks vs ${data.teams[opp]}, the game log has ${data.teams[other.opponent] || 'no opponent'}. Not changed.`); continue; }
-        g = newSquawksGame(sid); g.date = s.date; g.time = s.time; g.opponent = opp; data.games.push(g); rep.squawksAdded.push(g.id); continue;
+        g = newSquawksGame(sid); g.date = s.date; g.time = s.time; g.opponent = opp; g.home_away = s.home === 'WSQ' ? 'home' : 'away'; data.games.push(g); rep.squawksAdded.push(g.id); continue;
       }
-      if (g.status !== 'final' && s.time && g.time !== s.time) { g.time = s.time; rep.squawksUpdated.push(g.id); }
+      let changed = false;
+      if (g.status !== 'final' && s.time && g.time !== s.time) { g.time = s.time; changed = true; }
+      if (!g.home_away) { g.home_away = s.home === 'WSQ' ? 'home' : 'away'; changed = true; }   // never overrides one set by hand
+      if (changed) rep.squawksUpdated.push(g.id);
       continue;
     }
     const pk = pairKey(s.home, s.away);

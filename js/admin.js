@@ -1,5 +1,5 @@
-import * as C from './core.js?v=78689ba184';
-import * as LU from './lineup.js?v=78689ba184';
+import * as C from './core.js?v=d6bbe65e3f';
+import * as LU from './lineup.js?v=d6bbe65e3f';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -106,6 +106,11 @@ function lineBuilder(f, s) {
   };
   return `<div class="lb">${sec('f', 'Forwards', ['LW', 'C', 'RW'], 'line')}${sec('d', 'Defense', ['LD', 'RD'], 'pair')}${sec('g', 'Goalies', ['G'], '')}</div>`;
 }
+// Home/Away from the league site's schedule, when the game is listed there (same date and opponent)
+function siteHomeAway(g) {
+  const x = schedGames(g.season).find(s => s.date === g.date && ((s.home === 'WSQ' && s.away === g.opponent) || (s.away === 'WSQ' && s.home === g.opponent)));
+  return x ? (x.home === 'WSQ' ? 'home' : 'away') : null;
+}
 function loadGame(id) {
   const g = clone(DATA.games.find(x => x.id === id));
   g._legacyRoster = g.lineup ? [] : [...g.roster]; g._legacyGoalie = g.lineup ? null : g.goalie;
@@ -124,6 +129,10 @@ function gameTab() {
     if (nxt) { G.id = nxt.id; G.f = loadGame(nxt.id); } else { G.f = newGame(G.season); G.id = null; }
   }
   const f = G.f, s = IX.seasonById[f.season];
+  if (!f.home_away && f.date && f.opponent) {   // fill Home/Away from the league site when the game is listed there
+    const ha = siteHomeAway(f);
+    if (ha) { f.home_away = ha; const g0 = G.id && DATA.games.find(x => x.id === G.id); if (g0 && !g0.home_away) { g0.home_away = ha; saveDraft(); } }
+  }
   const gameOpts = gs.map(g => `<option value="${g.id}" ${g.id === G.id ? 'selected' : ''}>${C.fmt.date(g.date) || '(no date)'} vs ${esc(DATA.teams[g.opponent] || '?')} ${g.status === 'final' ? `· ${g.result} ${g.gf}-${g.ga}` : '· scheduled'}</option>`).join('');
   // candidate players: season roster + everyone already in this game
   const cand = [...new Set([...(s.roster || []).map(e => e.player), ...f.roster])];
@@ -142,6 +151,8 @@ function gameTab() {
     <label>Date<input type="date" data-b="date" value="${esc(f.date)}"></label>
     <label>Time<input type="time" data-b="time" value="${esc(f.time)}"></label>
     <label>Opponent<select data-b="opponent"><option value="">—</option>${teamOpts(f.opponent)}</select></label>
+    <label>Home/Away<select data-b="home_away"><option value="">—</option><option value="home" ${f.home_away === 'home' ? 'selected' : ''}>Home</option><option value="away" ${f.home_away === 'away' ? 'selected' : ''}>Away</option></select></label>
+    ${info('Picks the logo at center ice on the home page. Filled in from the league site when the game is listed there; set it yourself for games that aren\'t (like playoff games added by hand).')}
     <label class="inline"><input type="checkbox" data-b="playoff" ${f.playoff ? 'checked' : ''}> Playoff</label>
     <label class="inline"><input type="checkbox" data-b="championship" ${f.championship ? 'checked' : ''}> Championship game</label>
     <label class="inline"><input type="checkbox" data-b="forfeit" ${f.forfeit ? 'checked' : ''}> Forfeit ${info('Awarded by forfeit. No scorer or lineup needed.')}</label>
