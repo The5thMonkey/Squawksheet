@@ -111,9 +111,13 @@ export function boards(ix, C) {
     Pos: (x, p) => x.g.goalie === p ? 'Goalie' : 'Skater',
   };
   const SUM = new Set(['G', 'A', 'PTS', 'PIM', 'GA', 'SA', 'Saves']);
-  const gameTable = (list, p, cols) => {
-    const rows = list.map(x => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, ...cols.map(c => CELL[c](x, p))]);
-    const foot = [`${plural(list.length, 'game')}`, '', '', ...cols.map((c, i) => SUM.has(c) ? rows.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : c === 'Star' ? rows.filter(r => r[3 + i]).length : '')];
+  // show: which games get a line (owner: for stats over a career or a long filter, only games where the player recorded
+  // something for the stat). The total line always covers every game in the list.
+  const gameTable = (list, p, cols, show = null) => {
+    const line = x => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, ...cols.map(c => CELL[c](x, p))];
+    const all = list.map(line), rows = show ? list.filter(x => show(x, p)).map(line) : all;
+    const foot = [`${plural(list.length, 'game')}${rows.length < all.length ? ` (${rows.length} shown)` : ''}`, '', '',
+      ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : c === 'Star' ? all.filter(r => r[3 + i]).length : c === 'W' ? all.filter(r => r[3 + i]).length : '')];
     return { head: ['Date', 'Opponent', 'Result', ...cols], rows, foot };
   };
   // which games a count/rate is made of, and the columns to show
@@ -121,10 +125,14 @@ export function boards(ix, C) {
     g: [(x, p) => (x.goals[p] || 0) > 0, ['G']], a: [(x, p) => (x.ast[p] || 0) > 0, ['A']], pts: [(x, p) => CELL.PTS(x, p) > 0, ['G', 'A', 'PTS']],
     gwg: [(x, p) => x.gwg === p, ['G']], mpg: [(x, p) => CELL.PTS(x, p) >= 2, ['G', 'A', 'PTS']], mgg: [(x, p) => (x.goals[p] || 0) >= 2, ['G']],
     hat: [(x, p) => (x.goals[p] || 0) >= 3, ['G']], stars: [(x, p) => x.g.stars.includes(p), ['Star']], first: [(x, p) => x.g.stars[0] === p, ['Star']],
-    pim: [(x, p) => (x.pim[p] || 0) > 0, ['PIM']], gp: [() => true, ['G', 'A', 'PTS']], gpg: [() => true, ['G']], ppg: [() => true, ['G', 'A', 'PTS']],
-    win: [() => true, ['PTS']], ag: [() => true, ['G', 'A']],
+    pim: [(x, p) => (x.pim[p] || 0) > 0, ['PIM']], gp: [() => true, ['G', 'A', 'PTS']],
+    // rates: every game counts toward the number, but only games where the player recorded something get a line
+    gpg: [() => true, ['G'], (x, p) => (x.goals[p] || 0) > 0], ppg: [() => true, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
+    win: [() => true, ['W'], x => x.g.result === 'W'], ag: [() => true, ['G', 'A'], (x, p) => CELL.PTS(x, p) > 0],
   };
-  const GLD = { gw: x => x.g.result === 'W', gso: x => x.gaG === 0 && !C.shootoutLoss(x.g), sv: x => x.saves != null, low: x => x.gaG <= 1, gaa: () => true, svp: x => x.saves != null };
+  CELL.W = x => x.g.result === 'W' ? 'W' : '';
+  const GLD = { gw: [x => x.g.result === 'W'], gso: [x => x.gaG === 0 && !C.shootoutLoss(x.g)], sv: [x => x.saves != null, x => x.saves > 0], low: [x => x.gaG <= 1],
+    gaa: [() => true, x => x.gaG > 0], svp: [x => x.saves != null, x => x.saves > 0] };
   // filters over logged games
   const F = [{ id: 'all', label: 'Since Fall 2024', w: 0, test: () => true }];
   for (const s of seasons) if ((ix.gamesBySeason[s.id] || []).some(C.final)) F.push({ id: 'season', label: s.name, w: 0.4, test: g => g.season === s.id });
@@ -160,8 +168,8 @@ export function boards(ix, C) {
         if (x.gaG === 0 && !C.shootoutLoss(g)) r.so++; if (x.gaG <= 1) r.low++;
         if (x.saves != null) { r.sv += x.saves; r.svGames++; r.gaS += x.gaG; } }
     }
-    const skDet = (k, p) => () => { const [keep, cols] = SKD[k]; return gameTable(S[p].list.filter(x => keep(x, p)), p, cols); };
-    const glDet = (k, p) => () => gameTable(Gl[p].list.filter(GLD[k]), p, ['GA', 'SA', 'Saves']);
+    const skDet = (k, p) => () => { const [keep, cols, show] = SKD[k]; return gameTable(S[p].list.filter(x => keep(x, p)), p, cols, show); };
+    const glDet = (k, p) => () => { const [keep, show] = GLD[k]; return gameTable(Gl[p].list.filter(keep), p, ['GA', 'SA', 'Saves'], show); };
     const withDet = (k, rows) => rows.map(r => ({ ...r, det: (SKD[k] ? skDet : glDet)(k, r.p) }));
     const skRows = k => withDet(k, Object.entries(S).map(([p, r]) => ({ p, v: r[k] })));
     // (primary and unassisted goals are left out: most logged games list assists for the game, not goal by goal)
@@ -210,8 +218,7 @@ export function boards(ix, C) {
   const diffRows = (sel, why, teamsBy, word) => { const o = {}; for (const x of facts) if (sel(x.g)) for (const p of x.sk) { const r = o[p] ||= { gp: 0, pts: 0, list: [] }; r.list.push(x); r.gp++; r.pts += (x.goals[p] || 0) + (x.ast[p] || 0); }
     return Object.entries(o).filter(([p, r]) => r.gp >= 5 && car[p]?.gp).map(([p, r]) => { const a = r.pts / r.gp, cp = car[p].pts / car[p].gp;
       return { p, v: a - cp, gp: r.gp, ppg: a, career: cp, note: `${n2(a)} in ${r.gp} games vs ${n2(cp)} over a career`,
-        det: () => { const t = gameTable(r.list, p, ['G', 'A', 'PTS']);
-          t.head.splice(1, 0, 'Season', 'Why'); t.rows.forEach((row, i) => row.splice(1, 0, { s: r.list[i].g.season }, why(r.list[i].g))); t.foot.splice(1, 0, '', '');
+        det: () => { const t = gameTable(r.list, p, ['G', 'A', 'PTS'], (x, q) => CELL.PTS(x, q) > 0);
           const seasonsIn = [...new Set(r.list.map(x => x.g.season))];
           t.notes = [`In these games: ${plural(r.pts, 'point')} in ${plural(r.gp, 'game')} = ${n2(a)} per game.`,
             `Career, every season: ${plural(car[p].pts, 'point')} in ${plural(car[p].gp, 'game')} = ${n2(cp)} per game.`,
@@ -239,10 +246,10 @@ export function boards(ix, C) {
   // season totals, every season (before the game log too)
   const lines = []; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l && l.gp) lines.push({ s, p: e.player, l, pos: e.pos }); }
   // breakdown for season-total stats: the player's season lines that count, with totals
-  const seasonTable = (p, sel) => { const ls = lines.filter(x => x.p === p && sel(x));
-    return { head: ['Season', 'Pos', 'GP', 'G', 'A', 'PTS'], rows: ls.map(x => [{ s: x.s.id }, x.pos || '', x.l.gp, x.l.g, x.l.a, x.l.g + x.l.a]),
-      foot: [plural(ls.length, 'season'), '', ...['gp', 'g', 'a'].map(k => ls.reduce((t, x) => t + x.l[k], 0)), ls.reduce((t, x) => t + x.l.g + x.l.a, 0)] }; };
-  const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => seasonTable(p, sel) })); };
+  const seasonTable = (p, sel, show = l => l.g + l.a > 0) => { const ls = lines.filter(x => x.p === p && sel(x)), shown = ls.filter(x => show(x.l));
+    return { head: ['Season', 'Pos', 'GP', 'G', 'A', 'PTS'], rows: shown.map(x => [{ s: x.s.id }, x.pos || '', x.l.gp, x.l.g, x.l.a, x.l.g + x.l.a]),
+      foot: [`${plural(ls.length, 'season')}${shown.length < ls.length ? ` (${shown.length} shown)` : ''}`, '', ...['gp', 'g', 'a'].map(k => ls.reduce((t, x) => t + x.l[k], 0)), ls.reduce((t, x) => t + x.l.g + x.l.a, 0)] }; };
+  const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => seasonTable(p, sel, l => k(l) > 0) })); };
   const first = seasons[0]?.name;
   // ratios from season totals: goals per assist (at least 6 points and 1 assist) and assists per goal (6 points, 1 goal)
   const ratio = (sel, num, den) => { const o = {}; for (const x of lines) if (sel(x)) { const r = o[x.p] ||= { g: 0, a: 0 }; r.g += x.l.g; r.a += x.l.a; }
@@ -269,9 +276,10 @@ export function boards(ix, C) {
       const a = C.skaterSeasonLine(ix, s, p), b = C.goalieSeasonLine(ix, s, p);   // a goalie's stars sit on the goalie line
       if ((a?.gp || 0) + (b?.gp || 0) > 0) { const r = o[p] ||= { n: 0, cup: 0, rows: [] }; const cup = (a?.cup || 0) + (b?.cup || 0); r.n++; r.cup += cup; r.rows.push([{ s: s.id }, (a?.gp || 0) + (b?.gp || 0), cup]); } }
     push('glue', { id: 'allTime', label: 'Per season played, since Fall 2024', w: 0 }, Object.entries(o).filter(([, r]) => r.n >= 2).map(([p, r]) => ({ p, v: r.cup / r.n,
-      det: () => ({ head: ['Season', 'GP', 'Cup points'], rows: r.rows, foot: [plural(r.n, 'season'), r.rows.reduce((t, x) => t + x[1], 0), r.cup], notes: [`${r.cup} Cup points ÷ ${plural(r.n, 'season')} = ${n2(r.cup / r.n)} per season.`] }) })), { min: 'at least 2 seasons' }); }
+      det: () => ({ head: ['Season', 'GP', 'Cup points'], rows: r.rows.filter(x => x[2] > 0), foot: [`${plural(r.n, 'season')}${r.rows.some(x => !x[2]) ? ` (${r.rows.filter(x => x[2] > 0).length} shown)` : ''}`, r.rows.reduce((t, x) => t + x[1], 0), r.cup], notes: [`${r.cup} Cup points ÷ ${plural(r.n, 'season')} = ${n2(r.cup / r.n)} per season.`] }) })), { min: 'at least 2 seasons' }); }
   { const gls = []; for (const s of seasons) for (const e of s.roster || []) if (e.pos === 'G') { const l = C.goalieSeasonLine(ix, s, e.player); if (l && l.gp) gls.push({ s, p: e.player, l }); }
-    const gTable = (p, sel) => { const ls = gls.filter(x => x.p === p && sel(x)); return { head: ['Season', 'GP', 'W', 'GA'], rows: ls.map(x => [{ s: x.s.id }, x.l.gp, x.l.w || 0, x.l.ga]), foot: [plural(ls.length, 'season'), ...['gp', 'w', 'ga'].map(k => ls.reduce((t, x) => t + (x.l[k] || 0), 0))] }; };
+    const gTable = (p, sel) => { const ls = gls.filter(x => x.p === p && sel(x)), shown = ls.filter(x => x.l.w > 0);
+      return { head: ['Season', 'GP', 'W', 'GA'], rows: shown.map(x => [{ s: x.s.id }, x.l.gp, x.l.w || 0, x.l.ga]), foot: [`${plural(ls.length, 'season')}${shown.length < ls.length ? ` (${shown.length} shown)` : ''}`, ...['gp', 'w', 'ga'].map(k => ls.reduce((t, x) => t + (x.l[k] || 0), 0))] }; };
     const gw = (sel) => { const o = {}; for (const x of gls) if (sel(x)) add(o, x.p, x.l.w || 0); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => gTable(p, sel) })); };
     for (const t of ['Winter', 'Summer', 'Fall']) push('tgw', { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, gw(x => x.s.term === t));
     for (const y of [...new Set(seasons.map(s => s.year))]) push('tgw', { id: 'year', label: `Calendar year ${y}`, w: 0.35 }, gw(x => x.s.year === y)); }
