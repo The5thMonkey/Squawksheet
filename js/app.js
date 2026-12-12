@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=0645e5640c';
-import * as SP from './spotlight.js?v=0645e5640c';
-import * as C from './core.js?v=0645e5640c';
+import * as TR from './trophies.js?v=3d0a616970';
+import * as SP from './spotlight.js?v=3d0a616970';
+import * as C from './core.js?v=3d0a616970';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -244,15 +244,20 @@ function spotlightCard() {
   const pool = SPOT.pool.filter(p => SPOT.by[p]?.length);
   const day = SP.laDay();
   if (!pool.length) return `<div class="card ng"><div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div></div><div class="ng-ice">${iceSVG(null)}</div></div>`;
-  // first time round (from 12 Dec 2026) everyone gets their best stat; each later round moves to their next one
-  const START = 20799, k = day - START, n = pool.length;
-  const pid = pool[((k % n) + n) % n], cycle = Math.max(0, Math.floor(k / n));
-  const list = SPOT.by[pid], c = list[cycle % Math.min(4, list.length)], b = c.b, m = b.m;
+  // A random player and stat each day, the same for everyone that day (seeded by the date). Players are shuffled in rounds so
+  // everyone gets a day before anyone repeats; the stat is picked at random from the player's eight best.
+  const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const shuffled = round => { const r = rng(round * 7919 + 17), a = [...pool]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const n = pool.length, round = Math.floor(day / n), at = ((day % n) + n) % n;
+  const order = shuffled(round);
+  if (n > 1 && order[0] === shuffled(round - 1)[n - 1]) [order[0], order[1]] = [order[1], order[0]];   // no repeat across rounds
+  const pid = order[at];
+  const list = SPOT.by[pid], c = list[Math.floor(rng(day * 31 + 7)() * Math.min(8, list.length))], b = c.b, m = b.m;
   const num = id => { for (const s of [...IX.seasons].reverse()) { const e = (s.roster || []).find(x => x.player === id); if (e?.number) return e.number; } return P(id)?.number ?? ''; };
   const photo = id => esc(pickPhoto(P(id)) || `img/players/${id}.jpg`), fallback = id => esc(defaultPhoto(P(id) || {}));
   const who = c.r.pair || [pid];
   const tok = (id, x) => `<div class="ng-p sp-p" style="left:${x}%;top:37.5%"><a class="ng-me" href="#/player/${id}" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">#${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(pname(id))}</span></a></div>`;
-  const extra = c.r.span ? `${C.fmt.date(c.r.span[0])} – ${C.fmt.date(c.r.span[1])}` : c.r.game ? `<a href="#/game/${c.r.game}">${esc(C.fmt.date(IX.data.games.find(g => g.id === c.r.game)?.date) || 'the game')}</a>` : c.r.season ? esc(c.r.season) : '';
+  const extra = c.r.note ? esc(c.r.note) : c.r.span ? `${C.fmt.date(c.r.span[0])} – ${C.fmt.date(c.r.span[1])}` : c.r.game ? `<a href="#/game/${c.r.game}">${esc(C.fmt.date(IX.data.games.find(g => g.id === c.r.game)?.date) || 'the game')}</a>` : c.r.season ? esc(c.r.season) : '';
   const date = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
   return `<div class="card ng sp" data-spot-day="${day}">
     <div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div>

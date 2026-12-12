@@ -31,7 +31,7 @@ const M = {
   win:   { name: 'Win % in the lineup', nick: 'Good Luck Charm', fmt: v => `${pct(v)} wins`, rate: 1, kind: 0.3 },
   // goalies (game log)
   gw:    { name: 'Goalie wins', nick: 'Winning Ways', fmt: v => plural(v, 'win') },
-  gso:   { name: 'Shutouts', nick: 'Brick Wall', fmt: v => plural(v, 'shutout'), kind: -0.2 },
+  gso:   { name: 'Shutouts', nick: 'Zero Hero', fmt: v => plural(v, 'shutout'), kind: -0.2 },
   sv:    { name: 'Saves', nick: 'Busy Night Shift', fmt: v => plural(v, 'save') },
   low:   { name: 'Games allowing one goal or fewer', nick: 'Lockdown', fmt: v => plural(v, 'game'), kind: -0.1 },
   gaa:   { name: 'Goals against average', nick: 'Kryptonite', fmt: v => `${n2(v)} GAA`, rate: 1, asc: 1 },
@@ -42,6 +42,8 @@ const M = {
   sp:    { name: 'Consecutive games with a point', nick: 'Hot Hand', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sa:    { name: 'Consecutive games with an assist', nick: 'Assembly Line', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sstar: { name: 'Consecutive games as a three star', nick: 'Star Search', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
   gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
   bpts:  { name: 'Most points in one game', nick: 'Career Night', fmt: v => plural(v, 'point'), kind: -0.3 },
   bg:    { name: 'Most goals in one game', nick: 'Big Game Hunter', fmt: v => plural(v, 'goal'), kind: -0.3 },
@@ -98,7 +100,7 @@ export function boards(ix, C) {
     return { g, sk, goals, ast, a1, un, gwg, pim, gaG, saves: g.shots_against != null ? g.shots_against - gaG : null };
   });
   // filters over logged games
-  const F = [{ id: 'all', label: 'Since Fall 2024 (every logged game)', w: 0, test: () => true }];
+  const F = [{ id: 'all', label: 'Since Fall 2024', w: 0, test: () => true }];
   for (const s of seasons) if ((ix.gamesBySeason[s.id] || []).some(C.final)) F.push({ id: 'season', label: s.name, w: 0.4, test: g => g.season === s.id });
   for (const t of ['Winter', 'Summer', 'Fall']) F.push({ id: 'term', label: `${t} seasons, since Fall 2024`, w: 0.35, test: g => sOf(g.season)?.term === t });
   F.push({ id: 'po', label: 'Playoffs, since Fall 2024', w: 0.3, test: g => g.playoff }, { id: 'reg', label: 'Regular season, since Fall 2024', w: 0.3, test: g => !g.playoff },
@@ -133,7 +135,8 @@ export function boards(ix, C) {
         if (x.saves != null) { r.sv += x.saves; r.svGames++; r.gaS += x.gaG; } }
     }
     const skRows = k => Object.entries(S).map(([p, r]) => ({ p, v: r[k] }));
-    for (const k of ['g', 'a', 'a1', 'gwg', 'unast', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
+    // (primary and unassisted goals are left out: most logged games list assists for the game, not goal by goal)
+    for (const k of ['g', 'a', 'gwg', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
     push('pts', f, Object.entries(S).map(([p, r]) => ({ p, v: r.g + r.a })));
     const maxGP = Math.max(0, ...Object.values(S).map(r => r.gp)), minGP = Math.max(3, Math.ceil(maxGP * 0.3));
     const rated = Object.entries(S).filter(([, r]) => r.gp >= minGP);
@@ -162,17 +165,28 @@ export function boards(ix, C) {
   push('sa', ALL, streak((x, p) => (x.ast[p] || 0) > 0, x => x.sk));
   push('sstar', ALL, streak((x, p) => x.g.stars.includes(p), allPlayed));
   push('gws', ALL, streak((x, p) => x.g.result === 'W', x => x.g.goalie ? [x.g.goalie] : []));
+  push('wall', ALL, streak((x, p) => x.gaG <= 2, x => x.g.goalie ? [x.g.goalie] : []));
+  // Big Game Performer: points per game in big games minus career points per game (every season, before the game log too).
+  // Big games: every playoff game, plus regular-season games against the season's top 2 in the standings (the other two of
+  // the top 3 when the Squawks are top 2 themselves), added up across seasons. At least 5 big games.
+  { const big = {};
+    for (const s of seasons) { const st = C.seasonStandings(ix.data, s).map(r => r.team); if (!st.length) continue;
+      big[s.id] = new Set((st.slice(0, 2).includes('WSQ') ? st.slice(0, 3) : st.slice(0, 2)).filter(t => t !== 'WSQ')); }
+    const bg = {}; for (const x of facts) if (x.g.playoff || big[x.g.season]?.has(x.g.opponent)) for (const p of x.sk) { const r = bg[p] ||= { gp: 0, pts: 0 }; r.gp++; r.pts += (x.goals[p] || 0) + (x.ast[p] || 0); }
+    const car = {}; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l?.gp) { const r = car[e.player] ||= { gp: 0, pts: 0 }; r.gp += l.gp; r.pts += l.g + l.a; } }
+    push('bgp', { id: 'allTime', label: 'Playoffs and games against the top teams, since Fall 2024', w: 0 },
+      Object.entries(bg).filter(([p, r]) => r.gp >= 5 && car[p]?.gp).map(([p, r]) => { const bp = r.pts / r.gp, cp = car[p].pts / car[p].gp;
+        return { p, v: bp - cp, note: `${n2(bp)} in ${r.gp} big games vs ${n2(cp)} over a career` }; }), { min: 'at least 5 big games' }); }
   const best = f => { const b = {}; for (const x of facts) for (const [p, v, gid] of f(x)) if (v > (b[p]?.v || 0)) b[p] = { p, v, game: gid }; return Object.values(b); };
   push('bpts', ALL, best(x => x.sk.map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0), x.g.id])));
   push('bg', ALL, best(x => x.sk.map(p => [p, x.goals[p] || 0, x.g.id])));
   push('ba', ALL, best(x => x.sk.map(p => [p, x.ast[p] || 0, x.g.id])));
   push('bsv', ALL, best(x => x.g.goalie && x.saves != null ? [[x.g.goalie, x.saves, x.g.id]] : []));
-  // Dynamic Duo: goals where one of the two scored and the other assisted, either way round
-  for (const f of [ALL, F.find(x => x.id === 'po')].filter(Boolean)) {
-    const pr = {};
-    for (const x of facts) if (f.test(x.g)) for (const q of x.g.goals) for (const a of [q.a1, q.a2]) if (a && a !== q.scorer) add(pr, [q.scorer, a].sort().join('|'));
-    push('duo', f, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v })));
-  }
+  // Dynamic Duo: goals where one of the two scored and the other assisted, either way round. Only games whose assists are
+  // recorded goal by goal count (most logged games list the game's assists without saying which goal).
+  { const paired = facts.filter(x => !(x.g.assists_unpaired || []).length && x.g.goals.length);
+    const pr = {}; for (const x of paired) for (const q of x.g.goals) for (const a of [q.a1, q.a2]) if (a && a !== q.scorer) add(pr, [q.scorer, a].sort().join('|'));
+    push('duo', { id: 'paired', label: `Games with assists recorded goal by goal (${paired.length} since Fall 2024)`, w: 0.3 }, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v }))); }
   // season totals, every season (before the game log too)
   const lines = []; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l && l.gp) lines.push({ s, p: e.player, l, pos: e.pos }); }
   const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v })); };
@@ -231,8 +245,8 @@ export function candidates(bds, inRotation = () => true) {
   }
   for (const p in by) {
     by[p].sort((x, y) => x.score - y.score || x.b.metric.localeCompare(y.b.metric));
-    // one pick per metric, so the rotation moves between different kinds of stat
-    const seen = new Set(); by[p] = by[p].filter(c => !seen.has(c.b.metric) && seen.add(c.b.metric));
+    // one pick per nickname, so the stats offered for a player are all different
+    const seen = new Set(); by[p] = by[p].filter(c => !seen.has(c.b.m.nick) && seen.add(c.b.m.nick));
   }
   return by;
 }
