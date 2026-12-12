@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=bf87a5b17d';
-import * as C from './core.js?v=bf87a5b17d';
+import * as TR from './trophies.js?v=7ac2bf1eab';
+import * as C from './core.js?v=7ac2bf1eab';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -148,7 +148,30 @@ function whenText(g, now = new Date()) {
   const rel = mins > 0 ? `in ${mins >= 2880 ? Math.round(mins / 1440) + ' days' : mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + 'm'}` : mins > -80 ? 'underway' : 'waiting for the final score';
   return { day: `${day}${time ? ' · ' + time : ''}`, rel };
 }
-setInterval(() => document.querySelectorAll('[data-countdown]').forEach(el => { const g = IX?.data.games.find(x => x.id === el.dataset.countdown); if (g) el.textContent = whenText(g).rel; }), 30000);
+
+// LED countdown clock (seven-segment digits, like a gym timer): HH:MM:SS to puck drop, DD:HH:MM:SS when a day or more out.
+// At puck drop it holds 00:00:00 with a caption.
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+function segDigit(n) {
+  const W = 50, H = 90, t = 9, k = t / 2, on = SEG[n] || '';
+  const h = (x1, x2, y) => `${x1},${y} ${x1 + k},${y - k} ${x2 - k},${y - k} ${x2},${y} ${x2 - k},${y + k} ${x1 + k},${y + k}`;
+  const v = (x, y1, y2) => `${x},${y1} ${x + k},${y1 + k} ${x + k},${y2 - k} ${x},${y2} ${x - k},${y2 - k} ${x - k},${y1 + k}`;
+  const P = { a: h(k + 1.5, W - k - 1.5, k), g: h(k + 1.5, W - k - 1.5, H / 2), d: h(k + 1.5, W - k - 1.5, H - k),
+    f: v(k, k + 1.5, H / 2 - 1.5), b: v(W - k, k + 1.5, H / 2 - 1.5), e: v(k, H / 2 + 1.5, H - k - 1.5), c: v(W - k, H / 2 + 1.5, H - k - 1.5) };
+  return `<svg class="led-d" viewBox="-2 -2 ${W + 4} ${H + 4}" aria-hidden="true">${'abcdefg'.split('').map(x => `<polygon class="${on.includes(x) ? 'on' : 'off'}" points="${P[x]}"/>`).join('')}</svg>`;
+}
+const ledColon = '<svg class="led-c" viewBox="0 0 14 94" aria-hidden="true"><circle class="on" cx="7" cy="30" r="5"/><circle class="on" cx="7" cy="64" r="5"/></svg>';
+function ledClock(g, now = new Date()) {
+  const t = gameStart(g); if (!t) return '';
+  let sec = Math.max(0, Math.floor((t - now) / 1000));
+  const d = Math.floor(sec / 86400); sec %= 86400;
+  const groups = [...(d ? [[Math.min(d, 99), 'days']] : []), [Math.floor(sec / 3600), 'hrs'], [Math.floor(sec / 60) % 60, 'min'], [sec % 60, 'sec']];
+  const mins = (t - now) / 6e4;
+  const cap = mins > 0 ? '' : mins > -80 ? 'Underway' : 'Waiting for the final score';
+  const label = mins > 0 ? `Puck drop in ${groups.map(([n, u]) => `${n} ${u}`).join(' ')}` : cap;
+  return `<span class="led" role="img" aria-label="${label}">${groups.map(([n, u]) => `<span class="led-g">${String(n).padStart(2, '0').split('').map(segDigit).join('')}<span class="led-u">${u}</span></span>`).join(ledColon)}</span>${cap ? `<span class="led-cap">${cap}</span>` : ''}`;
+}
+setInterval(() => document.querySelectorAll('[data-clock]').forEach(el => { const g = IX?.data.games.find(x => x.id === el.dataset.clock); if (g) el.innerHTML = ledClock(g); }), 1000);
 
 function nextGameCard(next, cur) {
   if (!next) return `<div class="card ng ng-none"><h2 style="margin-top:0">Next game</h2><p class="muted">Nothing on the schedule yet.</p></div>`;
@@ -177,8 +200,9 @@ function nextGameCard(next, cur) {
     round = m ? `${['Quarterfinal', 'Semifinal', 'Final'][m.round]} · ${m.a === 'WSQ' ? m.seedA : m.seedB} vs ${m.a === 'WSQ' ? m.seedB : m.seedA}` : next.championship ? 'Final' : 'Playoffs'; }
   const w = whenText(next);
   return `<div class="card ng">
-    <div class="ng-head"><a class="ng-opp" href="#/team/${esc(next.opponent)}">${tlogo(next.opponent, 'tlogo')}<span>${esc(tname(next.opponent))}</span></a>
-      <div class="ng-when">${round ? `<span class="ng-round">${esc(round)}</span>` : ''}<span class="ng-day">${esc(w.day)}</span> <span class="ng-cd" data-countdown="${next.id}">${esc(w.rel)}</span></div></div>
+    <div class="ng-head"><div class="ng-top"><a class="ng-opp" href="#/team/${esc(next.opponent)}">${tlogo(next.opponent, 'tlogo')}<span>${esc(tname(next.opponent))}</span></a>
+      <div class="ng-clock" data-clock="${next.id}">${ledClock(next)}</div></div>
+      <div class="ng-when">${round ? `<span class="ng-round">${esc(round)}</span>` : ''}<span class="ng-day">${esc(w.day)}</span></div></div>
     <div class="ng-ice">${iceSVG(home)}${spots.map(token).join('')}</div>
     ${anyLines ? '' : `<p class="ng-soon">Lines coming soon${goalie ? ` · ${plink(goalie)} in goal` : ''}</p>`}
     ${nextGameExtras(next, cur, [...new Set([goalie, ...(lu.f || []).flat(), ...(lu.d || []).flat(), ...(lu.g || [])].filter(Boolean))])}
