@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=fb60863d47';
-import * as C from './core.js?v=fb60863d47';
+import * as TR from './trophies.js?v=a334cfe345';
+import * as C from './core.js?v=a334cfe345';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -210,13 +210,20 @@ function nextGameExtras(next, cur, lineup) {
       ${ms.length ? `<ul class="ms">${ms.slice(0, 4).map(m => `<li>${plink(m.player)}: ${m.need} ${one(m.need, m.stat)} from ${m.target} ${m.stat}</li>`).join('')}</ul>` : `<div class="muted">${lineup.length > 1 ? 'None close in this lineup' : 'Shown once the lines are in'}</div>`}</div>
   </div>`;
 }
+// centre-ice logo when the Squawks are home: blue (#659cc3) and red (#a90707) are the main colours in primary.png / alternate.png
+const CENTER_LOGO = [{ src: 'img/logos/primary.png', fill: '#659cc3', w: 240 }, { src: 'img/logos/alternate.png', fill: '#a90707', w: 240 },
+  { src: 'img/logos/secondary.png', fill: '#fff', w: 200 }][Math.floor(Math.random() * 3)];
 // a half sheet of ice, upright: centre ice (with the home team's logo) at the top, the end boards and the goal at the bottom
 function iceSVG(home) {
   const W = 850, H = 1170, cx = W / 2;
   const circle = (x, y) => `<circle cx="${x}" cy="${y}" r="150" fill="none" stroke="#d6323a" stroke-width="5"/><circle cx="${x}" cy="${y}" r="10" fill="#d6323a"/>
     <path d="M${x - 150} ${y - 40} h-18 M${x - 150} ${y + 40} h-18 M${x + 150} ${y - 40} h18 M${x + 150} ${y + 40} h18" stroke="#d6323a" stroke-width="5"/>`;
   const rink = `M0 0 H${W} V${H - 280} A280 280 0 0 1 ${W - 280} ${H} H280 A280 280 0 0 1 0 ${H - 280} Z`;
-  const logo = home && tlogoSrc(home) ? `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="${cx - 120}" y="50" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
+  // Squawks at home: one of the three Squawks logos, picked at random each page load. The blue and red logos sit on a centre
+  // circle filled with their own main colour, so their see-through parts and the rest of the circle read as one colour.
+  const sq = home === 'WSQ' ? CENTER_LOGO : null;
+  const logo = sq ? `<circle cx="${cx}" cy="170" r="147" fill="${sq.fill}"${sq.fill === '#fff' ? ' opacity=".75"' : ''}/><image href="${sq.src}" x="${cx - sq.w / 2}" y="${170 - sq.w / 2}" width="${sq.w}" height="${sq.w}" preserveAspectRatio="xMidYMid meet"/>`
+    : home && tlogoSrc(home) ? `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="${cx - 120}" y="50" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
     : `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".8"/><text x="${cx}" y="184" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="42" font-weight="700" fill="#1f5fbf" opacity=".7">DIV 4</text>`;
   return `<svg class="ng-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="ngIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#e3edf5"/></linearGradient>
