@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=7ac2bf1eab';
-import * as C from './core.js?v=7ac2bf1eab';
+import * as TR from './trophies.js?v=b5a79e9981';
+import * as C from './core.js?v=b5a79e9981';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -244,9 +244,9 @@ function iceSVG(home) {
     <path d="M${x - 150} ${y - 40} h-18 M${x - 150} ${y + 40} h-18 M${x + 150} ${y - 40} h18 M${x + 150} ${y + 40} h18" stroke="#d6323a" stroke-width="5"/>`;
   const rink = `M0 0 H${W} V${H - 280} A280 280 0 0 1 ${W - 280} ${H} H280 A280 280 0 0 1 0 ${H - 280} Z`;
   // Squawks at home: one of the three Squawks logos, picked at random each page load. The blue and red logos sit on a centre
-  // circle filled with their own main colour, so their see-through parts and the rest of the circle read as one colour.
+  // circle tinted with their own main colour at 25%, so their see-through parts and the rest of the circle read as one tint.
   const sq = home === 'WSQ' ? CENTER_LOGO : null;
-  const logo = sq ? `<circle cx="${cx}" cy="170" r="147" fill="${sq.fill}"${sq.fill === '#fff' ? ' opacity=".75"' : ''}/><image href="${sq.src}" x="${cx - sq.w / 2}" y="${170 - sq.w / 2}" width="${sq.w}" height="${sq.w}" preserveAspectRatio="xMidYMid meet"/>`
+  const logo = sq ? `<circle cx="${cx}" cy="170" r="147" fill="${sq.fill}" opacity="${sq.fill === '#fff' ? '.75' : '.25'}"/><image href="${sq.src}" x="${cx - sq.w / 2}" y="${170 - sq.w / 2}" width="${sq.w}" height="${sq.w}" preserveAspectRatio="xMidYMid meet"/>`
     : home && tlogoSrc(home) ? `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="${cx - 120}" y="50" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
     : `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".8"/><text x="${cx}" y="184" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="42" font-weight="700" fill="#1f5fbf" opacity=".7">DIV 4</text>`;
   return `<svg class="ng-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
