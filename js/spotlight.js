@@ -117,21 +117,26 @@ export function boards(ix, C) {
     const line = x => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, ...cols.map(c => CELL[c](x, p))];
     const all = list.map(line), rows = show ? list.filter(x => show(x, p)).map(line) : all;
     const foot = [`${plural(list.length, 'game')}${rows.length < all.length ? ` (${rows.length} shown)` : ''}`, '', '',
-      ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : c === 'Star' ? all.filter(r => r[3 + i]).length : c === 'W' ? all.filter(r => r[3 + i]).length : '')];
+      ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : ['Star', 'W', 'GWG', '1st star'].includes(c) ? all.filter(r => r[3 + i]).length : '')];
     return { head: ['Date', 'Opponent', 'Result', ...cols], rows, foot };
   };
   // which games a count/rate is made of, and the columns to show
+  // [games in the total, columns, games that get a line]. Owner: the total covers every game the player played in the
+  // filter; only games where they recorded something for the stat are listed.
+  const ALLG = () => true;
   const SKD = {
-    g: [(x, p) => (x.goals[p] || 0) > 0, ['G']], a: [(x, p) => (x.ast[p] || 0) > 0, ['A']], pts: [(x, p) => CELL.PTS(x, p) > 0, ['G', 'A', 'PTS']],
-    gwg: [(x, p) => x.gwg === p, ['G']], mpg: [(x, p) => CELL.PTS(x, p) >= 2, ['G', 'A', 'PTS']], mgg: [(x, p) => (x.goals[p] || 0) >= 2, ['G']],
-    hat: [(x, p) => (x.goals[p] || 0) >= 3, ['G']], stars: [(x, p) => x.g.stars.includes(p), ['Star']], first: [(x, p) => x.g.stars[0] === p, ['Star']],
-    pim: [(x, p) => (x.pim[p] || 0) > 0, ['PIM']], gp: [() => true, ['G', 'A', 'PTS']],
+    g: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) > 0], a: [ALLG, ['A'], (x, p) => (x.ast[p] || 0) > 0], pts: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
+    gwg: [ALLG, ['GWG', 'G'], (x, p) => x.gwg === p], mpg: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) >= 2], mgg: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 2],
+    hat: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 3], stars: [ALLG, ['Star'], (x, p) => x.g.stars.includes(p)], first: [ALLG, ['1st star'], (x, p) => x.g.stars[0] === p],
+    pim: [ALLG, ['PIM'], (x, p) => (x.pim[p] || 0) > 0], gp: [ALLG, ['G', 'A', 'PTS']],
     // rates: every game counts toward the number, but only games where the player recorded something get a line
     gpg: [() => true, ['G'], (x, p) => (x.goals[p] || 0) > 0], ppg: [() => true, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
     win: [() => true, ['W'], x => x.g.result === 'W'], ag: [() => true, ['G', 'A'], (x, p) => CELL.PTS(x, p) > 0],
   };
   CELL.W = x => x.g.result === 'W' ? 'W' : '';
-  const GLD = { gw: [x => x.g.result === 'W'], gso: [x => x.gaG === 0 && !C.shootoutLoss(x.g)], sv: [x => x.saves != null, x => x.saves > 0], low: [x => x.gaG <= 1],
+  CELL.GWG = (x, p) => x.gwg === p ? 'GWG' : '';
+  CELL['1st star'] = (x, p) => x.g.stars[0] === p ? '1st' : '';
+  const GLD = { gw: [ALLG, x => x.g.result === 'W'], gso: [ALLG, x => x.gaG === 0 && !C.shootoutLoss(x.g)], sv: [ALLG, x => x.saves > 0], low: [ALLG, x => x.gaG <= 1],
     gaa: [() => true, x => x.gaG > 0], svp: [x => x.saves != null, x => x.saves > 0] };
   // filters over logged games
   const F = [{ id: 'all', label: 'Since Fall 2024', w: 0, test: () => true }];
@@ -141,7 +146,8 @@ export function boards(ix, C) {
     { id: 'champ', label: 'Championship games', w: 0.3, test: g => g.championship },
     { id: 'home', label: 'Home games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'home' }, { id: 'away', label: 'Away games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'away' },
     { id: 'wins', label: 'In wins, since Fall 2024', w: 0.5, test: g => g.result === 'W' }, { id: 'loss', label: 'In losses, since Fall 2024', w: 0.5, test: g => g.result === 'L' || g.result === 'OTL' },
-    { id: 'close', label: 'One-goal games, since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) === 1 },
+    // one-goal games: decided by one goal or fewer, so ties count too (owner)
+    { id: 'close', label: 'One-goal games (decided by 1 or fewer, ties included), since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
     { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
   for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}, since Fall 2024`, w: 0.6, test: g => g.opponent === c });
 

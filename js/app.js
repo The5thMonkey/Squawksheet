@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=06f8521a38';
-import * as SP from './spotlight.js?v=06f8521a38';
-import * as C from './core.js?v=06f8521a38';
+import * as TR from './trophies.js?v=49b1c24235';
+import * as SP from './spotlight.js?v=49b1c24235';
+import * as C from './core.js?v=49b1c24235';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -293,7 +293,7 @@ function spotlightBack(c, who) {
     if (v.ps) return v.ps.map(x => esc(pname(x))).join(', ');
     return '';
   };
-  const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Why', 'Scored', 'Assisted', 'Pos'].includes(h);
+  const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);
   return `<div class="sp-bk-head"><div class="sp-nick">${esc(m.nick)}</div>
       <div class="sp-bk-who">${who.map(id => esc(pname(id))).join(' &amp; ')} · <b>${esc(m.fmt(c.r.v))}</b></div>
       <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div></div>
