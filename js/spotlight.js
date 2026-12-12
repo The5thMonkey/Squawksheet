@@ -209,7 +209,7 @@ export function boards(ix, C) {
 }
 
 // Every top-3 finish for each player, best first.
-export function candidates(bds) {
+export function candidates(bds, inRotation = () => true) {
   const by = {};
   for (const b of bds) {
     const better = r => b.m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length;
@@ -222,9 +222,11 @@ export function candidates(bds) {
       for (const p of r.pair || [r.p]) (by[p] ||= []).push({ b, r, rank, score, tied: atOrAbove(r) - rank });
     }
   }
-  // a Dynamic Duo row goes to only one of the two (the one with fewer other picks), so the pair isn't spotlighted twice a cycle
+  // a Dynamic Duo row goes to only one of the two, so the pair isn't spotlighted twice a cycle: a player in the rotation over
+  // one who isn't, then the one with fewer other picks
   for (const b of bds) for (const r of b.rows) if (r.pair) {
-    const [x, y] = r.pair, nx = (by[x] || []).length, ny = (by[y] || []).length, drop = nx < ny || (nx === ny && x < y) ? y : x;
+    const [x, y] = r.pair, ax = inRotation(x), ay = inRotation(y), nx = (by[x] || []).length, ny = (by[y] || []).length;
+    const drop = ax !== ay ? (ax ? y : x) : nx < ny || (nx === ny && x < y) ? y : x;
     if (by[drop]) by[drop] = by[drop].filter(c => c.r !== r);
   }
   for (const p in by) {
@@ -235,10 +237,10 @@ export function candidates(bds) {
   return by;
 }
 
-// Who's in the rotation: everyone who has played a game for the Squawks (skater or goalie), in any season.
+// Who's in the rotation: active players (on the latest season's roster, as on the Players page). Rankings still compare
+// against everyone who has played for the Squawks.
 export function pool(ix, C) {
-  const ps = new Set();
-  for (const s of ix.seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player) || C.goalieSeasonLine(ix, s, e.player); if (l?.gp) ps.add(e.player); }
+  const ps = new Set((C.latestSeason(ix).roster || []).map(e => e.player));
   // a fixed shuffle (by a hash of the id) so the order isn't alphabetical but stays the same every day
   const h = s => { let x = 2166136261; for (const ch of s) x = Math.imul(x ^ ch.charCodeAt(0), 16777619); return x >>> 0; };
   return [...ps].sort((a, b) => h(a) - h(b) || a.localeCompare(b));

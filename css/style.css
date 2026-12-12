@@ -735,12 +735,8 @@ body{overflow-x:clip}
 .sp .sp-p .ng-no{left:calc(50% + 7.5cqw);top:0;font-size:max(10px,3.6cqw)}
 .sp .sp-p .ng-nm{font-size:max(11px,4cqw);margin-top:.35em}
 .sp-box{position:absolute;left:7%;right:7%;top:53%;background:#ffffffeb;border:2px solid #16212b;border-radius:10px;padding:2.2cqw 3cqw;box-shadow:0 4px 10px #0003;text-align:center}
-.sp-stat{font:700 max(12px,4.2cqw)/1.15 var(--head);color:var(--sq-black);text-transform:uppercase}
-.sp-nick{display:block;color:var(--sq-secondary);text-transform:none;font-size:.95em;margin-top:.15em}
+.sp-nick{font:700 max(16px,6.4cqw)/1.1 var(--head);color:var(--sq-secondary)}
+.sp-stat{font:600 max(11px,3.3cqw)/1.2 var(--head);color:var(--sq-black);margin-top:.3em}
 .sp-filter{font-size:max(10px,2.9cqw);color:#55606b;margin-top:.35em}
 .sp-val{margin-top:.45em;font:700 max(14px,5.6cqw)/1.1 var(--head);color:var(--sq-black)}
-.sp-rank{display:inline-block;background:var(--sq-primary);border:2px solid #16212b;border-radius:6px;padding:.05em .4em;font-size:.7em;vertical-align:.15em;margin-left:.2em}
 .sp-extra{font-size:max(10px,2.8cqw);color:#55606b;margin-top:.25em}
-.sp-top{list-style:none;margin:.7em 0 0;padding:.5em 0 0;border-top:1px solid #c9d4de;font-size:max(10px,3cqw);text-align:left}
-.sp-top li{display:grid;grid-template-columns:2.6em 1fr auto;gap:.5em;padding:.12em .3em;border-radius:4px}
-.sp-top li.me{background:#a6c1da55;font-weight:700}

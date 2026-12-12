@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=c05610c946';
-import * as SP from './spotlight.js?v=c05610c946';
-import * as C from './core.js?v=c05610c946';
+import * as TR from './trophies.js?v=0645e5640c';
+import * as SP from './spotlight.js?v=0645e5640c';
+import * as C from './core.js?v=0645e5640c';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -239,7 +239,7 @@ function nextGameExtras(next, cur, lineup) {
 // One player a day, changing at midnight Pacific, with a stat they're top 3 in (js/spotlight.js finds it).
 let SPOT = null;   // boards are worked out once per page load
 function spotlightCard() {
-  SPOT ||= { by: SP.candidates(SP.boards(IX, C)), pool: SP.pool(IX, C) };
+  if (!SPOT) { const pool = SP.pool(IX, C), on = new Set(pool); SPOT = { by: SP.candidates(SP.boards(IX, C), p => on.has(p)), pool }; }
   // players with no top-3 stat anywhere are skipped in the rotation
   const pool = SPOT.pool.filter(p => SPOT.by[p]?.length);
   const day = SP.laDay();
@@ -252,12 +252,6 @@ function spotlightCard() {
   const photo = id => esc(pickPhoto(P(id)) || `img/players/${id}.jpg`), fallback = id => esc(defaultPhoto(P(id) || {}));
   const who = c.r.pair || [pid];
   const tok = (id, x) => `<div class="ng-p sp-p" style="left:${x}%;top:37.5%"><a class="ng-me" href="#/player/${id}" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">#${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(pname(id))}</span></a></div>`;
-  const rankTxt = r => (r.tied ? 'T-' : '') + SP.ordinal(r.rank);
-  // the top 3 (everyone at or above third place), with this player highlighted
-  const atOrAbove = r => m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
-  const top = b.rows.filter(r => atOrAbove(r) <= 3);
-  const rowName = r => r.pair ? r.pair.map(x => esc(pname(x))).join(' &amp; ') : esc(pname(r.p));
-  const rk = r => 1 + (m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length);
   const extra = c.r.span ? `${C.fmt.date(c.r.span[0])} – ${C.fmt.date(c.r.span[1])}` : c.r.game ? `<a href="#/game/${c.r.game}">${esc(C.fmt.date(IX.data.games.find(g => g.id === c.r.game)?.date) || 'the game')}</a>` : c.r.season ? esc(c.r.season) : '';
   const date = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
   return `<div class="card ng sp" data-spot-day="${day}">
@@ -266,11 +260,11 @@ function spotlightCard() {
     <div class="ng-ice">${iceSVG(null)}
       ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
       <div class="sp-box">
-        <div class="sp-stat">${esc(m.name)} <span class="sp-nick">(${esc(m.nick)})</span></div>
+        <div class="sp-nick">${esc(m.nick)}</div>
+        <div class="sp-stat">${esc(m.name)}</div>
         <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div>
-        <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b> <span class="sp-rank">${rankTxt(c)}</span></div>
+        <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
         ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
-        <ol class="sp-top">${top.map(r => `<li class="${(r.pair || [r.p]).includes(pid) ? 'me' : ''}"><span>${SP.ordinal(rk(r))}</span><span>${rowName(r)}</span><span>${esc(m.fmt(r.v))}</span></li>`).join('')}</ol>
       </div>
     </div>
   </div>`;
