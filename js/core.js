@@ -172,10 +172,18 @@ export function computeStandings(data, sid) {
     add(g.home, g.home_score, g.away_score, hr, g.home_shots, g.away_shots, !!g.playoff);
     add(g.away, g.away_score, g.home_score, ar, g.away_shots, g.home_shots, !!g.playoff);
   }
-  for (const g of data.games || []) {
-    if (g.season !== sid || g.status !== 'final' || !g.result || !g.opponent) continue;
-    add('WSQ', g.gf, g.ga, g.result, g.shots_for, g.shots_against, !!g.playoff);
-    add(g.opponent, g.ga, g.gf, g.result === 'W' && g.ot ? 'OTL' : opp[g.result], g.shots_against, g.shots_for, !!g.playoff);
+  // Squawks games without shots in the game log (W25, S25) take them from the league site's row for the same game. League rows
+  // have no dates, so they are paired by opponent and playoff flag, in order (the nth game vs a team); only used when the counts agree.
+  const lgShots = {}, lgRows = {};
+  for (const g of data.league_games || []) if (g.season === sid && (g.home === 'WSQ' || g.away === 'WSQ') && lgFinal(g)) (lgRows[`${g.home === 'WSQ' ? g.away : g.home}|${!!g.playoff}`] ||= []).push(g);
+  const mine = (data.games || []).filter(g => g.season === sid && g.status === 'final' && g.result && g.opponent).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const byKey = {}; for (const g of mine) (byKey[`${g.opponent}|${!!g.playoff}`] ||= []).push(g);
+  for (const [k, gs] of Object.entries(byKey)) { const L = lgRows[k]; if (!L || L.length !== gs.length) continue;
+    gs.forEach((g, i) => { const x = L[i]; if (x.home_shots == null || x.away_shots == null) return; lgShots[g.id] = x.home === 'WSQ' ? [x.home_shots, x.away_shots] : [x.away_shots, x.home_shots]; }); }
+  for (const g of mine) {
+    const [sf, sa] = g.shots_for != null && g.shots_against != null ? [g.shots_for, g.shots_against] : (lgShots[g.id] || [null, null]);
+    add('WSQ', g.gf, g.ga, g.result, sf, sa, !!g.playoff);
+    add(g.opponent, g.ga, g.gf, g.result === 'W' && g.ot ? 'OTL' : opp[g.result], sa, sf, !!g.playoff);
   }
   row('WSQ');
   return Object.values(rows).sort((a, b) => b.pts - a.pts || b.w - a.w || (b.rgf - b.rga) - (a.rgf - a.rga) || b.rgf - a.rgf || a.team.localeCompare(b.team));
