@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=80954c8f3d';
-import * as SP from './spotlight.js?v=80954c8f3d';
-import * as C from './core.js?v=80954c8f3d';
+import * as TR from './trophies.js?v=8a0c2643f8';
+import * as SP from './spotlight.js?v=8a0c2643f8';
+import * as C from './core.js?v=8a0c2643f8';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -291,6 +291,7 @@ function spotlightBack(c, who) {
     if (v.s) return slink(v.s);
     if (v.p) return esc(pname(v.p));
     if (v.ps) return v.ps.map(x => esc(pname(x))).join(', ');
+    if (v.count) return `${esc(v.count)}${v.sub ? `<span class="sp-bk-sub">(${esc(v.sub)})</span>` : ''}`;
     return '';
   };
   const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);

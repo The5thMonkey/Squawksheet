@@ -116,7 +116,7 @@ export function boards(ix, C) {
   const gameTable = (list, p, cols, show = null) => {
     const line = x => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, ...cols.map(c => CELL[c](x, p))];
     const all = list.map(line), rows = show ? list.filter(x => show(x, p)).map(line) : all;
-    const foot = [`${plural(list.length, 'game')}${rows.length < all.length ? ` (${rows.length} shown)` : ''}`, '', '',
+    const foot = [{ count: plural(list.length, 'game'), sub: rows.length < all.length ? 'Only games with relevant stats shown' : '' }, '', '',
       ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : ['Star', 'W', 'GWG', '1st star'].includes(c) ? all.filter(r => r[3 + i]).length : '')];
     return { head: ['Date', 'Opponent', 'Result', ...cols], rows, foot };
   };
@@ -254,7 +254,7 @@ export function boards(ix, C) {
   // breakdown for season-total stats: the player's season lines that count, with totals
   const seasonTable = (p, sel, show = l => l.g + l.a > 0) => { const ls = lines.filter(x => x.p === p && sel(x)), shown = ls.filter(x => show(x.l));
     return { head: ['Season', 'Pos', 'GP', 'G', 'A', 'PTS'], rows: shown.map(x => [{ s: x.s.id }, x.pos || '', x.l.gp, x.l.g, x.l.a, x.l.g + x.l.a]),
-      foot: [`${plural(ls.length, 'season')}${shown.length < ls.length ? ` (${shown.length} shown)` : ''}`, '', ...['gp', 'g', 'a'].map(k => ls.reduce((t, x) => t + x.l[k], 0)), ls.reduce((t, x) => t + x.l.g + x.l.a, 0)] }; };
+      foot: [{ count: plural(ls.length, 'season'), sub: shown.length < ls.length ? 'Only seasons with relevant stats shown' : '' }, '', ...['gp', 'g', 'a'].map(k => ls.reduce((t, x) => t + x.l[k], 0)), ls.reduce((t, x) => t + x.l.g + x.l.a, 0)] }; };
   const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => seasonTable(p, sel, l => k(l) > 0) })); };
   const first = seasons[0]?.name;
   // ratios from season totals: goals per assist (at least 6 points and 1 assist) and assists per goal (6 points, 1 goal)
@@ -282,10 +282,10 @@ export function boards(ix, C) {
       const a = C.skaterSeasonLine(ix, s, p), b = C.goalieSeasonLine(ix, s, p);   // a goalie's stars sit on the goalie line
       if ((a?.gp || 0) + (b?.gp || 0) > 0) { const r = o[p] ||= { n: 0, cup: 0, rows: [] }; const cup = (a?.cup || 0) + (b?.cup || 0); r.n++; r.cup += cup; r.rows.push([{ s: s.id }, (a?.gp || 0) + (b?.gp || 0), cup]); } }
     push('glue', { id: 'allTime', label: 'Per season played, since Fall 2024', w: 0 }, Object.entries(o).filter(([, r]) => r.n >= 2).map(([p, r]) => ({ p, v: r.cup / r.n,
-      det: () => ({ head: ['Season', 'GP', 'Cup points'], rows: r.rows.filter(x => x[2] > 0), foot: [`${plural(r.n, 'season')}${r.rows.some(x => !x[2]) ? ` (${r.rows.filter(x => x[2] > 0).length} shown)` : ''}`, r.rows.reduce((t, x) => t + x[1], 0), r.cup], notes: [`${r.cup} Cup points ÷ ${plural(r.n, 'season')} = ${n2(r.cup / r.n)} per season.`] }) })), { min: 'at least 2 seasons' }); }
+      det: () => ({ head: ['Season', 'GP', 'Cup points'], rows: r.rows.filter(x => x[2] > 0), foot: [{ count: plural(r.n, 'season'), sub: r.rows.some(x => !x[2]) ? 'Only seasons with relevant stats shown' : '' }, r.rows.reduce((t, x) => t + x[1], 0), r.cup], notes: [`${r.cup} Cup points ÷ ${plural(r.n, 'season')} = ${n2(r.cup / r.n)} per season.`] }) })), { min: 'at least 2 seasons' }); }
   { const gls = []; for (const s of seasons) for (const e of s.roster || []) if (e.pos === 'G') { const l = C.goalieSeasonLine(ix, s, e.player); if (l && l.gp) gls.push({ s, p: e.player, l }); }
     const gTable = (p, sel) => { const ls = gls.filter(x => x.p === p && sel(x)), shown = ls.filter(x => x.l.w > 0);
-      return { head: ['Season', 'GP', 'W', 'GA'], rows: shown.map(x => [{ s: x.s.id }, x.l.gp, x.l.w || 0, x.l.ga]), foot: [`${plural(ls.length, 'season')}${shown.length < ls.length ? ` (${shown.length} shown)` : ''}`, ...['gp', 'w', 'ga'].map(k => ls.reduce((t, x) => t + (x.l[k] || 0), 0))] }; };
+      return { head: ['Season', 'GP', 'W', 'GA'], rows: shown.map(x => [{ s: x.s.id }, x.l.gp, x.l.w || 0, x.l.ga]), foot: [{ count: plural(ls.length, 'season'), sub: shown.length < ls.length ? 'Only seasons with relevant stats shown' : '' }, ...['gp', 'w', 'ga'].map(k => ls.reduce((t, x) => t + (x.l[k] || 0), 0))] }; };
     const gw = (sel) => { const o = {}; for (const x of gls) if (sel(x)) add(o, x.p, x.l.w || 0); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => gTable(p, sel) })); };
     for (const t of ['Winter', 'Summer', 'Fall']) push('tgw', { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, gw(x => x.s.term === t));
     for (const y of [...new Set(seasons.map(s => s.year))]) push('tgw', { id: 'year', label: `Calendar year ${y}`, w: 0.35 }, gw(x => x.s.year === y)); }
