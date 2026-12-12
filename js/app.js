@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=d6bbe65e3f';
-import * as C from './core.js?v=d6bbe65e3f';
+import * as TR from './trophies.js?v=e12aace2ea';
+import * as C from './core.js?v=e12aace2ea';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -131,9 +131,9 @@ function pageHome() {
   <h2>${esc(cur.name)} playoffs</h2>${bracketHtml(cur)}`;
 }
 // ---------- next game: the lineup on a half sheet of ice ----------
-// Line 1, D pair 1 and the goalie in position (photos, numbers, names); the home team's logo at centre ice; the other
-// lines underneath; then the date/time/countdown, the opponent, head-to-head and milestones in reach for tonight's lineup.
-// Framed by black feathers with an angry red bird's eyes along the top.
+// Line 1, D pair 1 and the goalie in position (photos, numbers, names) with the players behind them in each spot listed
+// underneath (names only); the home team's logo at centre ice; then the date/time/countdown, the opponent, head-to-head
+// and milestones in reach for tonight's lineup.
 const RINK = 'Winterhawks Skating Center';
 const laOffset = d => { try { const s = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' }).formatToParts(d).find(x => x.type === 'timeZoneName')?.value || 'GMT-8';
   const m = s.match(/GMT([+-]\d+)(?::(\d+))?/); return m ? `${m[1].startsWith('-') ? '-' : '+'}${String(Math.abs(+m[1])).padStart(2, '0')}:${m[2] || '00'}` : '-08:00'; } catch { return '-08:00'; } };
@@ -150,7 +150,7 @@ function whenText(g, now = new Date()) {
 setInterval(() => document.querySelectorAll('[data-countdown]').forEach(el => { const g = IX?.data.games.find(x => x.id === el.dataset.countdown); if (g) el.textContent = whenText(g).rel; }), 30000);
 
 function nextGameCard(next, cur) {
-  if (!next) return `<div class="card ng ng-none">${birdEyes()}<h2 style="margin-top:2.4rem">Next game</h2><p class="muted">Nothing on the schedule yet.</p></div>`;
+  if (!next) return `<div class="card ng ng-none"><h2 style="margin-top:0">Next game</h2><p class="muted">Nothing on the schedule yet.</p></div>`;
   const s = IX.seasonById[next.season], lu = next.lineup || { f: [], d: [], g: [] };
   const num = id => (s.roster || []).find(e => e.player === id)?.number ?? P(id)?.number ?? '';
   const short = id => { const n = pname(id).trim().split(/\s+/); return n.length > 1 ? `${n[0][0]}. ${n.slice(1).join(' ')}` : n[0]; };
@@ -159,30 +159,29 @@ function nextGameCard(next, cur) {
   const goalie = next.goalie || lu.g?.[0] || null;
   const f1 = lu.f?.[0] || [], d1 = lu.d?.[0] || [];
   const anyLines = [...(lu.f || []).flat(), ...(lu.d || []).flat()].some(Boolean);
-  // positions on the half sheet (% of the ice box): goal at the left, centre ice at the right; attacking right, so left is up
-  const spots = [[goalie, 'G', 13.6, 50], [d1[0], 'LD', 34, 30], [d1[1], 'RD', 34, 70], [f1[0], 'LW', 59, 19], [f1[1], 'C', 59, 50], [f1[2], 'RW', 59, 81]];
-  const token = ([id, pos, x, y]) => id
-    ? `<a class="ng-p" href="#/player/${id}" style="left:${x}%;top:${y}%" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(short(id))}</span></a>`
-    : `<span class="ng-p tbd" style="left:${x}%;top:${y}%"><span class="ng-ph">${pos}</span><span class="ng-nm">TBD</span></span>`;
+  // positions on the half sheet (% of the ice box): centre ice at the top, the goal at the bottom; attacking up, so left is left.
+  // Under each starter: the players in that spot on the other lines (names only), e.g. LW on lines 2 and 3.
+  const col = (rows, i) => (rows || []).slice(1).map((r, k) => [k + 2, r?.[i]]).filter(([, p]) => p);
+  const backupG = (lu.g || []).filter(p => p && p !== goalie).map(p => ['B', p]);
+  const spots = [[goalie, 'G', 50, 81, backupG], [d1[0], 'LD', 30, 65, col(lu.d, 0)], [d1[1], 'RD', 70, 65, col(lu.d, 1)],
+    [f1[0], 'LW', 18, 41, col(lu.f, 0)], [f1[1], 'C', 50, 41, col(lu.f, 1)], [f1[2], 'RW', 82, 41, col(lu.f, 2)]];
+  const backups = list => list.length ? `<span class="ng-bk">${list.map(([n, p]) => `<a href="#/player/${p}"><b>${n === 'B' ? 'Backup' : n}</b> ${esc(short(p))}</a>`).join('')}</span>` : '';
+  const token = ([id, pos, x, y, bk]) => `<div class="ng-p${id ? '' : ' tbd'}" style="left:${x}%;top:${y}%">${id
+    ? `<a class="ng-me" href="#/player/${id}" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">#${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(short(id))}</span></a>`
+    : `<span class="ng-me"><span class="ng-ph">${pos}</span><span class="ng-nm">TBD</span></span>`}${backups(bk)}</div>`;
   const home = next.home_away === 'home' ? 'WSQ' : next.home_away === 'away' ? next.opponent : null;
-  // the other lines
-  const rows = [];
-  (lu.f || []).slice(1).forEach((r, i) => { if (r.some(Boolean)) rows.push([`Line ${i + 2}`, r.map(p => p ? plink(p) : '<span class="muted">–</span>').join(' · ')]); });
-  (lu.d || []).slice(1).forEach((r, i) => { if (r.some(Boolean)) rows.push([`D pair ${i + 2}`, r.map(p => p ? plink(p) : '<span class="muted">–</span>').join(' · ')]); });
-  const backup = (lu.g || []).filter(p => p && p !== goalie); if (backup.length) rows.push(['Backup G', backup.map(plink).join(' · ')]);
   // playoff round, from the bracket
   let round = '';
   if (next.playoff) { const b = C.playoffBracket(IX.data, s); const m = b?.rounds.flat().find(m => [m.a, m.b].includes('WSQ') && [m.a, m.b].includes(next.opponent));
     round = m ? `${['Quarterfinal', 'Semifinal', 'Final'][m.round]} · ${m.a === 'WSQ' ? m.seedA : m.seedB} vs ${m.a === 'WSQ' ? m.seedB : m.seedA}` : next.championship ? 'Final' : 'Playoffs'; }
   const w = whenText(next);
-  return `<div class="card ng">${birdEyes()}
+  return `<div class="card ng">
     <div class="ng-ice">${iceSVG(home)}${spots.map(token).join('')}</div>
     ${anyLines ? '' : `<p class="ng-soon">Lines coming soon${goalie ? ` · ${plink(goalie)} in goal` : ''}</p>`}
     <div class="ng-bar"><span class="ng-vs">vs ${tlogo(next.opponent, 'tlogo sm')} <a href="#/team/${esc(next.opponent)}">${esc(tname(next.opponent))}</a></span>
       ${round ? `<span class="ng-round">${esc(round)}</span>` : ''}${next.home_away ? `<span class="muted">${next.home_away === 'home' ? 'Home' : 'Away'}</span>` : ''}
       <span><b>${esc(w.day)}</b> <span class="ng-cd" data-countdown="${next.id}">${esc(w.rel)}</span></span><span class="muted">${RINK}</span></div>
-    ${rows.length ? `<div class="ng-lines">${rows.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>` : ''}
-    ${nextGameExtras(next, cur, [goalie, ...(lu.f || []).flat(), ...(lu.d || []).flat(), ...(lu.g || [])].filter(Boolean))}
+    ${nextGameExtras(next, cur, [...new Set([goalie, ...(lu.f || []).flat(), ...(lu.d || []).flat(), ...(lu.g || [])].filter(Boolean))])}
   </div>`;
 }
 // the three boxes under the lines: the opponent, head-to-head, milestones within reach for tonight's lineup
@@ -211,47 +210,32 @@ function nextGameExtras(next, cur, lineup) {
       ${ms.length ? `<ul class="ms">${ms.slice(0, 4).map(m => `<li>${plink(m.player)}: ${m.need} ${one(m.need, m.stat)} from ${m.target} ${m.stat}</li>`).join('')}</ul>` : `<div class="muted">${lineup.length > 1 ? 'None close in this lineup' : 'Shown once the lines are in'}</div>`}</div>
   </div>`;
 }
-// angry red bird eyes across the top of the card (decoration only)
-function birdEyes() {
-  const eye = (cx, flip) => { const sx = flip ? -1 : 1, X = x => cx + sx * x;
-    return `<ellipse cx="${cx}" cy="50" rx="32" ry="21" fill="#fff" stroke="#16212b" stroke-width="3"/>
-      <circle cx="${X(7)}" cy="54" r="12.5" fill="url(#ngIris)" stroke="#16212b" stroke-width="1.5"/><circle cx="${X(8)}" cy="55" r="6" fill="#0b0d10"/><circle cx="${X(4)}" cy="50.5" r="2.6" fill="#fff"/>
-      <path d="M${X(-40)} 24 L${X(40)} 46 L${X(38)} 58 L${X(-36)} 38 Z" fill="#16212b"/>`; };
-  return `<svg class="ng-eyes" viewBox="0 0 300 100" aria-hidden="true">
-    <defs><radialGradient id="ngIris" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ffb347"/><stop offset=".45" stop-color="#f0412c"/><stop offset="1" stop-color="#8f0f12"/></radialGradient>
-      <linearGradient id="ngFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e83b35"/><stop offset="1" stop-color="#a5161b"/></linearGradient></defs>
-    <path d="M18 54 C22 24 70 10 150 14 C230 10 278 24 282 54 C278 70 262 76 248 74 L238 84 L226 75 L212 86 L198 76 L184 88 L168 78 L150 92 L132 78 L116 88 L102 76 L88 86 L74 75 L62 84 L52 74 C38 76 22 70 18 54 Z" fill="url(#ngFace)" stroke="#16212b" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M44 36 C70 24 110 20 150 22" stroke="#ff8a7a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
-    ${eye(98, false)}${eye(202, true)}
-    <path d="M140 66 L160 66 L150 82 Z" fill="#f4a62a" stroke="#16212b" stroke-width="2.5" stroke-linejoin="round"/>
-  </svg>`;
-}
-// a half sheet of ice: end boards and the goal at the left, centre ice (with the home team's logo) at the right
+// a half sheet of ice, upright: centre ice (with the home team's logo) at the top, the end boards and the goal at the bottom
 function iceSVG(home) {
-  const W = 1170, H = 850, cy = H / 2;
+  const W = 850, H = 1170, cx = W / 2;
   const circle = (x, y) => `<circle cx="${x}" cy="${y}" r="150" fill="none" stroke="#d6323a" stroke-width="5"/><circle cx="${x}" cy="${y}" r="10" fill="#d6323a"/>
-    <path d="M${x - 40} ${y - 150} v-18 M${x + 40} ${y - 150} v-18 M${x - 40} ${y + 150} v18 M${x + 40} ${y + 150} v18" stroke="#d6323a" stroke-width="5"/>`;
-  const logo = home && tlogoSrc(home) ? `<circle cx="1000" cy="${cy}" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="880" y="${cy - 120}" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
-    : `<text x="1000" y="${cy + 12}" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="40" font-weight="700" fill="#1f5fbf" opacity=".55">DIV 4</text>`;
+    <path d="M${x - 150} ${y - 40} h-18 M${x - 150} ${y + 40} h-18 M${x + 150} ${y - 40} h18 M${x + 150} ${y + 40} h18" stroke="#d6323a" stroke-width="5"/>`;
+  const rink = `M0 0 H${W} V${H - 280} A280 280 0 0 1 ${W - 280} ${H} H280 A280 280 0 0 1 0 ${H - 280} Z`;
+  const logo = home && tlogoSrc(home) ? `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".75"/><image href="${esc(tlogoSrc(home))}" x="${cx - 120}" y="50" width="240" height="240" preserveAspectRatio="xMidYMid meet" clip-path="url(#ngLogo)"/>`
+    : `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".8"/><text x="${cx}" y="184" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="42" font-weight="700" fill="#1f5fbf" opacity=".7">DIV 4</text>`;
   return `<svg class="ng-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="ngIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#e3edf5"/></linearGradient>
-      <clipPath id="ngLogo"><circle cx="1000" cy="${cy}" r="132"/></clipPath>
-      <clipPath id="ngRink"><path d="M280 0 H${W} V${H} H280 A280 280 0 0 1 0 ${H - 280} V280 A280 280 0 0 1 280 0 Z"/></clipPath></defs>
+      <clipPath id="ngLogo"><circle cx="${cx}" cy="170" r="132"/></clipPath><clipPath id="ngRink"><path d="${rink}"/></clipPath></defs>
     <g clip-path="url(#ngRink)">
       <rect width="${W}" height="${H}" fill="url(#ngIce)"/>
-      <path d="M90 140 C260 180 420 120 600 170 M140 700 C330 650 520 730 760 680 M620 420 C720 380 860 460 940 400" stroke="#cfdde8" stroke-width="3" fill="none" opacity=".7"/>
-      <rect x="108" y="0" width="5" height="${H}" fill="#d6323a"/>
-      <path d="M110 ${cy - 60} A60 60 0 0 1 110 ${cy + 60} Z" fill="#a9d3f3" stroke="#d6323a" stroke-width="4"/>
-      <rect x="72" y="${cy - 30}" width="38" height="60" rx="8" fill="#fff" stroke="#d6323a" stroke-width="6"/>
-      <path d="M78 ${cy - 22} h26 M78 ${cy - 8} h26 M78 ${cy + 6} h26 M78 ${cy + 20} h26" stroke="#c9ced4" stroke-width="2"/>
-      ${circle(310, cy - 220)}${circle(310, cy + 220)}
-      <rect x="744" y="0" width="14" height="${H}" fill="#1f5fbf"/>
-      <circle cx="800" cy="${cy - 220}" r="10" fill="#d6323a"/><circle cx="800" cy="${cy + 220}" r="10" fill="#d6323a"/>
-      <rect x="994" y="0" width="12" height="${H}" fill="#d6323a"/>
-      <circle cx="1000" cy="${cy}" r="150" fill="none" stroke="#1f5fbf" stroke-width="5"/>
+      <path d="M140 330 C180 500 120 700 170 900 M700 300 C650 520 730 720 680 960 M420 560 C380 660 460 800 400 880" stroke="#cfdde8" stroke-width="3" fill="none" opacity=".7"/>
+      <rect x="0" y="164" width="${W}" height="12" fill="#d6323a"/>
+      <circle cx="${cx}" cy="170" r="150" fill="none" stroke="#1f5fbf" stroke-width="5"/>
       ${logo}
+      <rect x="0" y="414" width="${W}" height="14" fill="#1f5fbf"/>
+      <circle cx="${cx - 220}" cy="370" r="10" fill="#d6323a"/><circle cx="${cx + 220}" cy="370" r="10" fill="#d6323a"/>
+      ${circle(cx - 220, 860)}${circle(cx + 220, 860)}
+      <rect x="0" y="1058" width="${W}" height="5" fill="#d6323a"/>
+      <path d="M${cx - 60} 1060 A60 60 0 0 1 ${cx + 60} 1060 Z" fill="#a9d3f3" stroke="#d6323a" stroke-width="4"/>
+      <rect x="${cx - 30}" y="1060" width="60" height="38" rx="8" fill="#fff" stroke="#d6323a" stroke-width="6"/>
+      <path d="M${cx - 22} 1066 v26 M${cx - 8} 1066 v26 M${cx + 6} 1066 v26 M${cx + 20} 1066 v26" stroke="#c9ced4" stroke-width="2"/>
     </g>
-    <path d="M280 0 H${W} V${H} H280 A280 280 0 0 1 0 ${H - 280} V280 A280 280 0 0 1 280 0 Z" fill="none" stroke="#16212b" stroke-width="10"/>
+    <path d="${rink}" fill="none" stroke="#16212b" stroke-width="10"/>
   </svg>`;
 }
 function milestoneHtml() {
