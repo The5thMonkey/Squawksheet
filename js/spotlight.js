@@ -147,7 +147,7 @@ export function boards(ix, C) {
     { id: 'home', label: 'Home games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'home' }, { id: 'away', label: 'Away games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'away' },
     { id: 'wins', label: 'In wins, since Fall 2024', w: 0.5, test: g => g.result === 'W' }, { id: 'loss', label: 'In losses, since Fall 2024', w: 0.5, test: g => g.result === 'L' || g.result === 'OTL' },
     // one-goal games: decided by one goal or fewer, so ties count too (owner)
-    { id: 'close', label: 'One-goal games (decided by 1 or fewer, ties included), since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
+    { id: 'close', label: 'One-goal games, since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
     { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
   for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}, since Fall 2024`, w: 0.6, test: g => g.opponent === c });
 
