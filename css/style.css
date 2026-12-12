@@ -769,5 +769,5 @@ body{overflow-x:clip}
 .sp.flipped .sp-front,.sp:not(.flipped) .sp-back{visibility:hidden}
 .sp-front *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){ .sp-front,.sp-back{transition:none} }
-.sp-bk-sub{display:block;font-weight:400;font-size:.9em;color:#55606b;white-space:normal}
+.sp-bk tfoot .sp-bk-subrow td{font-weight:400;font-size:.9em;color:#55606b;white-space:normal;border-top:0;padding-top:0}
 .sp-bk tfoot td{vertical-align:top}

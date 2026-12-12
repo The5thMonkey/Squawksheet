@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=8a0c2643f8';
-import * as SP from './spotlight.js?v=8a0c2643f8';
-import * as C from './core.js?v=8a0c2643f8';
+import * as TR from './trophies.js?v=3579098bf7';
+import * as SP from './spotlight.js?v=3579098bf7';
+import * as C from './core.js?v=3579098bf7';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -291,7 +291,7 @@ function spotlightBack(c, who) {
     if (v.s) return slink(v.s);
     if (v.p) return esc(pname(v.p));
     if (v.ps) return v.ps.map(x => esc(pname(x))).join(', ');
-    if (v.count) return `${esc(v.count)}${v.sub ? `<span class="sp-bk-sub">(${esc(v.sub)})</span>` : ''}`;
+    if (v.count) return esc(v.count);
     return '';
   };
   const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);
@@ -300,7 +300,7 @@ function spotlightBack(c, who) {
       <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div></div>
     ${t ? `<div class="sp-bk-tw"><table class="sp-bk"><thead><tr>${t.head.map(h => `<th class="${num(h) ? '' : 'l'}">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
-      ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr></tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}
+      ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>${t.foot[0]?.sub ? `<tr class="sp-bk-subrow"><td class="l" colspan="${t.head.length}">${esc(t.foot[0].sub)}</td></tr>` : ''}</tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}
     ${t?.notes?.length ? `<div class="sp-bk-notes">${t.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}`;
 }
 // "Click to Dig In": flip the ice like a card to show the breakdown, and back again
