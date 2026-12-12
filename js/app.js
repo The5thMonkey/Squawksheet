@@ -1,5 +1,5 @@
-import * as TR from './trophies.js?v=e12aace2ea';
-import * as C from './core.js?v=e12aace2ea';
+import * as TR from './trophies.js?v=fb60863d47';
+import * as C from './core.js?v=fb60863d47';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -123,11 +123,11 @@ function pageHome() {
       <dt>Points leader</dt><dd>${whoList(cs.pl)}</dd><dt>Squawk 🏆 leader</dt><dd>${whoList(cs.cup)}</dd></div>
       <h3 style="margin-top:1rem">Recent games</h3>
       <div class="tw"><table><tbody>${cg.filter(C.final).slice(-6).reverse().map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
-      <p><a href="#/season/${cur.id}">Full season page →</a></p></div>
+      <p><a href="#/season/${cur.id}">Full season page →</a></p>
+      <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}, regular season. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
+        ${standingsExt(cur, 'home-st')}</div></div>
     ${nextGameCard(next, cur)}
   </div>
-  <div class="card home-st" style="margin-top:1rem"><h2 style="margin-top:0">Division standings ${info(`${esc(cur.name)}, regular season. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h2>
-    ${standingsExt(cur, 'home-st')}</div>
   <h2>${esc(cur.name)} playoffs</h2>${bracketHtml(cur)}`;
 }
 // ---------- next game: the lineup on a half sheet of ice ----------
