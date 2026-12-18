@@ -7516,8 +7516,8 @@
    ],
    "assists_unpaired": [
     "chris-conley",
-    "jeff-stackhouse",
     "chris-conley",
+    "jeff-stackhouse",
     "sei-harris",
     "evan-baechler",
     "evan-miller"
@@ -7530,7 +7530,8 @@
    "shots_against": null,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F24-15",
@@ -7605,7 +7606,8 @@
    "shots_against": null,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F24-16",
@@ -7637,10 +7639,11 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "ross-taylor",
      "a2": null,
      "video": "https://youtu.be/EPwT0d3LhXs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chris-conley",
@@ -7658,7 +7661,6 @@
     }
    ],
    "assists_unpaired": [
-    "ross-taylor",
     "sei-harris",
     "mark-kinz",
     "sean-henderson"
@@ -7675,7 +7677,8 @@
    "photo": {
     "src": "img/championships/F24.jpg",
     "caption": "Fall 2024 Stanley Keg Champions: the WinterSquawks after beating Drunken Masters 3–1, December 22, 2024"
-   }
+   },
+   "home_away": "home"
   },
   {
    "id": "W25-01",
@@ -7706,41 +7709,38 @@
    "goals": [
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
+     "a1": "evan-miller",
      "a2": null,
      "video": "https://youtu.be/f-2RLKrk1Ro",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "jeff-hinds",
      "video": "https://youtu.be/A5WGwoca5v8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/GD78qzxejQ4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/ZfCrldjx8A4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller",
-    "jeff-hinds",
-    "randy-margolis",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "chayne-husband"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "chayne-husband",
     "mark-kinz",
@@ -7753,11 +7753,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 32,
    "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-02",
@@ -7805,11 +7806,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 41,
    "shots_against": 50,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-03",
@@ -7847,21 +7849,24 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/uNFsKREjvbA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/UchXKTsajy0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/gspbrqsb784",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
@@ -7886,10 +7891,6 @@
     }
    ],
    "assists_unpaired": [
-    "randy-margolis",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "mark-kinz",
     "robert-otero",
     "ben-volinski",
     "evan-miller",
@@ -7903,11 +7904,12 @@
     "robert-otero"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 37,
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-04",
@@ -7952,10 +7954,11 @@
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-baechler",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/7yquCInsYcc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
@@ -7980,24 +7983,22 @@
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "thomas-fischer",
      "a2": null,
      "video": "https://youtu.be/6CqX66J77Hk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
     "thomas-fischer",
+    "thomas-fischer",
+    "thomas-fischer",
+    "robert-otero",
     "robert-otero",
     "mark-kinz",
-    "evan-baechler",
     "nick-berry",
-    "thomas-fischer",
-    "mark-kinz",
-    "thomas-fischer",
-    "jeff-stackhouse",
-    "robert-otero",
-    "thomas-fischer"
+    "jeff-stackhouse"
    ],
    "stars": [
     "nick-berry",
@@ -8005,11 +8006,12 @@
     "robert-otero"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 31,
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-05",
@@ -8060,11 +8062,12 @@
      "pim": 9
     }
    ],
-   "shots_for": null,
+   "shots_for": 25,
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-06",
@@ -8134,10 +8137,11 @@
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "will-murphy",
      "video": "https://youtu.be/py0FXZVJLiQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
@@ -8158,13 +8162,11 @@
     "jeff-stackhouse",
     "mark-kinz",
     "thomas-fischer",
+    "thomas-fischer",
     "sean-henderson",
     "nick-berry",
     "robert-otero",
     "chayne-husband",
-    "thomas-fischer",
-    "gabe-espiritu",
-    "will-murphy",
     "eric-hickey"
    ],
    "stars": [
@@ -8184,11 +8186,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 32,
    "shots_against": 25,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-07",
@@ -8219,17 +8222,19 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/PafiT1hUhRE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/z84c-rziemw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
@@ -8254,29 +8259,27 @@
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/7eEdXXg1VKg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/SKp-vx5EUrU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
     "robert-otero",
     "mark-kinz",
-    "mark-kinz",
-    "robert-otero",
     "sean-henderson",
     "randy-margolis",
-    "nick-berry",
-    "mark-kinz",
-    "mark-kinz"
+    "nick-berry"
    ],
    "stars": [
     "evan-miller",
@@ -8290,11 +8293,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 31,
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-08",
@@ -8328,7 +8332,8 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/iwf_CWfZzEM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [],
@@ -8349,11 +8354,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 43,
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-09",
@@ -8412,11 +8418,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 66,
    "shots_against": 34,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-10",
@@ -8455,10 +8462,11 @@
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "evan-baechler",
      "video": "https://youtu.be/JdeXjafogt8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
@@ -8477,8 +8485,6 @@
    ],
    "assists_unpaired": [
     "mark-kinz",
-    "mark-kinz",
-    "evan-baechler",
     "will-murphy",
     "chayne-husband",
     "evan-miller",
@@ -8490,11 +8496,12 @@
     "eric-hickey"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 31,
    "shots_against": 8,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-11",
@@ -8527,36 +8534,34 @@
    "goals": [
     {
      "scorer": "will-murphy",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "evan-miller",
      "video": "https://youtu.be/b65TFYdcwXk",
-     "verified": true
+     "verified": true,
+     "assists_from": "last goal left"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "eric-hickey",
      "video": "https://youtu.be/HHh7fjpQ9Rk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "jeff-stackhouse",
-    "evan-miller",
-    "eric-hickey",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "ross-taylor",
     "gabe-espiritu",
     "jeff-hinds"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 43,
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-12",
@@ -8602,17 +8607,19 @@
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "nick-berry",
      "video": "https://youtu.be/0iqAA1PZl7Y",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "will-murphy",
      "video": "https://youtu.be/gnB5WD72Fl4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
@@ -8631,13 +8638,9 @@
    ],
    "assists_unpaired": [
     "thomas-fischer",
-    "evan-miller",
-    "robert-otero",
-    "nick-berry",
-    "nick-berry",
-    "will-murphy",
-    "evan-miller",
     "thomas-fischer",
+    "evan-miller",
+    "evan-miller",
     "nick-berry",
     "mark-kinz"
    ],
@@ -8658,11 +8661,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 34,
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-13",
@@ -8694,42 +8698,38 @@
    "goals": [
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "nick-berry",
      "video": "https://youtu.be/wI2oaYTczMU",
-     "verified": true
+     "verified": true,
+     "assists_from": "last goal left"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "nick-berry",
      "video": "https://youtu.be/vOZNGB7TCCU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/gF70YPCOXSE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/3xGw7NxLXkg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "eric-hickey",
-    "nick-berry",
-    "gabe-espiritu",
-    "nick-berry",
-    "gabe-espiritu",
-    "sean-henderson",
-    "randy-margolis"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "dennis-griffis",
@@ -8747,11 +8747,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 30,
    "shots_against": 41,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-14",
@@ -8785,27 +8786,26 @@
    "goals": [
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/bDLDvBCkVOY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "robert-otero",
-    "sean-henderson"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "thomas-fischer",
     "nick-berry",
     "will-murphy"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 18,
    "shots_against": 37,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-15",
@@ -8843,37 +8843,39 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/TCp85OgfTxI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "evan-miller",
      "a2": null,
      "video": "https://youtu.be/s6fw62D5V4A",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/qwlSj5RTUmk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "mark-kinz",
     "jeff-stackhouse",
     "dennis-griffis"
    ],
    "penalties": [],
-   "shots_for": null,
-   "shots_against": 24,
+   "shots_for": 43,
+   "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W25-16",
@@ -8910,17 +8912,19 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/mDgRPIYa_Ek",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "sei-harris",
      "video": "https://youtu.be/DpcbU8_zAWw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
@@ -8931,10 +8935,11 @@
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "eric-hickey",
      "a2": null,
      "video": "https://youtu.be/2t83cI7yiig",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
@@ -8952,12 +8957,8 @@
     }
    ],
    "assists_unpaired": [
-    "jeff-stackhouse",
     "robert-otero",
-    "sei-harris",
-    "eric-hickey",
-    "nick-berry",
-    "robert-otero"
+    "nick-berry"
    ],
    "stars": [
     "eric-hickey",
@@ -8971,11 +8972,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
-   "shots_against": 15,
+   "shots_for": 24,
+   "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W25-17",
@@ -9010,43 +9012,38 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/piYwLU9hrOI",
-     "verified": true
+     "verified": true,
+     "assists_from": "last goal left"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "eric-hickey",
      "video": "https://youtu.be/Lf5MqEdSu4M",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "evan-baechler",
      "video": "https://youtu.be/Ji6MVcs3msY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "nick-berry",
      "video": "https://youtu.be/zKxSQzDZ1yw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller",
-    "sean-henderson",
-    "randy-margolis",
-    "eric-hickey",
-    "eric-hickey",
-    "evan-baechler",
-    "mark-kinz",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "nick-berry",
     "mark-kinz",
@@ -9059,7 +9056,7 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 40,
    "shots_against": 33,
    "links": [],
    "source": "season-tab",
@@ -9067,7 +9064,8 @@
    "photo": {
     "src": "img/championships/W25.jpg",
     "caption": "Winter 2025 Stanley Keg Champions: the WinterSquawks after beating Puck Norris 4–3, April 25, 2025"
-   }
+   },
+   "home_away": "home"
   },
   {
    "id": "S25-01",
@@ -9101,76 +9099,74 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/vsCOW9DBKp0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "gabe-espiritu",
      "a2": null,
      "video": "https://youtu.be/CnEAZXTKTK4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/NOQmparoaSc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "robert-otero",
      "video": "https://youtu.be/qVG0bJAROsE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "thomas-fischer",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/gjJgo-vlG4o",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "eric-hickey",
      "a2": null,
      "video": "https://youtu.be/JQLPbMErN44",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "gabe-espiritu",
      "a2": null,
      "video": "https://youtu.be/_2Gp8KdnQXc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "chayne-husband",
-    "jeff-stackhouse",
-    "gabe-espiritu",
-    "jeff-stackhouse",
-    "robert-otero",
-    "thomas-fischer",
-    "mark-kinz",
-    "eric-hickey",
-    "gabe-espiritu"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     "evan-baechler",
     "chayne-husband"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 41,
    "shots_against": 27,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-02",
@@ -9203,52 +9199,50 @@
    "goals": [
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "randy-margolis",
      "video": "https://youtu.be/ri8UZLVB0AA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "robert-otero",
      "video": "https://youtu.be/E7mZAVczxtQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/0qRXpzJjAR8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "robert-otero",
      "video": "https://youtu.be/wqWCCqlOKXM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "randy-margolis",
-    "will-murphy",
-    "robert-otero",
-    "eric-hickey",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "mark-kinz",
     "nick-berry",
     "will-murphy"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 34,
    "shots_against": 19,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-03",
@@ -9283,34 +9277,35 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/PvVxu1Rlf_8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/1YLudYFDqqM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/Dn41mPCXp18",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "sei-harris",
      "video": "https://youtu.be/WbgJurmoCgE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller",
-    "sei-harris"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "randy-margolis",
     "nick-berry",
@@ -9328,11 +9323,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 28,
    "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-04",
@@ -9368,39 +9364,39 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/eqKPd8Dwi8o",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/ywpxxntIupc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/iFxBjKg4e80",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "eric-hickey",
-    "ross-taylor",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "jared-brenner",
     "ross-taylor",
     "sean-henderson"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 40,
    "shots_against": 32,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-05",
@@ -9432,71 +9428,70 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "will-murphy",
      "video": "https://youtu.be/h1ooVKc9w54",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/FXC_OdcUWlg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/ExywBAIBQj8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "evan-miller",
      "video": "https://youtu.be/usmoJw8MNJY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/E_xGvmnIzYM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/HRJIAYhwvxI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/PZfGCSzl5FE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/XPrvisO10PI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "will-murphy",
-    "mark-kinz",
-    "sean-henderson",
-    "sean-henderson",
-    "evan-miller",
-    "sei-harris",
-    "sean-henderson",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "sam-kaplin",
@@ -9514,11 +9509,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 36,
    "shots_against": 25,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-06",
@@ -9549,48 +9545,46 @@
    "goals": [
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
-     "a2": null,
+     "a1": "ross-taylor",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/nXgPYetQy0E",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/DSpb_hxsSvE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/vB_VO1G_Ka0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/vVbQ2_F497k",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/KEYU00KFtic",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "ross-taylor",
-    "thomas-fischer",
-    "eric-hickey",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "thomas-fischer"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "gabe-espiritu",
     "ross-taylor",
@@ -9603,11 +9597,12 @@
      "pim": 6
     }
    ],
-   "shots_for": null,
+   "shots_for": 34,
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-07",
@@ -9638,55 +9633,54 @@
    "goals": [
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/_8Px4BBUqac",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/WQhGO-HbDvQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "eric-hickey",
      "a2": null,
      "video": "https://youtu.be/0P7PYfBxA_w",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/bFPS8EVRpAI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/WDf65zxwtmA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/4_lwU0p_HKU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "chayne-husband",
-    "mark-kinz",
-    "randy-margolis",
-    "eric-hickey",
-    "nick-berry",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "ross-taylor",
     "ben-volinski",
@@ -9699,11 +9693,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 44,
    "shots_against": 10,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-08",
@@ -9737,41 +9732,38 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/AdilMd_MqC8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "evan-miller",
      "a2": null,
      "video": "https://youtu.be/hvEzFShlZLg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/tJMTO_8YwBI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/7F5kBKBuCXs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "jeff-stackhouse",
-    "thomas-fischer",
-    "evan-miller",
-    "jeff-stackhouse",
-    "nick-berry",
-    "chayne-husband"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "chayne-husband",
     "jeff-stackhouse",
@@ -9789,11 +9781,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 34,
    "shots_against": 31,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-09",
@@ -9843,11 +9836,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 17,
    "shots_against": 29,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-10",
@@ -9881,56 +9875,55 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/AAKYkUimLUw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "evan-miller",
      "video": "https://youtu.be/bCLcl6OxXfM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/MCqhCNbJ_LM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/-KBiu2wiLsY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "will-murphy",
      "a2": null,
      "video": "https://youtu.be/8iVvVWu0hN4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson",
-    "evan-miller",
-    "sei-harris",
-    "evan-miller",
-    "thomas-fischer",
-    "will-murphy"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     "gabe-espiritu",
     "ben-volinski"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 37,
    "shots_against": 38,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-11",
@@ -9961,10 +9954,11 @@
    "goals": [
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/LgHH6zJ0Es8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
@@ -9975,17 +9969,19 @@
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/2KRDSA_LvV0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/-DwwyzgXXiY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
@@ -9996,13 +9992,9 @@
     }
    ],
    "assists_unpaired": [
-    "sean-henderson",
     "evan-miller",
-    "sean-henderson",
-    "mark-kinz",
-    "jeff-stackhouse",
-    "ross-taylor",
-    "evan-miller"
+    "evan-miller",
+    "ross-taylor"
    ],
    "stars": [
     "gabe-espiritu",
@@ -10010,11 +10002,12 @@
     "eric-hickey"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 25,
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-12",
@@ -10045,40 +10038,38 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/Dk2CGeGRgR8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/wumwpWBIP-s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/dWg488O_XHw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "robert-otero",
      "video": "https://youtu.be/igrenm8NHgk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson",
-    "randy-margolis",
-    "randy-margolis",
-    "robert-otero",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "chayne-husband",
     "evan-miller",
@@ -10091,11 +10082,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 56,
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-13",
@@ -10176,11 +10168,12 @@
     "jared-brenner"
    ],
    "penalties": [],
-   "shots_for": null,
+   "shots_for": 49,
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S25-14",
@@ -10232,38 +10225,43 @@
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/_0gSqWw4Jis",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/fA9OQkEPUC4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-hinds",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/nkxHHhIMe6A",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/d8uC4Y8Ww0w",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/KEkq18NxVBI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
@@ -10271,14 +10269,7 @@
     "nick-berry",
     "evan-baechler",
     "mark-kinz",
-    "evan-miller",
-    "evan-miller",
-    "chayne-husband",
-    "sei-harris",
-    "jeff-hinds",
-    "mark-kinz",
-    "sei-harris",
-    "nick-berry"
+    "evan-miller"
    ],
    "stars": [
     "chayne-husband",
@@ -10292,11 +10283,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 36,
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-15",
@@ -10351,19 +10343,18 @@
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "will-murphy",
      "video": "https://youtu.be/YXLQ48txkeA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
     "eric-hickey",
     "sean-henderson",
-    "jeff-stackhouse",
     "sean-henderson",
-    "gabe-espiritu",
-    "will-murphy"
+    "jeff-stackhouse"
    ],
    "stars": [
     "jeff-hinds",
@@ -10382,11 +10373,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 46,
    "shots_against": 28,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S25-16",
@@ -10466,11 +10458,12 @@
      "pim": 3
     }
    ],
-   "shots_for": null,
+   "shots_for": 20,
    "shots_against": 31,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-01",
@@ -10503,59 +10496,54 @@
    "goals": [
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "nick-berry",
      "video": "https://youtu.be/ygU7iiimmUw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/6cy6qpSC1vE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/I8RFlpkuxbk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/hXLaHANkwOA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "will-murphy",
      "video": "https://youtu.be/jS2g6SMoZFg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "gabe-espiritu",
      "a2": null,
      "video": "https://youtu.be/rusuc7OffB0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "gabe-espiritu",
-    "nick-berry",
-    "jeff-stackhouse",
-    "sean-henderson",
-    "sean-henderson",
-    "sei-harris",
-    "jeff-stackhouse",
-    "sei-harris",
-    "will-murphy",
-    "gabe-espiritu"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "randy-margolis",
     "chayne-husband",
@@ -10566,7 +10554,8 @@
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-02",
@@ -10598,59 +10587,54 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/uzk-XnL_fWI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/8Ttei9_-xKY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "ross-taylor",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/ndrcFwmOODo",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/QXlwh9tBMe0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/RegblFX12F0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-baechler",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/s5byCVOhMU0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "robert-otero",
-    "ross-taylor",
-    "chayne-husband",
-    "sei-harris",
-    "chayne-husband",
-    "mark-kinz",
-    "thomas-fischer",
-    "evan-baechler",
-    "mark-kinz"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "dennis-griffis",
     "nick-berry",
@@ -10661,7 +10645,8 @@
    "shots_against": 18,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-03",
@@ -10690,42 +10675,38 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "nick-berry",
      "video": "https://youtu.be/YXT1pupNET4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/qK-zozFt-g4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "evan-miller",
      "video": "https://youtu.be/IJ60PH8-UvI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-baechler",
+     "a2": "robert-otero",
      "video": "https://youtu.be/1Fp2NmIKlj8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller",
-    "nick-berry",
-    "nick-berry",
-    "randy-margolis",
-    "evan-miller",
-    "evan-baechler",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "jeff-stackhouse",
     "evan-baechler",
@@ -10742,7 +10723,8 @@
    "shots_against": 19,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-04",
@@ -10775,33 +10757,30 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "nick-berry",
      "video": "https://youtu.be/TwRrEjysS2A",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/uXbpjvhVHzQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/hNQgsMU8hv4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "nick-berry",
-    "sei-harris",
-    "thomas-fischer",
-    "sei-harris"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "dennis-griffis",
     "nick-berry",
@@ -10828,7 +10807,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-05",
@@ -10858,33 +10838,30 @@
    "goals": [
     {
      "scorer": "thomas-fischer",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/GEaoF39J8Gw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/_-1L9CPkR-4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/ZRaJ90JGrNg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "jeff-stackhouse",
-    "jeff-stackhouse",
-    "ross-taylor",
-    "nick-berry",
-    "jeff-stackhouse"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     null,
@@ -10901,7 +10878,8 @@
    "shots_against": 34,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-06",
@@ -10931,49 +10909,46 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "evan-miller",
      "video": "https://youtu.be/FP8sjN8_WNQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/GQA2tX8IEBI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/S4vVKDpMMUk?si=fbbEmvB5WzcOkbPt",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/bfceOSjtnYA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/BPPIeR8Alh4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "gabe-espiritu",
-    "evan-miller",
-    "sei-harris",
-    "jeff-stackhouse",
-    "sei-harris",
-    "robert-otero",
-    "ross-taylor"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sam-kaplin",
     "jeff-stackhouse",
@@ -10990,7 +10965,8 @@
    "shots_against": 30,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-07",
@@ -11020,58 +10996,54 @@
    "goals": [
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "randy-margolis",
      "video": "https://youtu.be/dcNZtyexCQ4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
+     "a1": "eric-hickey",
      "a2": null,
      "video": "https://youtu.be/WyUr7UNEg0o",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/SRjcUWaW-AI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "sei-harris",
      "video": "https://youtu.be/SHkj0pphU1U",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/TKiZkNa7SgQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "last goal left"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/zUH5V57FCsE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "jeff-stackhouse",
-    "randy-margolis",
-    "eric-hickey",
-    "randy-margolis",
-    "jeff-stackhouse",
-    "robert-otero",
-    "sei-harris",
-    "randy-margolis",
-    "jeff-stackhouse"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "eric-hickey",
     "randy-margolis",
@@ -11082,7 +11054,8 @@
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-08",
@@ -11144,40 +11117,38 @@
    "goals": [
     {
      "scorer": "ross-taylor",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/hoLcngrSuFI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/mFqlfzSi_Ns",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "thomas-fischer",
      "a2": null,
      "video": "https://youtu.be/QcWw9cTCSu4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "evan-miller",
      "video": "https://youtu.be/h5fhPzU_XHo",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "robert-otero",
-    "robert-otero",
-    "thomas-fischer",
-    "chayne-husband",
-    "evan-miller"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "nick-berry",
     "eric-hickey",
@@ -11194,7 +11165,8 @@
    "shots_against": 9,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-10",
@@ -11224,42 +11196,38 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "thomas-fischer",
+     "a2": "robert-otero",
      "video": "https://youtu.be/Ik-AEtpjzw8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "evan-miller",
      "video": "https://youtu.be/y3tM34XkPSU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "nick-berry",
      "video": "https://youtu.be/9hj6wsk3U2s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "evan-miller",
      "a2": null,
      "video": "https://youtu.be/zAYdBdd_hq8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "thomas-fischer",
-    "robert-otero",
-    "randy-margolis",
-    "evan-miller",
-    "robert-otero",
-    "nick-berry",
-    "evan-miller"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sean-henderson",
     "randy-margolis",
@@ -11281,7 +11249,8 @@
    "shots_against": 31,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "F25-11",
@@ -11316,41 +11285,38 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "sei-harris",
      "video": "https://youtu.be/0s6q081Kx5s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/3pWvkCFN1YY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "will-murphy",
      "video": "https://youtu.be/AKcPV2uh47s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "ross-taylor",
      "a2": null,
      "video": "https://youtu.be/toBtPRUHa5E",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "eric-hickey",
-    "sei-harris",
-    "sei-harris",
-    "evan-miller",
-    "will-murphy",
-    "ross-taylor"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "ross-taylor",
     "evan-baechler",
@@ -11372,7 +11338,8 @@
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-12",
@@ -11405,25 +11372,22 @@
    "goals": [
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "evan-miller",
      "video": "https://youtu.be/I5bURms2n54",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
-     "a2": null,
+     "a1": "thomas-fischer",
+     "a2": "evan-miller",
      "video": "https://youtu.be/cuAahBHbBPY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "nick-berry",
-    "evan-miller",
-    "thomas-fischer",
-    "evan-miller"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "jeff-stackhouse",
     "dennis-griffis",
@@ -11440,7 +11404,8 @@
    "shots_against": 32,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-13",
@@ -11473,31 +11438,35 @@
    "goals": [
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/gjtoDNxomj8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "ross-taylor",
      "a2": null,
      "video": "https://youtu.be/nk6UsmV40zw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/ahDvFx0lHkU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/SeI_cv-B5Jw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
@@ -11515,10 +11484,6 @@
     }
    ],
    "assists_unpaired": [
-    "chayne-husband",
-    "ross-taylor",
-    "mark-kinz",
-    "mark-kinz",
     "sean-henderson",
     "gabe-espiritu",
     "randy-margolis"
@@ -11544,7 +11509,8 @@
    "shots_against": 9,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-14",
@@ -11577,41 +11543,38 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "robert-otero",
      "video": "https://youtu.be/mExNxeiOrt4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "eric-hickey",
      "a2": null,
      "video": "https://youtu.be/ALxjMa_PcbY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/63h0_XlTWgA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/9tCoQHzVnBM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson",
-    "robert-otero",
-    "eric-hickey",
-    "evan-miller",
-    "jeff-stackhouse",
-    "jeff-stackhouse"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "chayne-husband",
     "jeff-stackhouse",
@@ -11628,7 +11591,8 @@
    "shots_against": 18,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-15",
@@ -11664,33 +11628,30 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/GlaIbNnsui8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/oxCe87De1XA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "robert-otero",
      "video": "https://youtu.be/Weoc5XJ-AUw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "gabe-espiritu",
-    "ross-taylor",
-    "eric-hickey",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "randy-margolis",
     "sei-harris",
@@ -11701,7 +11662,8 @@
    "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-16",
@@ -11735,42 +11697,38 @@
    "goals": [
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "nick-berry",
      "video": "https://youtu.be/i03MuySjyBk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/8sFQk9FeGtA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/mqGYxTbzTEc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "nick-berry",
      "video": "https://youtu.be/LeuqsEwXp3A",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sei-harris",
-    "nick-berry",
-    "jeff-stackhouse",
-    "sei-harris",
-    "chayne-husband",
-    "randy-margolis",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     "nick-berry",
@@ -11797,7 +11755,8 @@
    "shots_against": 27,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "F25-17",
@@ -11835,19 +11794,19 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/nMwLKNkwkRU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/xAP0XW6J2n8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "dennis-griffis",
     "nick-berry",
@@ -11858,7 +11817,8 @@
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-01",
@@ -11894,101 +11854,94 @@
    "goals": [
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/qP-iZW65JzE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "evan-baechler",
      "video": "https://youtu.be/LUFzqMJp65Y",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/6tJ0SKt6MlQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "evan-baechler",
      "video": "https://youtu.be/zfU8uxYHFy0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/-JanJYg62kQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "will-murphy",
      "a2": null,
      "video": "https://youtu.be/Iw84rnSPGGk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "michael-dunn-bernstein",
      "video": "https://youtu.be/_SDvO8MILM8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/1Je6Q8lfNoI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "nick-berry",
      "video": "https://youtu.be/MIYtm0uC7Wc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "michael-dunn-bernstein",
+     "a2": "nick-berry",
      "video": "https://youtu.be/VV_CwJi2sjM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/1X9PUADNVyc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "chayne-husband",
-    "sean-henderson",
-    "will-murphy",
-    "evan-baechler",
-    "sean-henderson",
-    "will-murphy",
-    "evan-baechler",
-    "sei-harris",
-    "will-murphy",
-    "jeff-stackhouse",
-    "michael-dunn-bernstein",
-    "robert-otero",
-    "nick-berry",
-    "michael-dunn-bernstein",
-    "nick-berry",
-    "randy-margolis",
-    "thomas-fischer"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "michael-dunn-bernstein",
     "ross-taylor",
@@ -11999,7 +11952,8 @@
    "shots_against": 19,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-02",
@@ -12031,58 +11985,54 @@
    "goals": [
     {
      "scorer": "robert-otero",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/h-3bwZaZ5ck",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/hZb2B5kacOs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/GXzfiKVB5PU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/7TXCPvUdvuY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "will-murphy",
      "video": "https://youtu.be/KwEqLRyldCk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/IGPGsqoObz4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "nick-berry",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "will-murphy",
-    "thomas-fischer",
-    "jeff-stackhouse",
-    "sei-harris",
-    "will-murphy",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-miller",
     "randy-margolis",
@@ -12093,7 +12043,8 @@
    "shots_against": 25,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-03",
@@ -12123,42 +12074,38 @@
    "goals": [
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/PqNMrFi064Y",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/TtPF-aoVu6Y",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "randy-margolis",
      "video": "https://youtu.be/eO07e4mIODg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "dennis-griffis",
      "video": "https://youtu.be/YSOEyl8X_iE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "randy-margolis",
-    "mark-kinz",
-    "chayne-husband",
-    "evan-miller",
-    "randy-margolis",
-    "chayne-husband",
-    "dennis-griffis"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "dennis-griffis",
@@ -12175,7 +12122,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-04",
@@ -12208,85 +12156,78 @@
    "goals": [
     {
      "scorer": "thomas-fischer",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "evan-miller",
      "video": "https://youtu.be/zkuXjdU9lEA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/ESsHVf7IS8o",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/nGODx9r2tUI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "thomas-fischer",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/G1wuReW80VM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/cpyuV3fml80",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "thomas-fischer",
      "a2": null,
      "video": "https://youtu.be/Vo7zzNQaDTk",
-     "verified": true
+     "verified": true,
+     "assists_from": "last goal left"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/VqekuM7SUxw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/hmiZBfojlUI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/g7ds_IubhxM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "jeff-stackhouse",
-    "evan-miller",
-    "chayne-husband",
-    "mark-kinz",
-    "sei-harris",
-    "thomas-fischer",
-    "jeff-stackhouse",
-    "mark-kinz",
-    "thomas-fischer",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "nick-berry",
-    "jeff-stackhouse",
-    "mark-kinz",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sean-henderson",
     "evan-miller",
@@ -12303,7 +12244,8 @@
    "shots_against": 7,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-05",
@@ -12336,24 +12278,27 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "will-murphy",
      "video": "https://youtu.be/6XEPEP4H3kA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/9WdNIncVOl8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "robert-otero",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/sldreu7AdAA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
@@ -12378,10 +12323,6 @@
     }
    ],
    "assists_unpaired": [
-    "evan-miller",
-    "will-murphy",
-    "nick-berry",
-    "ross-taylor",
     "sean-henderson",
     "sean-henderson",
     "thomas-fischer"
@@ -12396,7 +12337,8 @@
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-06",
@@ -12428,24 +12370,22 @@
    "goals": [
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/Qm4TMRoDucY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/-z3CJsmr7U0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "nick-berry",
-    "mark-kinz"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "mark-kinz",
     "michael-dunn-bernstein",
@@ -12462,7 +12402,8 @@
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-07",
@@ -12494,50 +12435,46 @@
    "goals": [
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "evan-baechler",
      "a2": null,
      "video": "https://youtu.be/9a-JIF-RsIY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/w6pD3hKKP8Q",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
+     "a1": "robert-otero",
      "a2": null,
      "video": "https://youtu.be/f1cQNd1Wssk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/DRtlE62zPPo",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "will-murphy",
      "video": "https://youtu.be/Ov4Q5qYX56s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-baechler",
-    "sean-henderson",
-    "mark-kinz",
-    "robert-otero",
-    "mark-kinz",
-    "nick-berry",
-    "eric-hickey",
-    "will-murphy"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "eric-hickey",
     "robert-otero",
@@ -12554,7 +12491,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-08",
@@ -12588,51 +12526,46 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "evan-miller",
      "video": "https://youtu.be/WRpLh4zGiZM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
-     "a2": null,
+     "a1": "ross-taylor",
+     "a2": "michael-dunn-bernstein",
      "video": "https://youtu.be/snuBe6o4ryI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "michael-dunn-bernstein",
      "video": "https://youtu.be/2zkS6Lpw-bI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
+     "a1": "jeff-stackhouse",
      "a2": null,
      "video": "https://youtu.be/zmit3YTXoI8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-baechler",
+     "a2": "robert-otero",
      "video": "https://youtu.be/xfindwctHRU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sei-harris",
-    "evan-miller",
-    "ross-taylor",
-    "michael-dunn-bernstein",
-    "mark-kinz",
-    "michael-dunn-bernstein",
-    "jeff-stackhouse",
-    "evan-baechler",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sean-henderson",
     "mark-kinz",
@@ -12643,7 +12576,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-09",
@@ -12675,29 +12609,27 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/BSgvtFOGZ7E",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/7iAMO5sK3n4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "thomas-fischer",
      "video": "https://youtu.be/tjtfXSWDJyU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "chayne-husband",
-    "jeff-stackhouse",
-    "chayne-husband",
-    "thomas-fischer"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "ross-taylor",
     "jeff-stackhouse",
@@ -12714,7 +12646,8 @@
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-10",
@@ -12751,56 +12684,60 @@
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/hagPsb4vdyE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "robert-otero",
      "video": "https://youtu.be/ldviQOSHnYc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/oHW_o-gxkM8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/QWaknwEqlHY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/J26v-UswFG4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "ross-taylor",
      "a2": null,
      "video": "https://youtu.be/6mrXMRr1QSI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/udUyoxGasH8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
-    "nick-berry",
-    "robert-otero",
-    "sean-henderson",
-    "ross-taylor"
+    "sean-henderson"
    ],
    "stars": [
     "dennis-griffis",
@@ -12823,7 +12760,8 @@
    "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-11",
@@ -12855,68 +12793,62 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "robert-otero",
      "video": "https://youtu.be/iCXCzlgY2Fg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "jeff-stackhouse",
+     "a2": "sei-harris",
      "video": "https://youtu.be/dbovnChDpHI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "michael-dunn-bernstein",
+     "a2": "sei-harris",
      "video": "https://youtu.be/A-2uWA-fylk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/htLHWAEOW6I",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/a6YEdoxqSQc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/WiflTEOUBww",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "michael-dunn-bernstein",
+     "a2": "nick-berry",
      "video": "https://youtu.be/PNwr_OKoFb4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "chayne-husband",
-    "robert-otero",
-    "jeff-stackhouse",
-    "sei-harris",
-    "michael-dunn-bernstein",
-    "sei-harris",
-    "nick-berry",
-    "chayne-husband",
-    "randy-margolis",
-    "chayne-husband",
-    "michael-dunn-bernstein",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "chayne-husband",
@@ -12938,7 +12870,8 @@
    "shots_against": 2,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-12",
@@ -12972,67 +12905,62 @@
    "goals": [
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/rMrto8j7OuQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "will-murphy",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "michael-dunn-bernstein",
      "video": "https://youtu.be/D9uSJ6uxLC0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-miller",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/-fzPqEBbHV0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "chayne-husband",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/PgoY2ZuBJzs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/SV2nhwfmI9w",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/q7YxHVLbm1s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/vBaszjfXiwQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sei-harris",
-    "chayne-husband",
-    "mark-kinz",
-    "michael-dunn-bernstein",
-    "sean-henderson",
-    "jeff-stackhouse",
-    "chayne-husband",
-    "mark-kinz",
-    "sei-harris",
-    "randy-margolis",
-    "chayne-husband"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "jill-miller",
     "evan-miller",
@@ -13043,7 +12971,8 @@
    "shots_against": 12,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-13",
@@ -13076,17 +13005,19 @@
    "goals": [
     {
      "scorer": "evan-miller",
-     "a1": null,
+     "a1": "randy-margolis",
      "a2": null,
      "video": "https://youtu.be/w2_zw5g2eaY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/UGK1OU0ZIZU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "michael-dunn-bernstein",
@@ -13104,21 +13035,18 @@
     },
     {
      "scorer": "michael-dunn-bernstein",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "will-murphy",
      "video": "https://youtu.be/B8PK4PZTjqg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
     "randy-margolis",
     "mark-kinz",
     "sean-henderson",
-    "mark-kinz",
-    "randy-margolis",
-    "robert-otero",
-    "evan-miller",
-    "will-murphy"
+    "robert-otero"
    ],
    "stars": [
     "randy-margolis",
@@ -13146,7 +13074,8 @@
    "shots_against": 17,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "W26-14",
@@ -13175,32 +13104,30 @@
    "goals": [
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/GGDkZfVedLs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/JEasXwaSc5w",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/PMTRxG2zCkg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "nick-berry",
-    "chayne-husband",
-    "chayne-husband"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     "nick-berry",
@@ -13222,7 +13149,8 @@
    "shots_against": 29,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-15",
@@ -13254,33 +13182,30 @@
    "goals": [
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "sei-harris",
      "a2": null,
      "video": "https://youtu.be/_dE-296jEIc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/TcYSb2OjS7I",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/KH8k0RFekaA",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sei-harris",
-    "randy-margolis",
-    "mark-kinz",
-    "will-murphy",
-    "mark-kinz"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "will-murphy",
     "sei-harris",
@@ -13302,7 +13227,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-16",
@@ -13336,55 +13262,54 @@
    "goals": [
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-baechler",
+     "a2": "jeff-stackhouse",
      "video": "https://youtu.be/zzdrVl9cBqo",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/wlVpbbUSmrQ",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/OSBtSSxmZpE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/7USxMjWix4c",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
-     "a2": null,
+     "a1": "will-murphy",
+     "a2": "dennis-griffis",
      "video": "https://youtu.be/W30EB3huyrw",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "jeff-stackhouse",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/MEWiFFGasDs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-baechler",
-    "jeff-stackhouse",
-    "sei-harris",
-    "chayne-husband",
-    "will-murphy",
-    "dennis-griffis"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sei-harris",
     "randy-margolis",
@@ -13411,7 +13336,8 @@
    "shots_against": 24,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "W26-17",
@@ -13445,24 +13371,22 @@
    "goals": [
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "nick-berry",
      "video": "https://youtu.be/72dourEa-p4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "chayne-husband",
-     "a1": null,
+     "a1": "michael-dunn-bernstein",
      "a2": null,
      "video": "https://youtu.be/PpenUiKNGo4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "nick-berry",
-    "michael-dunn-bernstein"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "dennis-griffis",
     "jeff-stackhouse",
@@ -13473,7 +13397,8 @@
    "shots_against": 18,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-01",
@@ -13505,32 +13430,30 @@
    "goals": [
     {
      "scorer": "chayne-husband",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/4fSfXemFKWc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/KGP2-cpcU9I",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "ross-taylor",
      "video": "https://youtu.be/EmCxvlbHC9Y",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sei-harris",
-    "ross-taylor",
-    "gabe-espiritu",
-    "ross-taylor"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "robert-otero",
@@ -13547,7 +13470,8 @@
    "shots_against": 15,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-02",
@@ -13580,25 +13504,22 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
-     "a2": null,
+     "a1": "eric-hickey",
+     "a2": "will-murphy",
      "video": "https://youtu.be/DSBhpmEm4ec",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "evan-miller",
      "video": "https://youtu.be/Ml0vJPCmCQg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "eric-hickey",
-    "will-murphy",
-    "randy-margolis",
-    "evan-miller"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "randy-margolis",
     "will-murphy",
@@ -13620,7 +13541,8 @@
    "shots_against": 27,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-03",
@@ -13654,50 +13576,46 @@
    "goals": [
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "sean-henderson",
+     "a2": "sei-harris",
      "video": "https://youtu.be/HDTouZXqKG0",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/VxFVc2RBiCo",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sei-harris",
-     "a1": null,
-     "a2": null,
+     "a1": "mark-kinz",
+     "a2": "eric-hickey",
      "video": "https://youtu.be/6hsHVhug9qM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "robert-otero",
+     "a2": "will-murphy",
      "video": "https://youtu.be/vOl5h12-mpI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "mark-kinz",
      "video": "https://youtu.be/TJGuP4Q3ox8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson",
-    "sei-harris",
-    "mark-kinz",
-    "eric-hickey",
-    "robert-otero",
-    "will-murphy",
-    "evan-miller",
-    "mark-kinz"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "nick-berry",
     "sean-henderson",
@@ -13714,7 +13632,8 @@
    "shots_against": 10,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-04",
@@ -13746,40 +13665,38 @@
    "goals": [
     {
      "scorer": "sean-henderson",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/JJVgV2DGmjI",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/QH8UMSDhf_s",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "sean-henderson",
-     "a1": null,
-     "a2": null,
+     "a1": "evan-miller",
+     "a2": "nick-berry",
      "video": "https://youtu.be/u7V9kbJWqz8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/PHqsMEThtOs",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "nick-berry",
-    "chayne-husband",
-    "evan-miller",
-    "nick-berry",
-    "chayne-husband"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sean-henderson",
     "chayne-husband",
@@ -13801,7 +13718,8 @@
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-05",
@@ -13886,7 +13804,8 @@
    "shots_against": 12,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-06",
@@ -13920,31 +13839,30 @@
    "goals": [
     {
      "scorer": "will-murphy",
-     "a1": null,
+     "a1": "evan-miller",
      "a2": null,
      "video": "https://youtu.be/hIb5QtuUGXg",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
      "a1": null,
      "a2": null,
      "video": "https://youtu.be/FkN-AWNCt2I",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "robert-otero",
      "video": "https://youtu.be/AydVeWDLXmM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "evan-miller",
-    "randy-margolis",
-    "robert-otero"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "dennis-griffis",
     "nick-berry",
@@ -13961,7 +13879,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-07",
@@ -13991,24 +13910,22 @@
    "goals": [
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "gabe-espiritu",
+     "a2": "sean-henderson",
      "video": "https://youtu.be/m_RIXq-JSpM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "randy-margolis",
-     "a1": null,
+     "a1": "gabe-espiritu",
      "a2": null,
      "video": "https://youtu.be/ij_wiNrFbfY",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "gabe-espiritu",
-    "sean-henderson",
-    "gabe-espiritu"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "sean-henderson",
     "dennis-griffis",
@@ -14019,7 +13936,8 @@
    "shots_against": 13,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-08",
@@ -14048,23 +13966,22 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "mark-kinz",
      "a2": null,
      "video": "https://youtu.be/msR1ZSnZbdc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "mark-kinz",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/ZjdeWIuI5Oc",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "mark-kinz",
-    "sean-henderson"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "evan-baechler",
     "dennis-griffis",
@@ -14086,7 +14003,8 @@
    "shots_against": 27,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-09",
@@ -14116,48 +14034,46 @@
    "goals": [
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "sean-henderson",
      "a2": null,
      "video": "https://youtu.be/otnx8nlurBM",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "thomas-fischer",
-     "a1": null,
+     "a1": "chayne-husband",
      "a2": null,
      "video": "https://youtu.be/pbQIAZIKKAU",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "nick-berry",
-     "a1": null,
+     "a1": "evan-baechler",
      "a2": null,
      "video": "https://youtu.be/5GaIgh1EMnk",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "evan-baechler",
-     "a1": null,
-     "a2": null,
+     "a1": "nick-berry",
+     "a2": "evan-miller",
      "video": "https://youtu.be/Bx606w8pE94",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "gabe-espiritu",
-     "a1": null,
+     "a1": "nick-berry",
      "a2": null,
      "video": "https://youtu.be/coq_Qccl3O8",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
-   "assists_unpaired": [
-    "sean-henderson",
-    "chayne-husband",
-    "evan-baechler",
-    "nick-berry",
-    "evan-miller",
-    "nick-berry"
-   ],
+   "assists_unpaired": [],
    "stars": [
     "thomas-fischer",
     "evan-baechler",
@@ -14168,7 +14084,8 @@
    "shots_against": 41,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-10",
@@ -14259,7 +14176,8 @@
    "shots_against": 22,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-11",
@@ -14341,7 +14259,8 @@
    "shots_against": 19,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "away"
   },
   {
    "id": "S26-12",
@@ -14450,7 +14369,8 @@
    "shots_against": 23,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-13",
@@ -14532,7 +14452,8 @@
    "shots_against": 21,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-14",
@@ -14602,7 +14523,8 @@
    "shots_against": 20,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-15",
@@ -14705,7 +14627,8 @@
    "shots_against": 14,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-16",
@@ -14791,7 +14714,8 @@
    "shots_against": 20,
    "links": [],
    "source": "season-tab",
-   "status": "final"
+   "status": "final",
+   "home_away": "home"
   },
   {
    "id": "S26-17",
@@ -14908,7 +14832,8 @@
    "photo": {
     "src": "img/championships/S26.jpg",
     "caption": "Summer 2026 Stanley Keg Champions: the WinterSquawks after beating Apuckalypse Meow 6–4, August 30, 2026"
-   }
+   },
+   "home_away": "away"
   },
   {
    "id": "F26-01",
@@ -17780,7 +17705,7 @@
   {
    "season": "W25",
    "slot": "8:40 PM",
-   "home": "DKM",
+   "home": "NOR",
    "away": "BDB",
    "home_score": 2,
    "away_score": 1,
@@ -19951,13 +19876,13 @@
   {
    "season": "W26",
    "slot": "11:30 PM",
-   "home": "AMW",
-   "away": "BDB",
-   "home_score": 6,
-   "away_score": 0,
-   "home_shots": 30,
-   "away_shots": 10,
-   "winner": "Home",
+   "home": "BDB",
+   "away": "AMW",
+   "home_score": 0,
+   "away_score": 6,
+   "home_shots": 10,
+   "away_shots": 30,
+   "winner": "Away",
    "playoff": false,
    "championship": false
   },
@@ -20083,7 +20008,7 @@
    "slot": "8:40 PM",
    "home": "FIC",
    "away": "BDB",
-   "home_score": 7,
+   "home_score": 8,
    "away_score": 2,
    "home_shots": 28,
    "away_shots": 21,
@@ -20211,13 +20136,13 @@
   {
    "season": "W26",
    "slot": "11:30 PM",
-   "home": "NOR",
-   "away": "BDB",
-   "home_score": 4,
-   "away_score": 1,
-   "home_shots": 26,
-   "away_shots": 14,
-   "winner": "Home",
+   "home": "BDB",
+   "away": "NOR",
+   "home_score": 1,
+   "away_score": 4,
+   "home_shots": 14,
+   "away_shots": 26,
+   "winner": "Away",
    "playoff": false,
    "championship": false
   },
@@ -20237,13 +20162,13 @@
   {
    "season": "W26",
    "slot": "8:40 PM",
-   "home": "NOR",
-   "away": "DKM",
-   "home_score": 1,
-   "away_score": 5,
-   "home_shots": 20,
-   "away_shots": 37,
-   "winner": "Away",
+   "home": "DKM",
+   "away": "NOR",
+   "home_score": 5,
+   "away_score": 1,
+   "home_shots": 37,
+   "away_shots": 20,
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -20369,11 +20294,11 @@
    "slot": "11:30 PM",
    "home": "NOR",
    "away": "CHF",
-   "home_score": 0,
-   "away_score": 4,
+   "home_score": 4,
+   "away_score": 0,
    "home_shots": 25,
    "away_shots": 25,
-   "winner": "Away",
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -20434,11 +20359,11 @@
    "slot": "7:15 PM",
    "home": "HMR",
    "away": "DKM",
-   "home_score": 4,
-   "away_score": 1,
+   "home_score": 1,
+   "away_score": 4,
    "home_shots": 30,
    "away_shots": 30,
-   "winner": "Home",
+   "winner": "Away",
    "playoff": false,
    "championship": false
   },
@@ -20555,20 +20480,20 @@
    "away_score": 6,
    "home_shots": 27,
    "away_shots": 26,
-   "winner": "Away",
+   "winner": "AwayOT",
    "playoff": false,
    "championship": false
   },
   {
    "season": "W26",
    "slot": "10:05 PM",
-   "home": "BDB",
-   "away": "NOR",
-   "home_score": 1,
-   "away_score": 4,
-   "home_shots": 15,
-   "away_shots": 27,
-   "winner": "Away",
+   "home": "NOR",
+   "away": "BDB",
+   "home_score": 4,
+   "away_score": 1,
+   "home_shots": 27,
+   "away_shots": 15,
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -20588,13 +20513,13 @@
   {
    "season": "W26",
    "slot": "7:15 PM",
-   "home": "DKM",
-   "away": "NOR",
-   "home_score": 5,
-   "away_score": 1,
-   "home_shots": 29,
-   "away_shots": 18,
-   "winner": "Home",
+   "home": "NOR",
+   "away": "DKM",
+   "home_score": 1,
+   "away_score": 5,
+   "home_shots": 18,
+   "away_shots": 29,
+   "winner": "Away",
    "playoff": false,
    "championship": false
   },
@@ -20757,13 +20682,13 @@
   {
    "season": "S26",
    "slot": "10:05 PM",
-   "home": "BDB",
-   "away": "HMR",
-   "home_score": 1,
-   "away_score": 10,
-   "home_shots": 11,
-   "away_shots": 53,
-   "winner": "Away",
+   "home": "HMR",
+   "away": "BDB",
+   "home_score": 10,
+   "away_score": 1,
+   "home_shots": 53,
+   "away_shots": 11,
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -20848,13 +20773,13 @@
   {
    "season": "S26",
    "slot": "10:05 PM",
-   "home": "WSQ",
-   "away": "CHF",
-   "home_score": 5,
-   "away_score": 3,
-   "home_shots": 47,
-   "away_shots": 10,
-   "winner": "Home",
+   "home": "CHF",
+   "away": "WSQ",
+   "home_score": 3,
+   "away_score": 5,
+   "home_shots": 10,
+   "away_shots": 47,
+   "winner": "Away",
    "playoff": false,
    "championship": false
   },
@@ -21201,8 +21126,8 @@
    "slot": "8:40 PM",
    "home": "FIC",
    "away": "HMR",
-   "home_score": 4,
-   "away_score": 0,
+   "home_score": 0,
+   "away_score": 4,
    "home_shots": 33,
    "away_shots": 19,
    "winner": "Away",
@@ -21225,13 +21150,13 @@
   {
    "season": "S26",
    "slot": "11:30 PM",
-   "home": "CHF",
-   "away": "WSQ",
-   "home_score": 3,
-   "away_score": 5,
-   "home_shots": 22,
-   "away_shots": 27,
-   "winner": "Away",
+   "home": "WSQ",
+   "away": "CHF",
+   "home_score": 5,
+   "away_score": 3,
+   "home_shots": 27,
+   "away_shots": 22,
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -21253,11 +21178,11 @@
    "slot": "8:40 PM",
    "home": "DKM",
    "away": "NOR",
-   "home_score": 2,
-   "away_score": 7,
+   "home_score": 7,
+   "away_score": 2,
    "home_shots": 28,
    "away_shots": 33,
-   "winner": "Away",
+   "winner": "Home",
    "playoff": false,
    "championship": false
   },
@@ -21400,7 +21325,7 @@
    "away_score": 4,
    "home_shots": 31,
    "away_shots": 31,
-   "winner": "Home",
+   "winner": "HomeOT",
    "playoff": false,
    "championship": false
   },
