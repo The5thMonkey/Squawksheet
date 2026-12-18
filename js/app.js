@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=21c33fac30';
-import * as SP from './spotlight.js?v=21c33fac30';
-import * as C from './core.js?v=21c33fac30';
+import * as TR from './trophies.js?v=9ee2d85c10';
+import * as SP from './spotlight.js?v=9ee2d85c10';
+import * as C from './core.js?v=9ee2d85c10';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -106,7 +106,7 @@ function pageHome() {
   const sums = S.map(seasonSummary);
   const tot = sums.reduce((a, x) => ({ w: a.w + x.all.w, l: a.l + x.all.l, t: a.t + x.all.t, otl: a.otl + x.all.otl }), { w: 0, l: 0, t: 0, otl: 0 });
   const champs = S.filter(s => s.champion), pres = S.filter(s => s.presidents);
-  const cur = C.latestSeason(IX); const cs = seasonSummary(cur);
+  const cur = C.homeSeason(IX); const cs = seasonSummary(cur);
   const cg = IX.gamesBySeason[cur.id] || [];
   const last = [...cg].reverse().find(C.final), next = cg.find(g => g.status !== 'final');
   // last 10 logged games, newest first, across seasons
@@ -116,7 +116,7 @@ function pageHome() {
   <div class="grid g4">
     <div class="stat"><div class="k">Stanley Kegs</div><div class="v">${champs.length}</div><div class="s">${champs.map(s => slink(s.id)).join(', ')}</div></div>
     <div class="stat"><div class="k">President's Trophies</div><div class="v">${pres.length}</div><div class="s">${pres.map(s => slink(s.id)).join(', ')}</div></div>
-    <div class="stat"><div class="k">Seasons</div><div class="v">${S.length}</div><div class="s">${IX.seasons[0].name} – ${cur.name}</div></div>
+    <div class="stat"><div class="k">Seasons</div><div class="v">${S.indexOf(cur) + 1}</div><div class="s">${IX.seasons[0].name} – ${cur.name}</div></div>
     <div class="stat"><div class="k">Games played</div><div class="v">${sums.reduce((a, x) => a + x.rec.reg.gp + x.rec.po.gp, 0)}</div><div class="s">${IX.data.games.filter(C.final).length} with game logs</div></div>
   </div>
   <div class="grid g2">
@@ -126,7 +126,7 @@ function pageHome() {
       <dt><span class="hovertip" tabindex="0">Next game ⓘ<span class="tip wide">${milestoneHtml()}</span></span></dt><dd>${next ? `${C.fmt.date(next.date)} ${C.fmt.time(next.time)} vs ${tchip(next.opponent)}` : '–'}</dd>
       <dt>Points leader</dt><dd>${whoList(cs.pl)}</dd><dt>Squawk 🏆 leader</dt><dd>${whoList(cs.cup)}</dd></div>
       <h3 style="margin-top:1rem">Recent games ${info('The last 10 games with a game log, newest first. Can include games from earlier seasons.')}</h3>
-      <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${C.starSlot(g.stars[0]).length ? '⭐ ' + starNames(g.stars[0]) : ''}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${C.starSlot(g.stars[0]).length ? '⭐ ' + (C.starSlot(g.stars[0]).length > 1 ? C.starSlot(g.stars[0]).map(p => esc(pname(p).split(' ').pop())).join(' & ') : starNames(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
       <p><a href="#/season/${cur.id}">Full season page →</a></p>
       <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}. The record (W, L, T, OTL, PTS) is regular season only; GF, GA, DIFF, SH% and SO include the playoffs. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
         ${standingsExt(cur, 'home-st')}</div></div>
@@ -511,8 +511,12 @@ function pageSeason(id) {
   // the game log, regular season and playoffs) where they were entered (W25 on). Order and record stay the sheet's.
   const comp = live ? null : C.computeStandings(IX.data, s.id);
   const poN = {}; if (!live) for (const g of IX.data.league_games || []) if (g.season === s.id && g.playoff && C.lgFinal(g)) { poN[g.home] = (poN[g.home] || 0) + 1; poN[g.away] = (poN[g.away] || 0) + 1; }
+  // GF/GA from the games (owner) when every team's regular-season games that the sheet counts are entered (W25 on)
+  const allIn = !live && st.length > 0 && st.every(r => { const c = comp.find(x => x.team === r.team); return r.gp != null && c?.gp > 0 && c.gp === r.gp - (poN[r.team] || 0); });
   const rows = live ? st : st.map(r => { const c = comp.find(x => x.team === r.team) || {};
-    return { ...r, gp: r.gp != null ? r.gp - (poN[r.team] || 0) : null, gpAll: r.gp ?? null, ...(c.shots ? { sf: c.sf, sa: c.sa, shots: c.shots } : { shots: 0 }) }; });
+    const gm = allIn ? { gf: c.gf, ga: c.ga, gpAll: c.gpAll, fromGames: true } : {};
+    return { ...r, gp: r.gp != null ? r.gp - (poN[r.team] || 0) : null, gpAll: r.gp ?? null, ...gm, ...(c.shots ? { sf: c.sf, sa: c.sa, shots: c.shots } : { shots: 0 }) }; });
+  const goalsFromGames = rows.some(r => r.fromGames);
   const has = k => rows.some(r => r[k] != null), shotsIn = rows.some(r => r.shots), goalsIn = has('gf') && has('ga');
   const stCols = [
     ...(live || st.length ? [{ k: 'rk', h: '#', f: r => rows.indexOf(r) + 1, v: r => rows.indexOf(r) }] : []),
@@ -533,7 +537,7 @@ function pageSeason(id) {
       { k: 'saa', h: 'SAA', title: 'Shots against average: SA ÷ games with shot data, regular season and playoffs', f: r => C.fmt.n2(r.shots ? r.sa / r.shots : null), v: r => r.shots ? r.sa / r.shots : null }] : []),
   ];
   const stNote = live ? 'Worked out from every game in the division: the Squawks\' games from the game log, the rest from the league games entered on the stats page. The record (GP, W, L, T, OTL, PTS) is regular season only; goal and shot totals and averages include the playoffs. 2 points for a win, 1 for a tie or an overtime/shootout loss.'
-    : `Record, points, order${goalsIn ? ', GF and GA' : ''} from the sheet copied at the end of the season.${goalsIn ? ' The record is regular season only; GF, GA and the averages include the playoffs.' : ''}${shotsIn ? ' Shots are added up from the games entered (regular season and playoffs).' : ''}${goalsIn || shotsIn ? '' : ' Goals and shots weren\'t kept for this season.'}`;
+    : `Record, points, order${goalsIn && !goalsFromGames ? ', GF and GA' : ''} from the sheet copied at the end of the season.${goalsFromGames ? ' GF and GA are added up from the games entered.' : ''}${goalsIn ? ' The record is regular season only; GF, GA and the averages include the playoffs.' : ''}${shotsIn ? ' Shots are added up from the games entered (regular season and playoffs).' : ''}${goalsIn || shotsIn ? '' : ' Goals and shots weren\'t kept for this season.'}`;
   return `
   <p class="small">${prev ? `<a href="#/season/${prev.id}">← ${esc(prev.name)}</a>` : ''} ${next ? ` · <a href="#/season/${next.id}">${esc(next.name)} →</a>` : ''}</p>
   <section class="hero"><div class="hero-id"><img class="hero-logo" src="img/logos/alternate.png" alt=""><div><h1>${esc(s.name)}</h1><div class="sub">${esc(s.team_name)} · ${esc(s.division)} ${seasonBadge(s)} ${tracked ? info(`${ver.video_linked} of ${ver.goals} goals have a video link (▶). The links are kept for reference; the video tracking site is no longer online.`) : info("Season totals scraped by hand from the old league site, which no longer exists. They can't be checked game by game.")}</div>

@@ -6473,6 +6473,157 @@
    "champion": false,
    "presidents": false,
    "runner_up": false
+  },
+  {
+   "id": "W27",
+   "code": "27W",
+   "name": "Winter 2027",
+   "year": 2027,
+   "term": "Winter",
+   "team_name": "WinterSquawks",
+   "division": "Division 4",
+   "schedule_url": "https://wicadulthockey.sportngin.com/schedule/day/division_instance/604787?subseason=969992",
+   "tracking": "game-log",
+   "standings_from_games": true,
+   "in_totals": true,
+   "verification": null,
+   "standings": [],
+   "leaders": {
+    "art_ross": [],
+    "rocket": []
+   },
+   "story_title": null,
+   "story": [],
+   "roster": [
+    {
+     "player": "nick-berry",
+     "pos": "F",
+     "number": "31",
+     "tags": [],
+     "initials": "NB"
+    },
+    {
+     "player": "randy-margolis",
+     "pos": "F",
+     "number": "76",
+     "tags": [],
+     "initials": "RM"
+    },
+    {
+     "player": "sei-harris",
+     "pos": "F",
+     "number": "9",
+     "tags": [],
+     "initials": "SHA"
+    },
+    {
+     "player": "chayne-husband",
+     "pos": "F",
+     "number": "22",
+     "tags": [],
+     "initials": "CH"
+    },
+    {
+     "player": "ross-taylor",
+     "pos": "F",
+     "number": "21",
+     "tags": [],
+     "initials": "RT"
+    },
+    {
+     "player": "evan-baechler",
+     "pos": "F",
+     "number": "10",
+     "tags": [],
+     "initials": "EB"
+    },
+    {
+     "player": "michael-dunn-bernstein",
+     "pos": "F",
+     "number": "33",
+     "tags": [],
+     "initials": "MDB"
+    },
+    {
+     "player": "will-murphy",
+     "pos": "F",
+     "number": "90",
+     "tags": [
+      "C"
+     ],
+     "initials": "WM"
+    },
+    {
+     "player": "sean-henderson",
+     "pos": "F",
+     "number": "28",
+     "tags": [],
+     "initials": "SHE"
+    },
+    {
+     "player": "eric-hickey",
+     "pos": "F",
+     "number": "47",
+     "tags": [],
+     "initials": "EH"
+    },
+    {
+     "player": "robert-otero",
+     "pos": "D",
+     "number": "5",
+     "tags": [],
+     "initials": "RO"
+    },
+    {
+     "player": "thomas-fischer",
+     "pos": "D",
+     "number": "13",
+     "tags": [],
+     "initials": "TF"
+    },
+    {
+     "player": "mark-kinz",
+     "pos": "D",
+     "number": "6",
+     "tags": [],
+     "initials": "MK"
+    },
+    {
+     "player": "jeff-stackhouse",
+     "pos": "D",
+     "number": "55",
+     "tags": [],
+     "initials": "JS"
+    },
+    {
+     "player": "evan-miller",
+     "pos": "D",
+     "number": "69",
+     "tags": [],
+     "initials": "EM"
+    },
+    {
+     "player": "dennis-griffis",
+     "pos": "G",
+     "number": "1",
+     "tags": [],
+     "initials": "DG",
+     "sheet_ga": 19
+    },
+    {
+     "player": "ben-volinski",
+     "pos": "G",
+     "number": "23",
+     "tags": [],
+     "initials": "BV",
+     "sheet_ga": null
+    }
+   ],
+   "result": null,
+   "champion": false,
+   "presidents": false,
+   "runner_up": false,
+   "place": null
   }
  ],
  "games": [
@@ -16165,6 +16316,692 @@
    "source": "entry",
    "status": "final",
    "home_away": "home"
+  },
+  {
+   "id": "W27-01",
+   "season": "W27",
+   "date": "2027-01-08",
+   "time": "20:45",
+   "opponent": "HMR",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-02",
+   "season": "W27",
+   "date": "2027-01-15",
+   "time": "23:35",
+   "opponent": "BDB",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-03",
+   "season": "W27",
+   "date": "2027-01-22",
+   "time": "19:20",
+   "opponent": "AMW",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-04",
+   "season": "W27",
+   "date": "2027-01-29",
+   "time": "20:45",
+   "opponent": "CHF",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-05",
+   "season": "W27",
+   "date": "2027-02-05",
+   "time": "20:45",
+   "opponent": "FIC",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-06",
+   "season": "W27",
+   "date": "2027-02-12",
+   "time": "22:10",
+   "opponent": "NOR",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-07",
+   "season": "W27",
+   "date": "2027-02-19",
+   "time": "22:10",
+   "opponent": "DKM",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-08",
+   "season": "W27",
+   "date": "2027-02-26",
+   "time": "19:20",
+   "opponent": "HMR",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-09",
+   "season": "W27",
+   "date": "2027-03-05",
+   "time": "22:10",
+   "opponent": "BDB",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-10",
+   "season": "W27",
+   "date": "2027-03-12",
+   "time": "20:45",
+   "opponent": "AMW",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-11",
+   "season": "W27",
+   "date": "2027-03-19",
+   "time": "23:35",
+   "opponent": "CHF",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-12",
+   "season": "W27",
+   "date": "2027-03-26",
+   "time": "22:10",
+   "opponent": "FIC",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "home"
+  },
+  {
+   "id": "W27-13",
+   "season": "W27",
+   "date": "2027-04-02",
+   "time": "23:35",
+   "opponent": "NOR",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
+  },
+  {
+   "id": "W27-14",
+   "season": "W27",
+   "date": "2027-04-09",
+   "time": "19:20",
+   "opponent": "DKM",
+   "result": null,
+   "ot": null,
+   "gf": null,
+   "ga": null,
+   "playoff": false,
+   "championship": false,
+   "roster": [
+    "dennis-griffis"
+   ],
+   "goalie": "dennis-griffis",
+   "lineup": {
+    "f": [
+     [
+      null,
+      null,
+      null
+     ]
+    ],
+    "d": [
+     [
+      null,
+      null
+     ]
+    ],
+    "g": [
+     "dennis-griffis"
+    ]
+   },
+   "goals": [],
+   "assists_unpaired": [],
+   "stars": [
+    null,
+    null,
+    null
+   ],
+   "penalties": [],
+   "shots_for": null,
+   "shots_against": null,
+   "links": [],
+   "source": "entry",
+   "status": "scheduled",
+   "home_away": "away"
   }
  ],
  "awards": [
@@ -22331,97 +23168,6 @@
    "championship": false
   },
   {
-   "season": "S26",
-   "slot": "7:15 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "8:40 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "10:05 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "11:30 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "8:40 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "10:05 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": false
-  },
-  {
-   "season": "S26",
-   "slot": "8:40 PM",
-   "home": null,
-   "away": null,
-   "home_score": null,
-   "away_score": null,
-   "home_shots": null,
-   "away_shots": null,
-   "winner": null,
-   "playoff": true,
-   "championship": true
-  },
-  {
    "season": "F26",
    "date": "2026-12-11",
    "time": null,
@@ -22465,6 +23211,678 @@
    "winner": "Away",
    "playoff": true,
    "championship": false
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-08",
+   "time": "19:20",
+   "home": "NOR",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101379"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-08",
+   "time": "22:10",
+   "home": "BDB",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101381"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-08",
+   "time": "23:35",
+   "home": "DKM",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101382"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-15",
+   "time": "19:20",
+   "home": "CHF",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101383"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-15",
+   "time": "20:45",
+   "home": "NOR",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101384"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-15",
+   "time": "22:10",
+   "home": "FIC",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101386"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-22",
+   "time": "20:45",
+   "home": "DKM",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101393"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-22",
+   "time": "22:10",
+   "home": "CHF",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101394"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-22",
+   "time": "23:35",
+   "home": "HMR",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101397"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-29",
+   "time": "19:20",
+   "home": "BDB",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101398"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-29",
+   "time": "22:10",
+   "home": "NOR",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101402"
+  },
+  {
+   "season": "W27",
+   "date": "2027-01-29",
+   "time": "23:35",
+   "home": "AMW",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101404"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-05",
+   "time": "19:20",
+   "home": "CHF",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101406"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-05",
+   "time": "22:10",
+   "home": "HMR",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101409"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-05",
+   "time": "23:35",
+   "home": "BDB",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101411"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-12",
+   "time": "19:20",
+   "home": "AMW",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101412"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-12",
+   "time": "20:45",
+   "home": "DKM",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101415"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-12",
+   "time": "23:35",
+   "home": "CHF",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101418"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-19",
+   "time": "19:20",
+   "home": "FIC",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101420"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-19",
+   "time": "20:45",
+   "home": "NOR",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101422"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-19",
+   "time": "23:35",
+   "home": "BDB",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101426"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-26",
+   "time": "20:45",
+   "home": "AMW",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101429"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-26",
+   "time": "22:10",
+   "home": "FIC",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101430"
+  },
+  {
+   "season": "W27",
+   "date": "2027-02-26",
+   "time": "23:35",
+   "home": "CHF",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101432"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-05",
+   "time": "19:20",
+   "home": "HMR",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101433"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-05",
+   "time": "20:45",
+   "home": "DKM",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101435"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-05",
+   "time": "23:35",
+   "home": "AMW",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101437"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-12",
+   "time": "19:20",
+   "home": "NOR",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101438"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-12",
+   "time": "22:10",
+   "home": "BDB",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101441"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-12",
+   "time": "23:35",
+   "home": "FIC",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101443"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-19",
+   "time": "19:20",
+   "home": "FIC",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101444"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-19",
+   "time": "20:45",
+   "home": "HMR",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101445"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-19",
+   "time": "22:10",
+   "home": "DKM",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101447"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-26",
+   "time": "19:20",
+   "home": "NOR",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101450"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-26",
+   "time": "20:45",
+   "home": "AMW",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101453"
+  },
+  {
+   "season": "W27",
+   "date": "2027-03-26",
+   "time": "23:35",
+   "home": "DKM",
+   "away": "HMR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101456"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-02",
+   "time": "19:20",
+   "home": "BDB",
+   "away": "DKM",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101458"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-02",
+   "time": "20:45",
+   "home": "FIC",
+   "away": "CHF",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101460"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-02",
+   "time": "22:10",
+   "home": "HMR",
+   "away": "AMW",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101462"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-09",
+   "time": "20:45",
+   "home": "HMR",
+   "away": "BDB",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101468"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-09",
+   "time": "22:10",
+   "home": "CHF",
+   "away": "NOR",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101470"
+  },
+  {
+   "season": "W27",
+   "date": "2027-04-09",
+   "time": "23:35",
+   "home": "AMW",
+   "away": "FIC",
+   "home_score": null,
+   "away_score": null,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": null,
+   "playoff": false,
+   "championship": false,
+   "source_id": "46101472"
   }
  ],
  "legacy": {

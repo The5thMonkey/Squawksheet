@@ -374,6 +374,18 @@ export function careers(ix, { includeExcluded = false, seasonFilter = null } = {
 }
 
 export function latestSeason(ix) { return ix.seasons[ix.seasons.length - 1]; }
+// The home page's season (owner): a new season waits until the previous season's playoffs are over (its Stanley Keg winner
+// is entered, or its championship game has a final score), unless the new season already has a finished game.
+export function playoffsOver(ix, s) {
+  if ((ix.data.awards || []).some(a => a.season === s.id && a.stanley_keg)) return true;
+  return (ix.data.league_games || []).some(g => g.season === s.id && g.championship && lgFinal(g))
+    || (ix.gamesBySeason[s.id] || []).some(g => g.championship && final(g));
+}
+export function homeSeason(ix) {
+  const n = ix.seasons.length, cur = ix.seasons[n - 1], prev = ix.seasons[n - 2];
+  if (!prev || (ix.gamesBySeason[cur.id] || []).some(final) || playoffsOver(ix, prev)) return cur;
+  return prev;
+}
 export function isActive(ix, pid) { const s = latestSeason(ix); return (s.roster || []).some(e => e.player === pid); }
 
 // ---------- validation (used by entry page + GitHub check) ----------
