@@ -8,8 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 80   # history for the revert check
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: node tools/validate.mjs
       - run: node tools/stamp.mjs --check
+      # Fails when an upload puts back older values (e.g. a file made from an old copy). See tools/revert-check.mjs.
+      - name: Check the upload didn't undo newer changes
+        if: github.event_name == 'push'
+        run: node tools/revert-check.mjs

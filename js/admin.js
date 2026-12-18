@@ -1,9 +1,10 @@
-import * as C from './core.js?v=3579098bf7';
-import * as LU from './lineup.js?v=3579098bf7';
+import * as C from './core.js?v=1b8261313d';
+import * as LU from './lineup.js?v=1b8261313d';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
-const DRAFT_KEY = 'squawks-draft-v1';
+const DRAFT_KEY = 'squawks-draft-v1';     // old format: a full copy of the data (resuming it could undo newer changes)
+const DRAFT2_KEY = 'squawks-draft-v2';    // { base, data }: the published data the edits started from, and the edited data
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -25,7 +26,34 @@ function newPerson(name) {
   return id;
 }
 function reindex() { IX = C.index(DATA); saveDraft(); updateStatus(); }
-function saveDraft() { try { const s = JSON.stringify(DATA); if (s !== ORIGINAL) localStorage.setItem(DRAFT_KEY, s); else localStorage.removeItem(DRAFT_KEY); } catch { } }
+function saveDraft() { try { const s = JSON.stringify(DATA); if (s !== ORIGINAL) localStorage.setItem(DRAFT2_KEY, JSON.stringify({ base: ORIGINAL, data: s })); else localStorage.removeItem(DRAFT2_KEY); localStorage.removeItem(DRAFT_KEY); } catch { } }
+
+// Three-way merge for resuming a draft: only the edits made in this browser (base -> mine) are applied on top of the latest
+// published data, so changes published since (by anyone) are kept. Arrays of records are matched by id (games, players,
+// seasons...) or, for league rows, by season/teams/date/slot; other arrays and values are compared whole. Where the same
+// value was changed both here and in the published data, the edit made here wins and is listed.
+const J = v => JSON.stringify(v);
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const keyed = a => Array.isArray(a) && a.length > 0 && a.every(isObj);
+function recKeys(arr) { const seen = {}; return (arr || []).map(x => { const k = x.id != null ? 'id:' + x.id : [x.season, x.home, x.away, x.date || '', x.slot || '', x.time || '', x.playoff ? 1 : 0, x.player || '', x.team || ''].join('|'); seen[k] = (seen[k] || 0) + 1; return k + '#' + seen[k]; }); }
+function merge3(base, mine, latest, path, conflicts) {
+  if (J(base) === J(mine)) return latest;
+  if (J(base) === J(latest) || J(mine) === J(latest)) return mine;
+  if (isObj(base) && isObj(mine) && isObj(latest)) {
+    const out = { ...latest };
+    for (const k of new Set([...Object.keys(base), ...Object.keys(mine)])) { const v = merge3(base[k], mine[k], latest[k], `${path}.${k}`, conflicts); if (v === undefined) delete out[k]; else out[k] = v; }
+    return out;
+  }
+  if ((keyed(base) || keyed(mine) || keyed(latest)) && [base, mine, latest].every(a => a === undefined || Array.isArray(a))) {
+    const map = a => { const ks = recKeys(a), m = new Map(); (a || []).forEach((x, i) => m.set(ks[i], x)); return m; };
+    const B = map(base), M = map(mine), L = map(latest), out = [];
+    for (const [k, l] of L) { const v = merge3(B.get(k), M.get(k), l, `${path}[${k}]`, conflicts); if (v !== undefined) out.push(v); }
+    for (const [k, m] of M) if (!L.has(k) && !B.has(k)) out.push(m);   // added in this browser
+    return out;
+  }
+  conflicts.push(path); return mine;
+}
+function mergeDraft(baseStr, mineStr, latest) { const conflicts = []; const data = merge3(JSON.parse(baseStr), JSON.parse(mineStr), latest, 'data', conflicts); return { data, conflicts }; }
 function dirty() { return JSON.stringify(DATA) !== ORIGINAL; }
 function updateStatus(msg) {
   const st = $('#status');
@@ -41,9 +69,15 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
 // ---------- boot ----------
 fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   ORIGINAL = JSON.stringify(d); DATA = d;
-  let draft = null; try { draft = localStorage.getItem(DRAFT_KEY); } catch { }
-  if (draft && draft !== ORIGINAL) {
-    if (confirm('There are unpublished changes saved in this browser from an earlier session. Resume them?\n\nOK = resume, Cancel = discard them and start from the published data.')) DATA = JSON.parse(draft);
+  let d2 = null, d1 = null; try { d2 = JSON.parse(localStorage.getItem(DRAFT2_KEY) || 'null'); d1 = localStorage.getItem(DRAFT_KEY); } catch { }
+  if (d2 && d2.data !== ORIGINAL) {
+    const { data, conflicts } = mergeDraft(d2.base, d2.data, JSON.parse(ORIGINAL));
+    if (J(data) === ORIGINAL) { try { localStorage.removeItem(DRAFT2_KEY); } catch { } }   // everything in it is already published
+    else if (confirm(`There are unpublished changes saved in this browser from an earlier session. Resume them?\n\nOnly the edits you made will be applied on top of the latest published data; anything published since stays.${conflicts.length ? `\n\n${conflicts.length} value(s) were also changed in the published data; your edit will be used for: ${conflicts.slice(0, 8).join(', ')}${conflicts.length > 8 ? ', …' : ''}` : ''}\n\nOK = resume, Cancel = discard them and start from the published data.`)) DATA = data;
+    else try { localStorage.removeItem(DRAFT2_KEY); } catch { }
+  } else if (d1 && d1 !== ORIGINAL) {
+    // a draft from before this change: it's a full copy, so resuming it replaces the published data as it was then
+    if (confirm('There are unpublished changes saved in this browser by an older version of this page. Resuming them replaces the published data with that saved copy, which will undo anything published since it was saved.\n\nOK = resume anyway, Cancel = discard them and start from the published data (recommended).')) DATA = JSON.parse(d1);
     else try { localStorage.removeItem(DRAFT_KEY); } catch { }
   }
   reindex(); render();
@@ -855,7 +889,7 @@ document.addEventListener('click', e => {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
   if (e.target.id === 'x-discard' && confirm('Throw away every change in this browser and reload the published data?')) {
-    DATA = JSON.parse(ORIGINAL); try { localStorage.removeItem(DRAFT_KEY); } catch { } G = { season: null, id: null, f: null, msgs: null }; reindex(); render();
+    DATA = JSON.parse(ORIGINAL); try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(DRAFT2_KEY); } catch { } G = { season: null, id: null, f: null, msgs: null }; reindex(); render();
   }
 });
 document.addEventListener('change', e => {
