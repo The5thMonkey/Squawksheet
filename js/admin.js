@@ -1,5 +1,5 @@
-import * as C from './core.js?v=1b8261313d';
-import * as LU from './lineup.js?v=1b8261313d';
+import * as C from './core.js?v=21c33fac30';
+import * as LU from './lineup.js?v=21c33fac30';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -222,8 +222,8 @@ function gameTab() {
   <button class="btn" id="g-addgoal">+ Goal</button>
   ${f.assists_unpaired?.length ? `<p class="small" style="margin-top:.6rem"><b>Unpaired assists (old sheet):</b> ${f.assists_unpaired.map(pname).map(esc).join(', ')}<br>${info("These came from the old grid, which didn't tie assists to goals. Leave them, or clear them once you've entered assists on each goal above.")} <a href="#" id="g-clearun">clear</a></p>` : ''}
   <h3 style="margin-top:1rem">Three stars</h3>
-  <div class="row">${[0, 1, 2].map(i => `<label>${['1st ⭐', '2nd ⭐⭐', '3rd ⭐⭐⭐'][i]}<input data-star="${i}" list="star-names" autocomplete="off" placeholder="Type a name" value="${f.stars[i] ? esc(pname(f.stars[i])) : ''}"></label>`).join('')}
-    ${info('Anyone can be a star. Type a name: if it matches a player, past or present (or a nickname), the Squawk Cup points go to them. A name that matches nobody adds a new person to the stats, like Jill Miller; typing that name again later is the same person.')}</div>
+  <div class="row">${[0, 1, 2].map(i => `<label>${['1st ⭐', '2nd ⭐⭐', '3rd ⭐⭐⭐'][i]}<input data-star="${i}" list="star-names" autocomplete="off" placeholder="Type a name" value="${esc(C.starSlot(f.stars[i]).map(pname).join(' & '))}"></label>`).join('')}
+    ${info('Anyone can be a star, in the lineup or not. Type a name: if it matches a player, past or present (or a nickname), the Squawk Cup points go to them. A name that matches nobody adds a new person to the stats (no games played, just the points); typing that name again later is the same person. To split a star, type both names with &amp; between them (e.g. Randy Margolis &amp; Eric Hickey): each gets the full points for that star.')}</div>
   <datalist id="star-names">${[...new Set([...f.roster, ...DATA.players.map(p => p.id)])].map(p => `<option value="${esc(pname(p))}">`).join('')}</datalist>
   ${f.ot === 'SO' ? shootoutForm(f, popts) : ''}
   <h3 style="margin-top:1rem">Penalties</h3>
@@ -275,7 +275,7 @@ function gameFromForm() {
   if (!f._manualResult) f.result = autoResult(f);
   f.ot = f.ot || null;
   f.goals = f.goals.map(x => ({ scorer: x.scorer || null, a1: x.a1 || null, a2: x.a2 || null, video: x.video?.trim() || null, verified: !!x.video?.trim() }));
-  f.stars = f.stars.map(x => x || null);
+  f.stars = f.stars.map(x => { const ids = C.starSlot(x); return ids.length > 1 ? ids : ids[0] || null; });
   if (f.lineup) {
     const lu = { f: f.lineup.f.filter(l => l.some(Boolean)), d: f.lineup.d.filter(l => l.some(Boolean)), g: f.lineup.g.filter(Boolean) };
     if (C.lineupPlayers(lu).length) { f.lineup = lu; f.roster = [...new Set(C.lineupPlayers(lu))]; }
@@ -320,13 +320,19 @@ document.addEventListener('change', e => {
   }
   if (t.dataset.roster) { const p = t.dataset.roster; f.roster = t.checked ? [...f.roster, p] : f.roster.filter(x => x !== p); return render(); }
   if (t.dataset.goal !== undefined && t.tagName === 'SELECT') { f.goals[+t.dataset.goal][t.dataset.k] = t.value || null; return; }
-  if (t.dataset.star !== undefined) {   // a typed name: an existing person, or (after asking) a new one
-    const i = +t.dataset.star, name = t.value.trim().replace(/\s+/g, ' ');
-    if (!name) { f.stars[i] = null; return; }
-    const id = findPerson(name);
-    if (id) { f.stars[i] = id; t.value = pname(id); return; }
-    if (!confirm(`Nobody named "${name}" is in the stats yet. Add ${name} as a new person?`)) { t.value = f.stars[i] ? pname(f.stars[i]) : ''; return; }
-    f.stars[i] = newPerson(name); reindex(); return render();
+  if (t.dataset.star !== undefined) {   // typed names: existing people, or (after asking) new ones; "A & B" splits the star
+    const i = +t.dataset.star, names = t.value.split(/\s*[&+,]\s*|\s+and\s+/i).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean);
+    const ids = []; let added = false;
+    for (const name of names) {
+      const id = findPerson(name);
+      if (id) { ids.push(id); continue; }
+      if (!confirm(`Nobody named "${name}" is in the stats yet. Add ${name} as a new person?`)) { t.value = C.starSlot(f.stars[i]).map(pname).join(' & '); return; }
+      ids.push(newPerson(name)); added = true;
+    }
+    const uniq = [...new Set(ids)];
+    f.stars[i] = uniq.length > 1 ? uniq : uniq[0] || null;
+    if (added) { reindex(); return render(); }
+    t.value = uniq.map(pname).join(' & '); return;
   }
   if (t.dataset.so) { const so = f.shootout ||= { goals: [], misses: [], goalie: f.goalie || null, saves: null, ga: null }; so[t.dataset.so] = t.dataset.so === 'goalie' ? (t.value || null) : (t.value === '' ? null : +t.value); return; }
   if (t.dataset.sog !== undefined) { f.shootout.goals[+t.dataset.sog] = t.value || null; return; }

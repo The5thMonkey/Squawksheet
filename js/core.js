@@ -44,7 +44,7 @@ export function skaterSeasonLine(ix, season, pid) {
   const sp = starPoints(ix.data, s.id);
   for (const g of gs) {
     // Squawk Cup points go to whoever got the star, in the lineup or not (the goalie of record's go on the goalie line)
-    if (g.goalie !== pid) g.stars.forEach((st, i) => { if (st === pid) line.cup += sp[i] || 0; });
+    if (g.goalie !== pid) g.stars.forEach((st, i) => { if (starSlot(st).includes(pid)) line.cup += sp[i] || 0; });
     if (!g.roster.includes(pid) || g.goalie === pid || isBackupGoalie(g, pid)) continue;
     line.gp++;
     const goals = g.goals.filter(x => x.scorer === pid);
@@ -95,7 +95,7 @@ export function goalieSeasonLine(ix, season, pid) {
   const est = avgTeamShots(ix.data);
   const sp = starPoints(ix.data, s.id);
   for (const g of gs) {
-    g.stars.forEach((st, i) => { if (st === pid && g.goalie === pid) line.cup += sp[i] || 0; });
+    g.stars.forEach((st, i) => { if (starSlot(st).includes(pid) && g.goalie === pid) line.cup += sp[i] || 0; });
     if (g.goalie !== pid) continue;
     line.gp++;
     const r = g.result; if (r === 'W') line.w++; else if (r === 'L') line.l++; else if (r === 'T') line.t++; else if (r === 'OTL') line.otl++;
@@ -337,11 +337,17 @@ export function nextSeasonId(id) {
   return t === 'W' ? 'S' + y : t === 'S' ? 'F' + y : 'W' + (y + 1);
 }
 
+// ---------- three stars ----------
+// g.stars has three slots (1st, 2nd, 3rd). A slot is one person's id, or a list of ids when a star is split; everyone
+// in a split slot gets that slot's full Squawk Cup points.
+export const starSlot = s => Array.isArray(s) ? s.filter(Boolean) : s ? [s] : [];
+export const starPeople = g => (g.stars || []).flatMap(starSlot);
+export const starRank = (g, pid) => (g.stars || []).findIndex(s => starSlot(s).includes(pid));
 // ---------- careers ----------
 // Everyone with a line in a season: the season roster, every game lineup, and every three-stars pick (stars can go
 // to anyone, including people who don't play, like Jill Miller).
 export const seasonPeople = (ix, s) => new Set([...(s.roster || []).map(e => e.player),
-  ...(ix.gamesBySeason[s.id] || []).flatMap(g => [...(g.roster || []), ...(g.stars || []).filter(Boolean)])]);
+  ...(ix.gamesBySeason[s.id] || []).flatMap(g => [...(g.roster || []), ...starPeople(g)])]);
 export function careers(ix, { includeExcluded = false, seasonFilter = null } = {}) {
   const sk = {}, gk = {};
   for (const s of ix.seasons) {
@@ -433,7 +439,7 @@ export function validate(data) {
       for (const k of ['saves', 'ga']) if (so[k] != null && (!Number.isInteger(so[k]) || so[k] < 0)) errs.push(`${w}: shootout ${k} must be a whole number`);
     }
     for (const a of g.assists_unpaired || []) if (!P.has(a)) errs.push(`${w}: assist "${a}" is not a known player`);
-    for (const st of g.stars || []) if (st && !P.has(st)) warns.push(`${w}: star "${st}" is not a known player`);
+    for (const st of starPeople(g)) if (!P.has(st)) warns.push(`${w}: star "${st}" is not a known player`);
     for (const p of g.penalties || []) if (!P.has(p.player)) errs.push(`${w}: penalty for unknown player "${p.player}"`);
   }
   for (const [code, name] of Object.entries(data.teams || {})) {

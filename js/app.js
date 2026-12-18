@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=1b8261313d';
-import * as SP from './spotlight.js?v=1b8261313d';
-import * as C from './core.js?v=1b8261313d';
+import * as TR from './trophies.js?v=21c33fac30';
+import * as SP from './spotlight.js?v=21c33fac30';
+import * as C from './core.js?v=21c33fac30';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -80,6 +80,7 @@ function seasonSummary(s) {
   const top = (k) => { const m = Math.max(...lines.map(l => l[k] ?? 0)); return m > 0 ? { v: m, who: lines.filter(l => l[k] === m).map(l => l.pid) } : null; };
   return { s, rec, all, gf, ga, pl: top('pts'), cup: s.tracking === 'game-log' ? top('cup') : null };
 }
+const starNames = (slot, sep = ' & ') => C.starSlot(slot).map(p => esc(pname(p))).join(sep);   // a split star lists everyone in it
 const whoList = t => t ? t.who.map(plink).join(' / ') + ` <span class="muted">(${t.v})</span>` : '<span class="muted">–</span>';
 
 // ---------- the WinterSquawks banner (home, Seasons, Players, Opponents) ----------
@@ -125,7 +126,7 @@ function pageHome() {
       <dt><span class="hovertip" tabindex="0">Next game ⓘ<span class="tip wide">${milestoneHtml()}</span></span></dt><dd>${next ? `${C.fmt.date(next.date)} ${C.fmt.time(next.time)} vs ${tchip(next.opponent)}` : '–'}</dd>
       <dt>Points leader</dt><dd>${whoList(cs.pl)}</dd><dt>Squawk 🏆 leader</dt><dd>${whoList(cs.cup)}</dd></div>
       <h3 style="margin-top:1rem">Recent games ${info('The last 10 games with a game log, newest first. Can include games from earlier seasons.')}</h3>
-      <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${g.stars[0] ? '⭐ ' + esc(pname(g.stars[0])) : ''}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tw"><table><tbody>${recent.map(g => `<tr><td class="l">${glink(g, C.fmt.date(g.date))}</td><td class="l">${tchip(g.opponent)}</td><td>${resPill(g)}</td><td>${score(g)}</td><td class="l small">${C.starSlot(g.stars[0]).length ? '⭐ ' + starNames(g.stars[0]) : ''}</td></tr>`).join('')}</tbody></table></div>
       <p><a href="#/season/${cur.id}">Full season page →</a></p>
       <div class="home-st"><h3 style="margin-top:1rem">Division standings ${info(`${esc(cur.name)}. The record (W, L, T, OTL, PTS) is regular season only; GF, GA, DIFF, SH% and SO include the playoffs. 2 points for a win, 1 for a tie or an overtime/shootout loss.`)}</h3>
         ${standingsExt(cur, 'home-st')}</div></div>
@@ -501,7 +502,7 @@ function pageSeason(id) {
     { k: 'res', h: 'Result', f: g => resPill(g) }, { k: 'score', h: 'Score', f: g => glink(g, score(g)) },
     { k: 'sh', h: 'Shots', f: g => g.shots_for != null ? `${g.shots_for}–${g.shots_against}` : '' },
     { k: 'gs', h: 'Goals', l: 1, f: g => g.goals.map(x => `${esc(initials(x.scorer, g.season))}${x.video ? '<span class="vid">▶</span>' : ''}`).join(' ') },
-    { k: 'st', h: '⭐ Stars', l: 1, f: g => g.stars.filter(Boolean).map(p => esc(pname(p).split(' ').pop())).join(', ') },
+    { k: 'st', h: '⭐ Stars', l: 1, f: g => g.stars.map(s => C.starSlot(s).map(p => esc(pname(p).split(' ').pop())).join(' & ')).filter(Boolean).join(', ') },
   ];
   const st = C.seasonStandings(IX.data, s), live = !!s.standings_from_games;
   // Seasons with a sheet snapshot: the sheet's GP, GF and GA already count the playoffs (checked against the game log for the
@@ -575,7 +576,7 @@ function newspaper(g, s, tale) {
     : g.result === 'T' ? `SQUAWKS, ${opp} SKATE TO ${sc} TIE`
     : `SQUAWKS FALL TO ${opp} ${sc}${extra}`;
   const kicker = champ ? 'Championship Final' : po ? 'Playoffs' : 'Regular Season';
-  const stars = g.stars[0] ? `${esc(pname(g.stars[0]))} named first star${g.stars[1] ? `; ${esc(pname(g.stars[1]))} and ${g.stars[2] ? esc(pname(g.stars[2])) : '–'} round out the three` : ''}` : '';
+  const stars = C.starSlot(g.stars[0]).length ? `${starNames(g.stars[0], ' and ')} named first star${C.starSlot(g.stars[0]).length > 1 ? 's' : ''}${C.starSlot(g.stars[1]).length ? `; ${starNames(g.stars[1], ' and ')} and ${C.starSlot(g.stars[2]).length ? starNames(g.stars[2], ' and ') : '–'} round out the three` : ''}` : '';
   const deck = title ? `Beat ${esc(tname(g.opponent))} ${sc}${extra.toLowerCase()} in the final${stars ? ' · ' + stars : ''}` : stars;
   const d = g.date ? new Date(g.date + 'T12:00:00') : null;
   const dateline = d ? d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '';
@@ -635,7 +636,7 @@ function pageGame(id) {
     <div class="card"><h3>Goals</h3>${goals ? `<ul class="goal-list">${goals}</ul>` : '<p class="muted">No goals logged.</p>'}
       ${g.assists_unpaired?.length ? `<h3 style="margin-top:1rem">Assists ${info("The old sheet didn't record which goal each assist went with.")}</h3><p>${g.assists_unpaired.map(plink).join(', ')}</p>` : ''}
       ${!paired && !g.assists_unpaired?.length && g.goals.length ? '<p class="muted small">No assists recorded.</p>' : ''}</div>
-    <div class="card"><h3>Three stars</h3>${g.stars.some(Boolean) ? g.stars.map((p, k) => p ? `<div>⭐ ${stars[k]}: ${plink(p)}</div>` : '').join('') : '<p class="muted">–</p>'}
+    <div class="card"><h3>Three stars</h3>${C.starPeople(g).length ? g.stars.map((p, k) => C.starSlot(p).length ? `<div>⭐ ${stars[k]}: ${C.starSlot(p).map(plink).join(' & ')}${C.starSlot(p).length > 1 ? ' <span class="muted small">(shared)</span>' : ''}</div>` : '').join('') : '<p class="muted">–</p>'}
       ${shootoutBlock(g)}
       ${g.lineup ? '' : `<h3 style="margin-top:1rem">Lineup</h3><p>${g.goalie ? `🥅 ${plink(g.goalie)} · ` : ''}${g.roster.filter(p => p !== g.goalie).map(plink).join(', ') || '<span class="muted">not recorded</span>'}</p>`}
       ${g.penalties?.length ? `<h3>Penalties</h3><p>${g.penalties.map(p => `${plink(p.player)} (${p.count}, ${p.pim} min)`).join(', ')}</p>` : ''}
@@ -729,7 +730,7 @@ function pagePlayer(pid) {
   for (const s of IX.seasons) for (const g of (IX.gamesBySeason[s.id] || []).filter(C.final)) {
     if (!g.roster.includes(pid) || C.isBackupGoalie(g, pid)) continue;
     const gl = g.goals.filter(x => x.scorer === pid); const a = C.gameAssists(g).filter(x => x === pid).length;
-    const star = g.stars.indexOf(pid);
+    const star = C.starRank(g, pid);
     log.push({ g, G: gl.length, A: a, vids: g.goals.map((x, k) => ({ x, k })).filter(o => o.x.scorer === pid && o.x.video), star, goalie: g.goalie === pid });
   }
   return `<section class="hero has-photo"><img class="pphoto" id="pphoto" src="${esc(defaultPhoto(p))}" alt="${esc(p.name)}"><div style="flex:1"><h1>${esc(p.name)}</h1><div class="sub">${p.number ? '#' + esc(p.number) + ' · ' : ''}${esc(p.position || (p.goalie ? 'G' : ''))}${p.nicknames?.length ? ' · "' + p.nicknames.map(esc).join('", "') + '"' : ''} · ${C.isActive(IX, pid) ? 'Active' : 'Alumni'}${p.sub ? ' · Sub goalie' : ''}</div></div>
@@ -940,7 +941,7 @@ function champPapers() {
       let streak = 1; while (prev[streak - 1]?.result === 'W') streak++;
       let lostTo = 0; while (streak === 1 && prev[lostTo] && prev[lostTo].result !== 'W' && prev[lostTo].opponent === g.opponent) lostTo++;
       return { id: g.id, season: IX.seasonById[g.season]?.name || g.season, date: g.date, opp: tname(g.opponent), oppCode: g.opponent, gf: g.gf, ga: g.ga, ot: g.ot || '',
-        photo: g.photo?.src || null, star: g.stars?.[0] ? pname(g.stars[0]) : null, streak, lostTo, first: n === 0 };
+        photo: g.photo?.src || null, star: C.starSlot(g.stars?.[0]).length ? C.starSlot(g.stars[0]).map(pname).join(' & ') : null, streak, lostTo, first: n === 0 };
     });
 }
 function trophyData() {
@@ -1013,7 +1014,7 @@ function pageTeam(code) {
       if (p === g.goalie) { const x = gk[p] ||= { pid: p, gp: 0, w: 0, l: 0, t: 0, otl: 0, ga: 0, so: 0 }; x.gp++; x[{ W: 'w', L: 'l', T: 't', OTL: 'otl' }[g.result]]++; const ga = C.goalieGA(g); x.ga += ga; if (ga === 0 && !C.shootoutLoss(g)) x.so++; continue; }
       if (C.isBackupGoalie(g, p)) continue;
       const x = sk[p] ||= { pid: p, gp: 0, g: 0, a: 0, stars: 0 }; x.gp++;
-      x.g += g.goals.filter(y => y.scorer === p).length; x.a += as.filter(y => y === p).length; if (g.stars.includes(p)) x.stars++;
+      x.g += g.goals.filter(y => y.scorer === p).length; x.a += as.filter(y => y === p).length; if (C.starPeople(g).includes(p)) x.stars++;
     }
   }
   Object.values(sk).forEach(x => { x.pts = x.g + x.a; });

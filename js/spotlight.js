@@ -106,7 +106,7 @@ export function boards(ix, C) {
   // { g: gameId } (date, linked), { t: teamCode }, { r: gameId } (result and score), { s: seasonId }.
   const CELL = {
     G: (x, p) => x.goals[p] || 0, A: (x, p) => x.ast[p] || 0, PTS: (x, p) => (x.goals[p] || 0) + (x.ast[p] || 0),
-    PIM: (x, p) => x.pim[p] || 0, Star: (x, p) => ['1st', '2nd', '3rd'][x.g.stars.indexOf(p)] || '',
+    PIM: (x, p) => x.pim[p] || 0, Star: (x, p) => ['1st', '2nd', '3rd'][C.starRank(x.g, p)] || '',
     GA: x => x.gaG, SA: x => x.g.shots_against ?? '–', Saves: x => x.saves ?? '–',
     Pos: (x, p) => x.g.goalie === p ? 'Goalie' : 'Skater',
   };
@@ -127,7 +127,7 @@ export function boards(ix, C) {
   const SKD = {
     g: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) > 0], a: [ALLG, ['A'], (x, p) => (x.ast[p] || 0) > 0], pts: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
     gwg: [ALLG, ['GWG', 'G'], (x, p) => x.gwg === p], mpg: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) >= 2], mgg: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 2],
-    hat: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 3], stars: [ALLG, ['Star'], (x, p) => x.g.stars.includes(p)], first: [ALLG, ['1st star'], (x, p) => x.g.stars[0] === p],
+    hat: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 3], stars: [ALLG, ['Star'], (x, p) => C.starPeople(x.g).includes(p)], first: [ALLG, ['1st star'], (x, p) => C.starRank(x.g, p) === 0],
     pim: [ALLG, ['PIM'], (x, p) => (x.pim[p] || 0) > 0], gp: [ALLG, ['G', 'A', 'PTS']],
     // rates: every game counts toward the number, but only games where the player recorded something get a line
     gpg: [() => true, ['G'], (x, p) => (x.goals[p] || 0) > 0], ppg: [() => true, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
@@ -135,7 +135,7 @@ export function boards(ix, C) {
   };
   CELL.W = x => x.g.result === 'W' ? 'W' : '';
   CELL.GWG = (x, p) => x.gwg === p ? 'GWG' : '';
-  CELL['1st star'] = (x, p) => x.g.stars[0] === p ? '1st' : '';
+  CELL['1st star'] = (x, p) => C.starRank(x.g, p) === 0 ? '1st' : '';
   const GLD = { gw: [ALLG, x => x.g.result === 'W'], gso: [ALLG, x => x.gaG === 0 && !C.shootoutLoss(x.g)], sv: [ALLG, x => x.saves > 0], low: [ALLG, x => x.gaG <= 1],
     gaa: [() => true, x => x.gaG > 0], svp: [x => x.saves != null, x => x.saves > 0] };
   // filters over logged games
@@ -169,7 +169,7 @@ export function boards(ix, C) {
       for (const p of x.sk) { const r = sk(p); const gg = x.goals[p] || 0, aa = x.ast[p] || 0;
         r.list.push(x); r.gp++; r.g += gg; r.a += aa; r.a1 += x.a1[p] || 0; r.unast += x.un[p] || 0; r.pim += x.pim[p] || 0;
         if (x.gwg === p) r.gwg++; if (gg + aa >= 2) r.mpg++; if (gg >= 2) r.mgg++; if (gg >= 3) r.hat++; if (g.result === 'W') r.w++;
-        g.stars.forEach((st, i) => { if (st === p) { r.stars++; if (i === 0) r.first++; } }); }
+        g.stars.forEach((st, i) => { if (C.starSlot(st).includes(p)) { r.stars++; if (i === 0) r.first++; } }); }
       if (g.goalie) { const r = gl(g.goalie); r.list.push(x); r.gp++; if (g.result === 'W') r.w++; r.ga += x.gaG;
         if (x.gaG === 0 && !C.shootoutLoss(g)) r.so++; if (x.gaG <= 1) r.low++;
         if (x.saves != null) { r.sv += x.saves; r.svGames++; r.gaS += x.gaG; } }
@@ -206,7 +206,7 @@ export function boards(ix, C) {
   push('sg', ALL, streak((x, p) => (x.goals[p] || 0) > 0, x => x.sk, ['G']));
   push('sp', ALL, streak((x, p) => (x.goals[p] || 0) + (x.ast[p] || 0) > 0, x => x.sk, ['G', 'A', 'PTS']));
   push('sa', ALL, streak((x, p) => (x.ast[p] || 0) > 0, x => x.sk, ['A']));
-  push('sstar', ALL, streak((x, p) => x.g.stars.includes(p), allPlayed, ['Star']));
+  push('sstar', ALL, streak((x, p) => C.starPeople(x.g).includes(p), allPlayed, ['Star']));
   push('gws', ALL, streak((x, p) => x.g.result === 'W', x => x.g.goalie ? [x.g.goalie] : [], ['GA', 'Saves']));
   push('wall', ALL, streak((x, p) => x.gaG <= 2, x => x.g.goalie ? [x.g.goalie] : [], ['GA', 'SA', 'Saves']));
   // Points per game in a set of games minus career points per game (every season, before the game log too); at least 5 games.
