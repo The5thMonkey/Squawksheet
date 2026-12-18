@@ -10092,7 +10092,8 @@
     "eric-hickey",
     "evan-miller",
     "robert-otero",
-    "sean-henderson"
+    "sean-henderson",
+    "evan-baechler"
    ],
    "goalie": "ben-volinski",
    "goals": [
@@ -10129,16 +10130,16 @@
     },
     {
      "scorer": "jeff-stackhouse",
-     "a1": null,
-     "a2": null,
+     "a1": "ross-taylor",
+     "a2": "evan-baechler",
      "video": "https://youtu.be/UJZZAilFYb4",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
     "evan-miller",
-    "evan-miller",
-    "ross-taylor"
+    "evan-miller"
    ],
    "stars": [
     "gabe-espiritu",
@@ -11173,10 +11174,10 @@
     {
      "scorer": "mark-kinz",
      "a1": "randy-margolis",
-     "a2": null,
+     "a2": "robert-otero",
      "video": "https://youtu.be/TKiZkNa7SgQ",
      "verified": true,
-     "assists_from": "last goal left"
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
@@ -11614,23 +11615,23 @@
     },
     {
      "scorer": "ross-taylor",
-     "a1": null,
-     "a2": null,
+     "a1": "sei-harris",
+     "a2": "gabe-espiritu",
      "video": "https://youtu.be/Gdobu8ygYic",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     },
     {
      "scorer": "eric-hickey",
-     "a1": null,
-     "a2": null,
+     "a1": "randy-margolis",
+     "a2": "chayne-husband",
      "video": "https://youtu.be/Y63XZT9M5sE",
-     "verified": true
+     "verified": true,
+     "assists_from": "video"
     }
    ],
    "assists_unpaired": [
-    "sean-henderson",
-    "gabe-espiritu",
-    "randy-margolis"
+    "sean-henderson"
    ],
    "stars": [
     "mark-kinz",
