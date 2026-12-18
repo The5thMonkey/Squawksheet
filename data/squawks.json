@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -20447,9 +20447,9 @@
    "slot": "8:40 PM",
    "home": "NOR",
    "away": "WSQ",
-   "home_score": 2,
+   "home_score": 9,
    "away_score": 7,
-   "home_shots": 9,
+   "home_shots": 2,
    "away_shots": 34,
    "winner": "Away",
    "playoff": false,
@@ -22513,6 +22513,36 @@
    "away_shots": 15,
    "ot": null,
    "winner": "Home",
+   "playoff": true,
+   "championship": false
+  },
+  {
+   "season": "F26",
+   "date": "2026-12-11",
+   "time": null,
+   "home": "DKM",
+   "away": "AMW",
+   "home_score": 1,
+   "away_score": 5,
+   "home_shots": 25,
+   "away_shots": 38,
+   "ot": null,
+   "winner": "Away",
+   "playoff": true,
+   "championship": false
+  },
+  {
+   "season": "F26",
+   "date": "2026-12-11",
+   "time": null,
+   "home": "HMR",
+   "away": "CHF",
+   "home_score": 1,
+   "away_score": 2,
+   "home_shots": 23,
+   "away_shots": 29,
+   "ot": null,
+   "winner": "Away",
    "playoff": true,
    "championship": false
   }
