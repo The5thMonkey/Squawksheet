@@ -27,9 +27,15 @@ if (revs.length < 3) { console.log('✓ not enough history to compare'); process
 const now = flat(at(revs[0])), prev = flat(at(revs[1]));
 const changed = [...new Set([...now.keys(), ...prev.keys()])].filter(k => now.get(k) !== prev.get(k));
 const older = revs.slice(2).map(r => ({ r, f: flat(at(r) || {}) }));
+// A record whose date, slot or time was filled in or corrected moves to a new key: its old key reads as removed, which
+// isn't a revert. Records of the same list with the same teams and season that appear under a new key count as moved.
+const recOf = k => { const m = k.match(/^(.*?\[)([^\]]*)\]/); return m && !m[2].startsWith('id:') ? m : null; };
+const loose = (list, key) => { const f = key.replace(/#\d+$/, '').split('|'); return list + [f[0], f[1], f[2], f[6], f[7], f[8]].join('|'); };
+const added = new Set(); for (const k of now.keys()) if (!prev.has(k)) { const m = recOf(k); if (m) added.add(loose(m[1], m[2])); }
 const back = [];
 for (const k of changed) {
   const v = now.get(k);
+  if (v === undefined) { const m = recOf(k); if (m && added.has(loose(m[1], m[2]))) continue; }
   const hit = older.find(o => o.f.get(k) === v);
   if (hit) back.push({ k, from: prev.get(k), to: v, was: hit.r.slice(0, 7) });
 }
