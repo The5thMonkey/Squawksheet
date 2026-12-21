@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=a343763d90';
-import * as SP from './spotlight.js?v=a343763d90';
-import * as C from './core.js?v=a343763d90';
+import * as TR from './trophies.js?v=13fd037553';
+import * as SP from './spotlight.js?v=13fd037553';
+import * as C from './core.js?v=13fd037553';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -506,7 +506,7 @@ function pageSeason(id) {
     { k: 'number', h: '#', f: r => r.number ?? '', v: r => +r.number }, { k: 'pos', h: 'Pos', f: r => r.pos ?? '' },
     { k: 'gp', h: 'GP' }, { k: 'g', h: 'G' }, { k: 'a', h: 'A' }, { k: 'pts', h: 'PTS' },
     { k: 'ppg', h: 'P/GP', f: r => C.fmt.n2(ppg(r.pts, r.gp)), v: r => ppg(r.pts, r.gp) },
-    ...(tracked ? [{ k: 'cup', h: 'Squawk 🏆', title: 'Three-stars points' }, { k: 'pim', h: 'PIM' }, { k: 'vg', h: '▶ G', title: 'Goals with a video link' }] : []),
+    ...(tracked ? [{ k: 'cup', h: 'Squawk 🏆', title: 'Squawk Cup points' }, { k: 'pim', h: 'PIM' }, { k: 'vg', h: '▶ G', title: 'Goals with a video link' }] : []),
   ];
   const tot = { name: 'Team', gp: '', g: sk.reduce((a, r) => a + r.g, 0), a: sk.reduce((a, r) => a + r.a, 0) }; tot.pts = tot.g + tot.a;
   const gkCols = [
@@ -521,7 +521,7 @@ function pageSeason(id) {
     { k: 'res', h: 'Result', f: g => resPill(g) }, { k: 'score', h: 'Score', f: g => glink(g, score(g)) },
     { k: 'sh', h: 'Shots', f: g => g.shots_for != null ? `${g.shots_for}–${g.shots_against}` : '' },
     { k: 'gs', h: 'Goals', l: 1, f: g => g.goals.map(x => `${esc(initials(x.scorer, g.season))}${x.video ? '<span class="vid">▶</span>' : ''}`).join(' ') },
-    { k: 'st', h: '⭐ Stars', l: 1, f: g => g.stars.map(s => C.starSlot(s).map(p => esc(pname(p).split(' ').pop())).join(' & ')).filter(Boolean).join(', ') },
+    { k: 'st', h: '⭐ Squawk Cup', l: 1, f: g => g.stars.map(s => C.starSlot(s).map(p => esc(pname(p).split(' ').pop())).join(' & ')).filter(Boolean).join(', ') },
   ];
   const st = C.seasonStandings(IX.data, s), live = !!s.standings_from_games;
   // Seasons with a sheet snapshot: the sheet's GP, GF and GA already count the playoffs (checked against the game log for the
@@ -659,7 +659,7 @@ function pageGame(id) {
     <div class="card"><h3>Goals</h3>${goals ? `<ul class="goal-list">${goals}</ul>` : '<p class="muted">No goals logged.</p>'}
       ${g.assists_unpaired?.length ? `<h3 style="margin-top:1rem">Assists ${info("The old sheet didn't record which goal each assist went with.")}</h3><p>${g.assists_unpaired.map(plink).join(', ')}</p>` : ''}
       ${!paired && !g.assists_unpaired?.length && g.goals.length ? '<p class="muted small">No assists recorded.</p>' : ''}</div>
-    <div class="card"><h3>Three stars</h3>${C.starPeople(g).length ? g.stars.map((p, k) => C.starSlot(p).length ? `<div>⭐ ${stars[k]}: ${C.starSlot(p).map(plink).join(' & ')}${C.starSlot(p).length > 1 ? ' <span class="muted small">(shared)</span>' : ''}</div>` : '').join('') : '<p class="muted">–</p>'}
+    <div class="card"><h3>Squawk Cup</h3>${C.starPeople(g).length ? g.stars.map((p, k) => C.starSlot(p).length ? `<div>⭐ ${stars[k]}: ${C.starSlot(p).map(plink).join(' & ')}${C.starSlot(p).length > 1 ? ' <span class="muted small">(shared)</span>' : ''}</div>` : '').join('') : '<p class="muted">–</p>'}
       ${shootoutBlock(g)}
       ${g.lineup ? '' : `<h3 style="margin-top:1rem">Lineup</h3><p>${g.goalie ? `🥅 ${plink(g.goalie)} · ` : ''}${g.roster.filter(p => p !== g.goalie).map(plink).join(', ') || '<span class="muted">not recorded</span>'}</p>`}
       ${g.penalties?.length ? `<h3>Penalties</h3><p>${g.penalties.map(p => `${plink(p.player)} (${p.count}, ${p.pim} min)`).join(', ')}</p>` : ''}
@@ -981,7 +981,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-trophy]');
   if (!t) return;
   if (t.dataset.trophy === 'ross') TR.openTrophy('ross', awardWinners('art_ross'), 'Art Ross Trophy · points leaders');
-  else if (t.dataset.trophy === 'pucks') TR.openTrophy('pucks', cupWinners(), 'Squawk 🏆 winners · three-stars points');
+  else if (t.dataset.trophy === 'pucks') TR.openTrophy('pucks', cupWinners(), 'Squawk 🏆 winners · Squawk Cup points');
   else if (t.dataset.trophy === 'tv') TR.openTV();
   else TR.openTrophy('rocket', awardWinners('rocket'), '"Rocket" Richard Trophy · goal leaders');
 });
@@ -992,7 +992,7 @@ function pageTrophies() {
   const cupWinners = IX.seasons.filter(s => s.tracking === 'game-log').map(s => ({ s, x: seasonSummary(s) })).filter(r => r.x.cup);
   return `<h1 class="sr-only">Trophy Room</h1>
   ${TR.trophyCase(trophyData())}
-  <h2>Squawk 🏆 (three-stars points) winners</h2>${table('cupw', [{ k: 's', h: 'Season', l: 1, f: r => slink(r.s.id) }, { k: 'w', h: 'Winner', l: 1, f: r => whoList(r.x.cup) }], cupWinners.reverse(), null)}
+  <h2>Squawk 🏆 winners</h2>${table('cupw', [{ k: 's', h: 'Season', l: 1, f: r => slink(r.s.id) }, { k: 'w', h: 'Winner', l: 1, f: r => whoList(r.x.cup) }], cupWinners.reverse(), null)}
   <h2>Division 4 awards</h2>${table('aw', [{ k: 'season', h: 'Season', l: 1 }, { k: 'p', h: "President's", l: 1, f: r => hl(r.presidents) }, { k: 'k', h: 'Stanley Keg', l: 1, f: r => hl(r.stanley_keg) }, { k: 'r', h: 'Runner-up', l: 1, f: r => hl(r.runner_up) },
     { k: 'ar', h: 'Art Ross (pts)', l: 1, f: r => `${esc(r.art_ross?.name || '')} <span class="muted">${r.art_ross?.value ?? ''}</span> ${tchip(r.art_ross?.team, true)}` }, { k: 'rr', h: '"Rocket" Richard (goals)', l: 1, f: r => `${esc(r.rocket?.name || '')} <span class="muted">${r.rocket?.value ?? ''}</span> ${tchip(r.rocket?.team, true)}` }], A, null)}`;
 }
@@ -1005,10 +1005,10 @@ function pageAbout() {
   return `<h1>About the data</h1>
   <div class="grid g2"><div class="card"><h3>Where the numbers come from</h3>
   <dl class="kv"><dt><span class="pill unv">unverified totals</span></dt><dd>W22 – S24: season totals per player, scraped by hand from the old league site (now gone). Matches both old spreadsheets.</dd>
-  <dt><span class="pill ver">game log</span></dt><dd>F24 onward: every game, lineup, goal, assist and three stars. Where the old Squawk Sheet game logs and the Raw Data copy disagreed, the season tab was kept.</dd>
+  <dt><span class="pill ver">game log</span></dt><dd>F24 onward: every game, lineup, goal, assist and Squawk Cup selection. Where the old Squawk Sheet game logs and the Raw Data copy disagreed, the season tab was kept.</dd>
   <dt>▶ video</dt><dd>Goals with a link to their clip. Stats were tracked with LiveBarn video evidence from 9/27/24 to May 2026. The links are kept for reference.</dd>
   <dt>Points</dt><dd>2 per win, 1 per tie or OTL, in every season (the league used 3-point wins in F24).</dd>
-  <dt>Squawk 🏆</dt><dd>Three-stars points: 4 / 2 / 1 (F24 had only a single star, worth 4).</dd>
+  <dt>Squawk 🏆</dt><dd>Squawk Cup points: 4 / 2 / 1 for the 1st, 2nd and 3rd Squawk Cup selections (F24 had only one selection a game, worth 4).</dd>
   <dt>Goalie GA</dt><dd>Empty-net goals don't count against the goalie.</dd></dl>
   ${d.meta.notes?.length ? `<p class="small muted">${d.meta.notes.map(esc).join('<br>')}</p>` : ''}</div>
   <div class="card"><h3>Video coverage</h3><div class="tw"><table><thead><tr><th class="l">Season</th><th>Goals</th><th>▶ linked</th><th>%</th></tr></thead><tbody>${verRows}</tbody></table></div></div></div>
@@ -1060,7 +1060,7 @@ function pageTeam(code) {
   ${leg ? `<h2>All-time ${info("From the old hand-kept head-to-head table, which covers seasons before game-by-game logging began. Kept as it was.")}</h2>
   <div class="grid g3"><div class="stat"><div class="k">Regular season</div><div class="v">${leg.regular.w}-${leg.regular.l}-${leg.regular.t}-${leg.regular.otl}</div><div class="s">${leg.regular.gf}–${leg.regular.ga} goals</div></div>
   <div class="stat"><div class="k">Playoffs</div><div class="v">${leg.playoffs.w == null ? '–' : `${leg.playoffs.w}-${leg.playoffs.l}-${leg.playoffs.otl}`}</div><div class="s">${leg.playoffs.gf == null ? '' : `${leg.playoffs.gf}–${leg.playoffs.ga} goals`}</div></div></div>` : ''}
-  ${Object.keys(sk).length ? `<h2>Skaters vs ${esc(tname(code))} (F24 →)</h2>${table('ts-' + code, [{ k: 'name', h: 'Skater', l: 1, f: r => plink(r.pid), v: r => pname(r.pid) }, { k: 'gp', h: 'GP' }, { k: 'g', h: 'G' }, { k: 'a', h: 'A' }, { k: 'pts', h: 'PTS' }, { k: 'ppg', h: 'P/GP', f: r => C.fmt.n2(ppg(r.pts, r.gp)), v: r => ppg(r.pts, r.gp) }, { k: 'stars', h: '⭐', title: 'Times named one of the three stars' }], Object.values(sk), { k: 'pts', asc: false })}` : ''}
+  ${Object.keys(sk).length ? `<h2>Skaters vs ${esc(tname(code))} (F24 →)</h2>${table('ts-' + code, [{ k: 'name', h: 'Skater', l: 1, f: r => plink(r.pid), v: r => pname(r.pid) }, { k: 'gp', h: 'GP' }, { k: 'g', h: 'G' }, { k: 'a', h: 'A' }, { k: 'pts', h: 'PTS' }, { k: 'ppg', h: 'P/GP', f: r => C.fmt.n2(ppg(r.pts, r.gp)), v: r => ppg(r.pts, r.gp) }, { k: 'stars', h: '⭐', title: 'Times named a Squawk Cup selection' }], Object.values(sk), { k: 'pts', asc: false })}` : ''}
   ${Object.keys(gk).length ? `<h2>Goalies vs ${esc(tname(code))} (F24 →)</h2>${table('tg-' + code, [{ k: 'name', h: 'Goalie', l: 1, f: r => plink(r.pid), v: r => pname(r.pid) }, { k: 'gp', h: 'GP' }, { k: 'w', h: 'W' }, { k: 'l', h: 'L' }, { k: 't', h: 'T' }, { k: 'otl', h: 'OTL' }, { k: 'ga', h: 'GA' }, { k: 'gaa', h: 'GAA', f: r => C.fmt.n2(r.ga / r.gp), v: r => r.ga / r.gp }, { k: 'so', h: 'SO' }], Object.values(gk), { k: 'gp', asc: false })}` : ''}
   ${games.length ? `<h2>Games</h2>${table('tm-' + code, [{ k: 'date', h: 'Date', l: 1, f: g => glink(g, C.fmt.date(g.date) || '–'), v: g => g.date }, { k: 'season', h: 'Season', l: 1, f: g => slink(g.season) }, { k: 'type', h: '', l: 1, f: g => g.playoff ? `<span class="pill champ">${g.championship ? 'Final' : 'Playoff'}</span>` : '', nosort: 1 }, { k: 'res', h: 'Result', f: g => resPill(g), nosort: 1 }, { k: 'score', h: 'Score', f: g => glink(g, score(g)), nosort: 1 }, { k: 'st', h: '⭐ 1st star', l: 1, f: g => g.stars[0] ? plink(g.stars[0]) : '', nosort: 1 }], games, { k: 'date', asc: false })}` : '<p class="muted">No logged games against this team. Game-by-game logs start in Fall 2024.</p>'}`;
 }

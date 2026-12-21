@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a343763d90';
-import * as LU from './lineup.js?v=a343763d90';
+import * as C from './core.js?v=13fd037553';
+import * as LU from './lineup.js?v=13fd037553';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -221,7 +221,7 @@ function gameTab() {
     <button class="x" data-delgoal="${i}" title="Remove goal">✕</button></div>`).join('')}
   <button class="btn" id="g-addgoal">+ Goal</button>
   ${f.assists_unpaired?.length ? `<p class="small" style="margin-top:.6rem"><b>Unpaired assists (old sheet):</b> ${f.assists_unpaired.map(pname).map(esc).join(', ')}<br>${info("These came from the old grid, which didn't tie assists to goals. Leave them, or clear them once you've entered assists on each goal above.")} <a href="#" id="g-clearun">clear</a></p>` : ''}
-  <h3 style="margin-top:1rem">Three stars</h3>
+  <h3 style="margin-top:1rem">Squawk Cup</h3>
   <div class="row">${[0, 1, 2].map(i => `<label>${['1st ⭐', '2nd ⭐⭐', '3rd ⭐⭐⭐'][i]}<input data-star="${i}" list="star-names" autocomplete="off" placeholder="Type a name" value="${esc(C.starSlot(f.stars[i]).map(pname).join(' & '))}"></label>`).join('')}
     ${info('Anyone can be a star, in the lineup or not. Type a name: if it matches a player, past or present (or a nickname), the Squawk Cup points go to them. A name that matches nobody adds a new person to the stats (no games played, just the points); typing that name again later is the same person. To split a star, type both names with &amp; between them (e.g. Randy Margolis &amp; Eric Hickey): each gets the full points for that star.')}</div>
   <datalist id="star-names">${[...new Set([...f.roster, ...DATA.players.map(p => p.id)])].map(p => `<option value="${esc(pname(p))}">`).join('')}</datalist>

@@ -22,7 +22,7 @@ const M = {
   mpg:   { name: 'Multi-point games', nick: 'Multi-Tool', fmt: v => plural(v, 'multi-point game'), kind: -0.2 },
   mgg:   { name: 'Multi-goal games', nick: 'Double Trouble', fmt: v => plural(v, 'multi-goal game'), kind: -0.2 },
   hat:   { name: 'Hat tricks', nick: 'Triples is best', fmt: v => plural(v, 'hat trick'), kind: -0.4 },
-  stars: { name: 'Three-star selections', nick: 'Star Power', fmt: v => plural(v, 'star'), kind: 0.1 },
+  stars: { name: 'Squawk Cup selections', nick: 'Star Power', fmt: v => plural(v, 'Squawk Cup selection'), kind: 0.1 },
   first: { name: 'First stars', nick: 'Top Billing', fmt: v => plural(v, 'first star'), kind: -0.1 },
   pim:   { name: 'Penalty minutes', nick: 'Straight to Jail', fmt: v => `${v} PIM`, kind: 0.2 },
   gp:    { name: 'Games played', nick: 'Always There', fmt: v => plural(v, 'game'), kind: 0.8 },
@@ -42,7 +42,7 @@ const M = {
   sg:    { name: 'Consecutive games with a goal', nick: "We're Going Streaking!", fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sp:    { name: 'Consecutive games with a point', nick: 'Hot Hand', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sa:    { name: 'Consecutive games with an assist', nick: 'Assembly Line', fmt: v => plural(v, 'straight game'), kind: -0.5 },
-  sstar: { name: 'Consecutive games as one of the three stars', nick: 'Star Boy', fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sstar: { name: 'Consecutive games as a Squawk Cup selection', nick: 'Star Boy', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
   bot:   { name: 'Points per game against the bottom 2, above career average', nick: 'Bottom Feeder Merchant', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
@@ -112,7 +112,7 @@ export function boards(ix, C) {
   // { g: gameId } (date, linked), { t: teamCode }, { r: gameId } (result and score), { s: seasonId }.
   const CELL = {
     G: (x, p) => x.goals[p] || 0, A: (x, p) => x.ast[p] || 0, PTS: (x, p) => (x.goals[p] || 0) + (x.ast[p] || 0),
-    PIM: (x, p) => x.pim[p] || 0, Star: (x, p) => ['1st', '2nd', '3rd'][C.starRank(x.g, p)] || '',
+    PIM: (x, p) => x.pim[p] || 0, 'Squawk Cup': (x, p) => ['1st', '2nd', '3rd'][C.starRank(x.g, p)] || '',
     GA: x => x.gaG, SA: x => x.g.shots_against ?? '–', Saves: x => x.saves ?? '–',
     Pos: (x, p) => x.g.goalie === p ? 'Goalie' : 'Skater',
   };
@@ -123,7 +123,7 @@ export function boards(ix, C) {
     const line = x => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, ...cols.map(c => CELL[c](x, p))];
     const all = list.map(line), rows = show ? list.filter(x => show(x, p)).map(line) : all;
     const foot = [{ count: plural(list.length, 'game'), sub: rows.length < all.length ? 'Only games with relevant stats shown' : '' }, '', '',
-      ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : ['Star', 'W', 'GWG', '1st star'].includes(c) ? all.filter(r => r[3 + i]).length : '')];
+      ...cols.map((c, i) => SUM.has(c) ? all.reduce((t, r) => t + (typeof r[3 + i] === 'number' ? r[3 + i] : 0), 0) : ['Squawk Cup', 'W', 'GWG', '1st star'].includes(c) ? all.filter(r => r[3 + i]).length : '')];
     return { head: ['Date', 'Opponent', 'Result', ...cols], rows, foot };
   };
   // which games a count/rate is made of, and the columns to show
@@ -133,7 +133,7 @@ export function boards(ix, C) {
   const SKD = {
     g: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) > 0], a: [ALLG, ['A'], (x, p) => (x.ast[p] || 0) > 0], pts: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
     gwg: [ALLG, ['GWG', 'G'], (x, p) => x.gwg === p], mpg: [ALLG, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) >= 2], mgg: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 2],
-    hat: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 3], stars: [ALLG, ['Star'], (x, p) => C.starPeople(x.g).includes(p)], first: [ALLG, ['1st star'], (x, p) => C.starRank(x.g, p) === 0],
+    hat: [ALLG, ['G'], (x, p) => (x.goals[p] || 0) >= 3], stars: [ALLG, ['Squawk Cup'], (x, p) => C.starPeople(x.g).includes(p)], first: [ALLG, ['1st star'], (x, p) => C.starRank(x.g, p) === 0],
     pim: [ALLG, ['PIM'], (x, p) => (x.pim[p] || 0) > 0], gp: [ALLG, ['G', 'A', 'PTS']],
     // rates: every game counts toward the number, but only games where the player recorded something get a line
     gpg: [() => true, ['G'], (x, p) => (x.goals[p] || 0) > 0], ppg: [() => true, ['G', 'A', 'PTS'], (x, p) => CELL.PTS(x, p) > 0],
@@ -219,7 +219,7 @@ export function boards(ix, C) {
   push('sg', ALL, streak((x, p) => (x.goals[p] || 0) > 0, x => x.sk, ['G']));
   push('sp', ALL, streak((x, p) => (x.goals[p] || 0) + (x.ast[p] || 0) > 0, x => x.sk, ['G', 'A', 'PTS']));
   push('sa', ALL, streak((x, p) => (x.ast[p] || 0) > 0, x => x.sk, ['A']));
-  push('sstar', ALL, streak((x, p) => C.starPeople(x.g).includes(p), allPlayed, ['Star']));
+  push('sstar', ALL, streak((x, p) => C.starPeople(x.g).includes(p), allPlayed, ['Squawk Cup']));
   push('gws', ALL, streak((x, p) => x.g.result === 'W', x => x.g.goalie ? [x.g.goalie] : [], ['GA', 'Saves']));
   push('wall', ALL, streak((x, p) => x.gaG <= 2, x => x.g.goalie ? [x.g.goalie] : [], ['GA', 'SA', 'Saves']));
   // Points per game in a set of games minus career points per game (every season, before the game log too); at least 5 games.

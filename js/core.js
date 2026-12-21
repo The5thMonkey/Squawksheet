@@ -514,7 +514,7 @@ export const HEADER_TIPS = {
   'Reg. W-L-T-OTL': 'Regular season: wins – losses – ties – overtime/shootout losses', 'Reg W-L-T-OTL': 'Regular season: wins – losses – ties – overtime/shootout losses',
   'W-L-T-OTL': 'Wins – losses – ties – overtime/shootout losses', 'Reg GF-GA': 'Regular season: goals for – goals against',
   'Playoff W-L-OTL': 'Playoffs: wins – losses – overtime/shootout losses', 'Playoff GP': 'Playoff games played', 'Playoff GF-GA': 'Playoffs: goals for – goals against',
-  '⭐': 'Times named one of the three stars', '▶ G': 'Goals with a video', 'V': 'Visitor', 'H': 'Home',
+  '⭐': 'Times named a Squawk Cup selection', '▶ G': 'Goals with a video', 'V': 'Visitor', 'H': 'Home',
 };
 // Career points-per-game leaderboard: minimum games played (3 full seasons of 14)
 export const PPG_MIN_GP = 42;
