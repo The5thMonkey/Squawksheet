@@ -163,15 +163,29 @@ export function boards(ix, C) {
     { id: 'close', label: 'One-goal games', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
     { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
   for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}`, w: 0.6, test: g => g.opponent === c });
+  // time slots by puck drop (owner): early 6:30–7:55 PM, 8:40 (8:40–9:15), 10:05 (10:00–10:15), late 11:15–11:35. Every stat is
+  // compared among players with at least 7 games in those games, and the slots with a nickname also name who's last:
+  // e.g. the early-games leader in game-winning goals is "Early Bird's Finish On Them".
+  const slot = g => { const t = g.time || ''; return !t ? null : t < '20:00' ? 'early' : t < '21:30' ? 'm840' : t < '23:00' ? 'm1005' : 'late'; };
+  F.push({ id: 'time', label: 'Early games (6:30–7:55 PM)', w: 0.45, lead: 'Early Bird', last: "Don't Talk to Me Before Coffee", test: g => slot(g) === 'early' },
+    { id: 'time', label: '8:40 PM games', w: 0.5, test: g => slot(g) === 'm840' },
+    { id: 'time', label: '10:05 PM games', w: 0.5, test: g => slot(g) === 'm1005' },
+    { id: 'time', label: 'Late games (11:15–11:35 PM)', w: 0.45, lead: 'Night Owl', last: 'Sleepy Head', test: g => slot(g) === 'late' },
+    { id: 'time', label: '8:40 and 10:05 PM games', w: 0.45, lead: 'Neutralian', last: 'Malcolm in the Middle', test: g => ['m840', 'm1005'].includes(slot(g)) },
+    { id: 'time', label: 'Early and late games', w: 0.45, lead: 'X-Tremist', last: 'Center Aisle', test: g => ['early', 'late'].includes(slot(g)) });
 
   const out = [];
   const push = (metric, filter, rows, extra = {}) => {
     if (SHOWN[filter.id]?.includes(metric)) return;
     if (['all', 'term'].includes(filter.id) && EVERY_SEASON.includes(metric)) return;
-    const m = M[metric]; rows = rows.filter(r => r.v != null && (m.asc || m.signed ? true : r.v > 0));
-    if (!rows.length) return;
+    const m = M[metric];
+    if (filter.id === 'time' && !extra.min) extra = { ...extra, min: 'at least 7 games' };
+    // a slot with a "last" nickname keeps every qualifier (zeros too) to find who's last
+    const lastRows = filter.last ? rows.filter(r => r.v != null).sort((a, b) => m.asc ? a.v - b.v : b.v - a.v) : null;
+    rows = rows.filter(r => r.v != null && (m.asc || m.signed ? true : r.v > 0));
+    if (!rows.length && !lastRows?.length) return;
     rows.sort((a, b) => m.asc ? a.v - b.v : b.v - a.v);
-    out.push({ metric, m, filter, rows, ...extra });
+    out.push({ metric, m, filter, rows, lastRows, ...extra });
   };
   const add = (o, k, v = 1) => { o[k] = (o[k] || 0) + v; };
   for (const f of F) {
@@ -188,13 +202,15 @@ export function boards(ix, C) {
         if (x.gaG === 0 && !C.shootoutLoss(g)) r.so++; if (x.gaG <= 1) r.low++;
         if (x.saves != null) { r.sv += x.saves; r.svGames++; r.gaS += x.gaG; } }
     }
+    // time slots: only players with at least 7 games in those games (owner)
+    if (f.id === 'time') { for (const p in S) if (S[p].gp < 7) delete S[p]; for (const p in Gl) if (Gl[p].gp < 7) delete Gl[p]; }
     const skDet = (k, p) => () => { const [keep, cols, show] = SKD[k]; return gameTable(S[p].list.filter(x => keep(x, p)), p, cols, show); };
     const glDet = (k, p) => () => { const [keep, show] = GLD[k]; return gameTable(Gl[p].list.filter(keep), p, ['GA', 'SA', 'Saves'], show); };
     const withDet = (k, rows) => rows.map(r => ({ ...r, det: (SKD[k] ? skDet : glDet)(k, r.p) }));
     const skRows = k => withDet(k, Object.entries(S).map(([p, r]) => ({ p, v: r[k] })));
     for (const k of ['g', 'a', 'gwg', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
     // primary / secondary assists and unassisted goals (owner): counted only from goals whose assists are known goal by goal
-    for (const k of ['a1', 'a2', 'unast']) push(k, f, skRows(k), { min: 'goals with assists tied to them' });
+    for (const k of ['a1', 'a2', 'unast']) push(k, f, skRows(k), { min: f.id === 'time' ? 'at least 7 games · goals with assists tied to them' : 'goals with assists tied to them' });
     push('pts', f, withDet('pts', Object.entries(S).map(([p, r]) => ({ p, v: r.g + r.a }))));
     // per-game rates, skaters and goalies alike (owner): 21 games over all games (a career), 7 per season played over a term
     // (3 Fall seasons → 21 Fall games), 3 playoff games, no minimum in championship games, 7 games for every other filter
@@ -212,6 +228,15 @@ export function boards(ix, C) {
     const gTxt = minTxt && minTxt.replace(/games?( per season played)?$/, m => `${m.replace(/ per season played/, '')} in goal${/per season/.test(m) ? ' per season played' : ''}`);
     push('gaa', f, withDet('gaa', Object.entries(Gl).filter(([, r]) => r.gp >= need(r)).map(([p, r]) => ({ p, v: r.ga / r.gp }))), { min: gTxt });
     push('svp', f, withDet('svp', Object.entries(Gl).filter(([, r]) => r.svGames >= need(r)).map(([p, r]) => ({ p, v: r.sv / (r.sv + r.gaS) }))), { min: gTxt && gTxt + ' (with shots)' });
+    // single-game bests within a time slot
+    if (f.id === 'time') {
+      const bestIn = (vals, cols) => { const b = {}; for (const x of fs) for (const [p, v] of vals(x)) if ((S[p] || Gl[p]) && (!b[p] || v > b[p].v)) b[p] = { p, v, game: x.g.id, x };
+        return Object.values(b).map(({ x, ...q }) => ({ ...q, det: () => gameTable([x], q.p, cols) })); };
+      push('bpts', f, bestIn(x => x.sk.filter(p => S[p]).map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0)]), ['G', 'A', 'PTS']));
+      push('bg', f, bestIn(x => x.sk.filter(p => S[p]).map(p => [p, x.goals[p] || 0]), ['G', 'A']));
+      push('ba', f, bestIn(x => x.sk.filter(p => S[p]).map(p => [p, x.ast[p] || 0]), ['G', 'A']));
+      push('bsv', f, bestIn(x => x.g.goalie && Gl[x.g.goalie] && x.saves != null ? [[x.g.goalie, x.saves]] : [], ['GA', 'SA', 'Saves']));
+    }
   }
   // streaks and single-game bests over every logged game, in date order
   const ALL = F[0];
@@ -328,7 +353,17 @@ export function candidates(bds, inRotation = () => true) {
       const rank = better(r) + 1;
       const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
       const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
-      for (const p of r.pair || [r.p]) (by[p] ||= []).push({ b, r, rank, score, tied: atOrAbove(r) - rank });
+      const nick = b.filter.lead ? `${b.filter.lead}'s ${b.m.nick}` : b.m.nick;
+      for (const p of r.pair || [r.p]) (by[p] ||= []).push({ b, r, rank, score, tied: atOrAbove(r) - rank, nick });
+    }
+    // last place (time slots with a "last" nickname, owner): the worst value among everyone who qualified; ties all count.
+    // Not when only one player qualified or everyone has the same value, and not a count of zero (0 hat tricks shared by a
+    // dozen players isn't last in anything).
+    const L = b.lastRows;
+    if (L && L.length >= 2 && L[0].v !== L.at(-1).v && (b.m.rate || b.m.asc || L.at(-1).v > 0)) {
+      const worst = L.at(-1).v, at = L.filter(x => x.v === worst);
+      for (const r of at) (by[r.p] ||= []).push({ b, r, rank: L.length, last: true, score: b.filter.w + (b.m.kind || 0) + 0.4 + (at.length > 1 ? 0.3 : 0),
+        tied: at.length - 1, nick: `${b.filter.last}'s ${b.m.nick}` });
     }
   }
   // a Dynamic Duo row goes to only one of the two, so the pair isn't spotlighted twice a cycle: a player in the rotation over
@@ -341,7 +376,7 @@ export function candidates(bds, inRotation = () => true) {
   for (const p in by) {
     by[p].sort((x, y) => x.score - y.score || x.b.metric.localeCompare(y.b.metric));
     // one pick per nickname, so the stats offered for a player are all different
-    const seen = new Set(); by[p] = by[p].filter(c => !seen.has(c.b.m.nick) && seen.add(c.b.m.nick));
+    const seen = new Set(); by[p] = by[p].filter(c => !seen.has(c.nick) && seen.add(c.nick));
   }
   return by;
 }

@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=baedec4be1';
-import * as SP from './spotlight.js?v=baedec4be1';
-import * as C from './core.js?v=baedec4be1';
+import * as TR from './trophies.js?v=6acf52a2f2';
+import * as SP from './spotlight.js?v=6acf52a2f2';
+import * as C from './core.js?v=6acf52a2f2';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -267,9 +267,9 @@ function spotlightCard() {
       <div class="sp-face sp-front">${iceSVG(null)}
         ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
         <div class="sp-box">
-          <div class="sp-nick">${esc(m.nick)}</div>
+          <div class="sp-nick">${esc(c.nick || m.nick)}</div>
           <div class="sp-stat">${esc(m.name)}</div>
-          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div>
+          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for ${c.last ? 'last' : 'the lead'} with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div>
           <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
           ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
         </div>
@@ -296,9 +296,9 @@ function spotlightBack(c, who) {
     return '';
   };
   const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);
-  return `<div class="sp-bk-head"><div class="sp-nick">${esc(m.nick)}</div>
+  return `<div class="sp-bk-head"><div class="sp-nick">${esc(c.nick || m.nick)}</div>
       <div class="sp-bk-who">${who.map(id => esc(pname(id))).join(' &amp; ')} · <b>${esc(m.fmt(c.r.v))}</b></div>
-      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div></div>
+      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for ${c.last ? 'last' : 'the lead'} with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div></div>
     ${t ? `<div class="sp-bk-tw"><table class="sp-bk"><thead><tr>${t.head.map(h => `<th class="${num(h) ? '' : 'l'}">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
       ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>${t.foot[0]?.sub ? `<tr class="sp-bk-subrow"><td class="l" colspan="${t.head.length}">${esc(t.foot[0].sub)}</td></tr>` : ''}</tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}
