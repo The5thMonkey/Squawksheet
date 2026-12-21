@@ -163,16 +163,17 @@ export function boards(ix, C) {
     { id: 'close', label: 'One-goal games', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
     { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
   for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}`, w: 0.6, test: g => g.opponent === c });
-  // time slots by puck drop (owner): early 6:30–7:55 PM, 8:40 (8:40–9:15), 10:05 (10:00–10:15), late 11:15–11:35. Every stat is
+  // time slots by puck drop (owner), labelled by the game's place on the night's schedule: Early Game 6:30–7:55 PM, 2nd Game
+  // 8:40–9:15, 3rd Game 10:00–10:15, Late Game 11:15–11:35. Every stat is
   // compared among players with at least 7 games in those games, and the slots with a nickname also name who's last:
   // e.g. the early-games leader in game-winning goals is "Early Bird's Finish On Them".
   const slot = g => { const t = g.time || ''; return !t ? null : t < '20:00' ? 'early' : t < '21:30' ? 'm840' : t < '23:00' ? 'm1005' : 'late'; };
-  F.push({ id: 'time', label: 'Early games (6:30–7:55 PM)', w: 0.45, lead: 'Early Bird', last: "Don't Talk to Me Before Coffee", test: g => slot(g) === 'early' },
-    { id: 'time', label: '8:40 PM games', w: 0.5, test: g => slot(g) === 'm840' },
-    { id: 'time', label: '10:05 PM games', w: 0.5, test: g => slot(g) === 'm1005' },
-    { id: 'time', label: 'Late games (11:15–11:35 PM)', w: 0.45, lead: 'Night Owl', last: 'Sleepy Head', test: g => slot(g) === 'late' },
-    { id: 'time', label: '8:40 and 10:05 PM games', w: 0.45, lead: 'Neutralian', last: 'Malcolm in the Middle', test: g => ['m840', 'm1005'].includes(slot(g)) },
-    { id: 'time', label: 'Early and late games', w: 0.45, lead: 'X-Tremist', last: 'Center Aisle', test: g => ['early', 'late'].includes(slot(g)) });
+  F.push({ id: 'time', label: 'Early Game', w: 0.45, lead: 'Early Bird', last: "Don't Talk to Me Before Coffee", test: g => slot(g) === 'early' },
+    { id: 'time', label: '2nd Game', w: 0.5, test: g => slot(g) === 'm840' },
+    { id: 'time', label: '3rd Game', w: 0.5, test: g => slot(g) === 'm1005' },
+    { id: 'time', label: 'Late Game', w: 0.45, lead: 'Night Owl', last: 'Sleepy Head', test: g => slot(g) === 'late' },
+    { id: 'time', label: '2nd and 3rd Games', w: 0.45, lead: 'Neutralian', last: 'Malcolm in the Middle', test: g => ['m840', 'm1005'].includes(slot(g)) },
+    { id: 'time', label: 'Early and Late Games', w: 0.45, lead: 'X-Tremist', last: 'Center Aisle', test: g => ['early', 'late'].includes(slot(g)) });
 
   const out = [];
   const push = (metric, filter, rows, extra = {}) => {
