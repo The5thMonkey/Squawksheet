@@ -17414,6 +17414,23 @@
     "value": 12,
     "team": "AMW"
    }
+  },
+  {
+   "season": "F26",
+   "presidents": "FIC",
+   "stanley_keg": "FIC",
+   "runner_up": "AMW",
+   "art_ross": {
+    "name": "Jakub Husek",
+    "value": null,
+    "team": "FIC"
+   },
+   "rocket": {
+    "name": "Jakub Husek",
+    "value": null,
+    "team": "FIC"
+   },
+   "keg_roster_url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525"
   }
  ],
  "league_games": [

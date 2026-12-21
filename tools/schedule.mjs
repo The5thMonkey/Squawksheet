@@ -113,13 +113,47 @@ async function season(s) {
   return { season: s.id, url: s.schedule_url, fetched_at: new Date().toISOString(), days: dates, games, unknown_teams: unknown };
 }
 
+// A team's roster page (e.g. https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525), for the Stanley
+// Keg engraving: awards with a "Keg roster link" (keg_roster_url) get keg-<season>.json, which the stats entry page reads
+// when you click "Fill from link". Rows are read loosely: a player link (/roster_players/… or /roster/…) is the name, a
+// cell holding only digits is the number, and a row mentioning "Captain" or "(C)" marks the captain.
+export function parseRoster(html) {
+  const players = [], seen = new Set();
+  for (const row of html.split(/<tr[\s>]/i).slice(1)) {
+    const tr = row.slice(0, row.search(/<\/tr>/i) + 1 || undefined);
+    const link = tr.match(/<a[^>]+href="[^"]*\/(?:roster_players|roster\/show|player)[^"]*"[^>]*>\s*([^<]{2,})<\/a>/i)
+      || tr.match(/class="[^"]*\bname\b[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*([^<]{2,})</i);
+    if (!link) continue;
+    const name = decode(link[1]).replace(/\s+/g, ' ');
+    if (!/[a-z]/i.test(name) || /^(name|player|roster)$/i.test(name) || seen.has(name.toLowerCase())) continue;
+    seen.add(name.toLowerCase());
+    const cells = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m => decode(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim());
+    const number = cells.find(c => /^#?\d{1,3}$/.test(c))?.replace('#', '') ?? null;
+    const text = cells.join(' ');
+    players.push({ name, number, captain: /\bcaptain\b|\(c\)/i.test(text), pos: cells.find(c => /^(F|D|G|C|LW|RW|W|Forward|Defense|Defence|Goalie|Goaltender)$/i.test(c)) || null });
+  }
+  return players;
+}
+async function kegRoster(a) {
+  const html = await get(a.keg_roster_url);
+  const players = parseRoster(html);
+  const team = decode((html.match(/<h2[^>]*>\s*(?:<a[^>]*>)?\s*([^<]+)/i) || [])[1] || '') || null;
+  console.log(`${a.season} Keg roster: ${players.length} players from ${a.keg_roster_url}`);
+  if (!players.length) throw new Error(`${a.season}: no players found on ${a.keg_roster_url}`);
+  return { season: a.season, url: a.keg_roster_url, fetched_at: new Date().toISOString(), team, players };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const list = data.seasons.filter(s => s.schedule_url && (!only || s.id === only));
-  if (!list.length) { console.log('No seasons have a league schedule link.'); process.exit(0); }
+  if (!list.length && !(data.awards || []).some(a => a.keg_roster_url)) { console.log('No seasons have a league schedule link.'); process.exit(0); }
   mkdirSync(out, { recursive: true });
   let failed = 0;
   for (const s of list) {
     try { const r = await season(s); writeFileSync(`${out}/${s.id}.json`, JSON.stringify(r, null, 1) + '\n'); }
+    catch (e) { console.error('✕', e.message); failed++; }
+  }
+  for (const a of (data.awards || []).filter(a => a.keg_roster_url)) {
+    try { writeFileSync(`${out}/keg-${a.season}.json`, JSON.stringify(await kegRoster(a), null, 1) + '\n'); }
     catch (e) { console.error('✕', e.message); failed++; }
   }
   writeFileSync(`${out}/README.md`, 'Fetched automatically from the league site by tools/schedule.mjs. Do not edit; it is replaced on every run.\n');

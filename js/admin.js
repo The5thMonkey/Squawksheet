@@ -1,5 +1,5 @@
-import * as C from './core.js?v=eddce434ee';
-import * as LU from './lineup.js?v=eddce434ee';
+import * as C from './core.js?v=636492fa70';
+import * as LU from './lineup.js?v=636492fa70';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -454,8 +454,31 @@ function awardsForm(s) {
     ${lead && lead !== a.presidents ? `<button class="btn" id="a-lead" data-team="${lead}" title="First in the standings worked out from the games">Use standings leader: ${esc(DATA.teams[lead])}</button>` : ''}
   </div>
   <div class="aw-people">${person('art_ross', 'Art Ross (most points)', 'Points')}${person('rocket', '"Rocket" Richard (most goals)', 'Goals')}</div>
+  <div class="aw-keg"><div class="aw-lab">Stanley Keg engraving ${info('The names engraved on the Keg in the Trophy room. Paste the winning team\'s roster page from the league site (e.g. <code>https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525</code>) and publish. A GitHub job reads it (within a few minutes of publishing, and every morning); then come back, click <b>Fill from link</b> and publish again. You can also type or fix the names by hand. For a WinterSquawks win, leave the names empty to use the season roster.')}</div>
+    <div class="row"><label style="flex:1;min-width:260px">Roster link (league site)<input data-a="keg_roster_url" value="${esc(a.keg_roster_url || '')}" placeholder="https://wicadulthockey.sportngin.com/roster/show/…"></label>
+      ${a.keg_roster_url ? `<button class="btn" id="a-kegfill">Fill from link</button>` : ''}</div>
+    ${KEG_MSG[s.id] ? `<p class="small">${KEG_MSG[s.id]}</p>` : ''}
+    <div class="row"><label>Captain<input data-a="keg_captain" value="${esc(a.keg_captain || '')}"></label>
+      <label style="flex:1;min-width:260px">Names (one per line, captain not included)<textarea data-a="keg_roster" rows="8">${esc((a.keg_roster || []).join('\n'))}</textarea></label></div></div>
   <datalist id="aw-names">${[...new Set([...(DATA.awards || []).flatMap(x => [x.art_ross?.name, x.rocket?.name]), ...DATA.players.map(p => p.name)].filter(Boolean))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   <p class="small"><button class="x" id="a-del" title="Remove">✕</button> Remove ${esc(s.name)}'s awards</p>`;
+}
+// Keg roster: read keg-<season>.json, which the league-schedule GitHub job saves from the award's roster link
+const KEG_MSG = {};
+function kegFill(sid) {
+  const a = awardOf(sid), repo = repoName(); if (!a?.keg_roster_url) return;
+  KEG_MSG[sid] = 'Reading…'; render();
+  fetch(`https://raw.githubusercontent.com/${repo}/league-schedule/keg-${sid}.json?t=${Date.now()}`, { cache: 'no-store' })
+    .then(r => { if (r.status === 404) throw new Error('The GitHub job hasn\'t read this link yet. Publish, wait a few minutes, then try again.'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => {
+      if (j.url !== a.keg_roster_url) throw new Error('The saved roster is from a different link. Publish this link, wait a few minutes, then try again.');
+      const cap = j.players.find(x => x.captain);
+      if (cap && !a.keg_captain) a.keg_captain = cap.name;
+      a.keg_roster = j.players.filter(x => x.name !== a.keg_captain).map(x => x.name);
+      KEG_MSG[sid] = `Filled ${a.keg_roster.length} names${j.team ? ` (${esc(j.team)})` : ''} from the league site, read ${esc(new Date(j.fetched_at).toLocaleString())}.${cap ? '' : ' No captain was marked on the roster: type one in.'} Publish to save.`;
+    })
+    .catch(e => { KEG_MSG[sid] = `<span style="color:var(--red,#b00)">${esc(e.message)}</span>`; })
+    .finally(() => { reindex(); render(); });
 }
 function seasonTab() {
   if (!S.id) S.id = C.latestSeason(IX).id;
@@ -498,7 +521,8 @@ document.addEventListener('change', e => {
   if (t.id === 's-addp' && t.value) { const p = IX.players[t.value]; s.roster.push({ player: p.id, pos: p.goalie ? 'G' : (p.position?.[0] === 'D' ? 'D' : 'F'), number: p.number ?? null, tags: [], initials: null }); reindex(); return render(); }
   if (t.dataset.a) {
     const a = awardOf(s.id); const [k, sub] = t.dataset.a.split('.');
-    if (!sub) a[k] = t.value || null;
+    if (k === 'keg_roster') a[k] = t.value.split('\n').map(x => x.trim()).filter(Boolean);
+    else if (!sub) a[k] = t.value.trim() || null;
     else { const o = a[k] ||= { name: null, value: null, team: null }; o[sub] = sub === 'value' ? (t.value === '' ? null : Math.max(0, Math.round(+t.value))) : (t.value.trim() || null); }
     syncSeasonFlags(s); reindex(); return render();
   }
@@ -530,6 +554,7 @@ document.addEventListener('click', e => {
     (DATA.awards ||= []).push({ season: s.id, presidents: null, stanley_keg: null, runner_up: null, art_ross: { name: null, value: null, team: null }, rocket: { name: null, value: null, team: null } });
     DATA.awards.sort((x, y) => C.seasonSort({ id: x.season }, { id: y.season })); reindex(); render();
   }
+  if (t.id === 'a-kegfill') { kegFill(s.id); return; }
   if (t.id === 'a-lead') { awardOf(s.id).presidents = t.dataset.team; syncSeasonFlags(s); reindex(); render(); }
   if (t.id === 'a-del') { if (confirm(`Remove all Division 4 awards for ${s.name}?`)) { DATA.awards.splice(DATA.awards.indexOf(awardOf(s.id)), 1); syncSeasonFlags(s); reindex(); render(); } }
   if (t.dataset.delr !== undefined) { if (confirm(`Remove ${pname(s.roster[+t.dataset.delr].player)} from the ${s.name} roster? Their games stay.`)) { s.roster.splice(+t.dataset.delr, 1); reindex(); render(); } }
