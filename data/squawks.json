@@ -23914,6 +23914,21 @@
    "winner": "Home",
    "playoff": true,
    "championship": false
+  },
+  {
+   "season": "F26",
+   "date": null,
+   "time": null,
+   "home": "FIC",
+   "away": "AMW",
+   "home_score": 7,
+   "away_score": 2,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": "Home",
+   "playoff": true,
+   "championship": true
   }
  ],
  "legacy": {
