@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=0e7eb8e46e';
-import * as SP from './spotlight.js?v=0e7eb8e46e';
-import * as C from './core.js?v=0e7eb8e46e';
+import * as TR from './trophies.js?v=eddce434ee';
+import * as SP from './spotlight.js?v=eddce434ee';
+import * as C from './core.js?v=eddce434ee';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -256,7 +256,7 @@ function spotlightCard() {
   const list = SPOT.by[pid], c = list[Math.floor(rng(day * 31 + 7)() * Math.min(8, list.length))], b = c.b, m = b.m;
   const num = id => { for (const s of [...IX.seasons].reverse()) { const e = (s.roster || []).find(x => x.player === id); if (e?.number) return e.number; } return P(id)?.number ?? ''; };
   const photo = id => esc(pickPhoto(P(id)) || `img/players/${id}.jpg`), fallback = id => esc(defaultPhoto(P(id) || {}));
-  const who = c.r.pair || [pid];
+  const who = c.r.pair || [pid], sen = SP.sentence(b, who.map(pname));
   const tok = (id, x) => `<div class="ng-p sp-p" style="left:${x}%;top:37.5%"><a class="ng-me" href="#/player/${id}" title="${esc(pname(id))}"><span class="ng-ph"><img src="${photo(id)}" alt="" onerror="this.onerror=null;this.src='${fallback(id)}'"></span>${num(id) !== '' ? `<span class="ng-no">#${esc(num(id))}</span>` : ''}<span class="ng-nm">${esc(pname(id))}</span></a></div>`;
   const extra = c.r.note ? esc(c.r.note) : c.r.span ? `${C.fmt.date(c.r.span[0])} – ${C.fmt.date(c.r.span[1])}` : c.r.game ? `<a href="#/game/${c.r.game}">${esc(C.fmt.date(IX.data.games.find(g => g.id === c.r.game)?.date) || 'the game')}</a>` : c.r.season ? esc(c.r.season) : '';
   const date = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'short', day: 'numeric' }).format(new Date());
@@ -267,9 +267,9 @@ function spotlightCard() {
       <div class="sp-face sp-front">${iceSVG(null)}
         ${who.map((id, i) => tok(id, who.length === 1 ? 50 : i ? 70 : 30)).join('')}
         <div class="sp-box">
-          <div class="sp-nick">${esc(c.nick || m.nick)}</div>
+          <div class="sp-lead">${esc(sen.lead)}</div><div class="sp-nick">${esc(sen.nick)}</div>
           <div class="sp-stat">${esc(m.name)}</div>
-          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for ${c.last ? 'last' : 'the lead'} with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div>
+          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div>
           <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
           ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
         </div>
@@ -296,9 +296,10 @@ function spotlightBack(c, who) {
     return '';
   };
   const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);
-  return `<div class="sp-bk-head"><div class="sp-nick">${esc(c.nick || m.nick)}</div>
+  const sen = SP.sentence(b, who.map(pname));
+  return `<div class="sp-bk-head"><div class="sp-lead">${esc(sen.lead)}</div><div class="sp-nick">${esc(sen.nick)}</div>
       <div class="sp-bk-who">${who.map(id => esc(pname(id))).join(' &amp; ')} · <b>${esc(m.fmt(c.r.v))}</b></div>
-      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for ${c.last ? 'last' : 'the lead'} with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div></div>
+      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div></div>
     ${t ? `<div class="sp-bk-tw"><table class="sp-bk"><thead><tr>${t.head.map(h => `<th class="${num(h) ? '' : 'l'}">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
       ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>${t.foot[0]?.sub ? `<tr class="sp-bk-subrow"><td class="l" colspan="${t.head.length}">${esc(t.foot[0].sub)}</td></tr>` : ''}</tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}

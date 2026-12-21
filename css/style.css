@@ -736,6 +736,7 @@ body{overflow-x:clip}
 .sp .sp-p .ng-nm{font-size:max(11px,4cqw);margin-top:.35em}
 .sp-box{position:absolute;left:7%;right:7%;top:53%;background:#ffffffeb;border:2px solid #16212b;border-radius:10px;padding:2.2cqw 3cqw;box-shadow:0 4px 10px #0003;text-align:center}
 .sp-nick{font:700 max(16px,6.4cqw)/1.1 var(--head);color:var(--sq-secondary)}
+.sp-lead{font:600 max(11px,3.3cqw)/1.2 var(--head);color:var(--sq-black);margin-bottom:.15em}
 .sp-stat{font:600 max(11px,3.3cqw)/1.2 var(--head);color:var(--sq-black);margin-top:.3em}
 .sp-filter{font-size:max(10px,2.9cqw);color:#55606b;margin-top:.35em}
 .sp-val{margin-top:.45em;font:700 max(14px,5.6cqw)/1.1 var(--head);color:var(--sq-black)}

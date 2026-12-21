@@ -13,57 +13,57 @@ const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 // Metrics. kind decides how interesting a pick is (lower = preferred); fmt renders a value; asc = lower is better.
 const M = {
   // skater counts and rates (game log)
-  g:     { name: 'Goals', nick: 'Fire at Will', fmt: v => plural(v, 'goal') },
-  a:     { name: 'Assists', nick: 'A Good Apple', fmt: v => plural(v, 'assist') },
-  pts:   { name: 'Points', nick: 'Number Goes Up', fmt: v => plural(v, 'point') },
+  g:     { name: 'Goals', nick: 'Shooter McGavin', fmt: v => plural(v, 'goal') },
+  a:     { name: 'Assists', nick: 'Good Apple', fmt: v => plural(v, 'assist') },
+  pts:   { name: 'Points', nick: 'High Score', fmt: v => plural(v, 'point') },
   a1:    { name: 'Primary assists', nick: 'Malus Sieversii', fmt: v => plural(v, 'primary assist'), kind: 0.2 },
-  gwg:   { name: 'Game-winning goals', nick: 'Finish On Them', fmt: v => plural(v, 'game-winner'), kind: -0.3 },
-  a2:    { name: 'Secondary assists', nick: 'The Fluffer', fmt: v => plural(v, 'secondary assist'), kind: 0.2 },
+  gwg:   { name: 'Game-winning goals', nick: 'Closer', fmt: v => plural(v, 'game-winner'), kind: -0.3 },
+  a2:    { name: 'Secondary assists', nick: 'Fluffer', fmt: v => plural(v, 'secondary assist'), kind: 0.2 },
   unast: { name: 'Unassisted goals', nick: 'Solo Act', fmt: v => plural(v, 'unassisted goal'), kind: -0.2 },
   mpg:   { name: 'Multi-point games', nick: 'Double Take', fmt: v => plural(v, 'multi-point game'), kind: -0.2 },
-  mgg:   { name: 'Multi-goal games', nick: 'Double Barreled', fmt: v => plural(v, 'multi-goal game'), kind: -0.2 },
-  hat:   { name: 'Hat tricks', nick: 'Triples is best', fmt: v => plural(v, 'hat trick'), kind: -0.4 },
+  mgg:   { name: 'Multi-goal games', nick: 'Double Barreled Shotgun', fmt: v => plural(v, 'multi-goal game'), kind: -0.2 },
+  hat:   { name: 'Hat tricks', nick: 'Keeper of Hats', fmt: v => plural(v, 'hat trick'), kind: -0.4 },
   stars: { name: 'Squawk Cup selections', nick: 'Star Power', fmt: v => plural(v, 'Squawk Cup selection'), kind: 0.1 },
   first: { name: 'First stars', nick: 'Top Billing', fmt: v => plural(v, 'first star'), kind: -0.1 },
-  pim:   { name: 'Penalty minutes', nick: 'Straight to Jail', fmt: v => `${v} PIM`, kind: 0.2 },
+  pim:   { name: 'Penalty minutes', nick: 'JailSquawk', fmt: v => `${v} PIM`, kind: 0.2 },
   gp:    { name: 'Games played', nick: 'Lingerer', fmt: v => plural(v, 'game'), kind: 0.8 },
-  gpg:   { name: 'Goals per game', nick: 'Sniper, keep Sniping', fmt: v => `${n2(v)} goals per game`, rate: 1 },
+  gpg:   { name: 'Goals per game', nick: 'Gravedigger', fmt: v => `${n2(v)} goals per game`, rate: 1 },
   ppg:   { name: 'Points per game', nick: 'Pointy McPoint Face', fmt: v => `${n2(v)} points per game`, rate: 1 },
   ag:    { name: 'Assists per goal', nick: 'Johnny Appleseed', fmt: v => `${n2(v)} assists per goal`, rate: 1, kind: -0.2 },
   win:   { name: 'Win % in the lineup', nick: 'Good Luck Charm', fmt: v => `${pct(v)} wins`, rate: 1, kind: 0.3 },
   // goalies (game log)
   gw:    { name: 'Goalie wins', nick: 'Lucky Underwear', fmt: v => plural(v, 'win') },
-  gso:   { name: 'Shutouts', nick: 'My Goals? No Goals.', fmt: v => plural(v, 'shutout'), kind: -0.2 },
+  gso:   { name: 'Shutouts', nick: 'Master of None', fmt: v => plural(v, 'shutout'), kind: -0.2 },
   sv:    { name: 'Saves', nick: 'Busy Night Shift', fmt: v => plural(v, 'save') },
   low:   { name: 'Games allowing one goal or fewer', nick: 'Quarantine', fmt: v => plural(v, 'game'), kind: -0.1 },
   gaa:   { name: 'Goals against average', nick: 'Kryptonite', fmt: v => `${n2(v)} GAA`, rate: 1, asc: 1 },
   svp:   { name: 'Save percentage', nick: 'Bank Vault', fmt: v => `${(v).toFixed(3).replace(/^0/, '')} save %`, rate: 1 },
   // streaks and single games (every logged game)
   iron:  { name: 'Consecutive games played', nick: 'Iron Man', fmt: v => plural(v, 'straight game'), kind: -0.5 },
-  sg:    { name: 'Consecutive games with a goal', nick: "We're Going Streaking!", fmt: v => plural(v, 'straight game'), kind: -0.5 },
+  sg:    { name: 'Consecutive games with a goal', nick: 'Streaker in the Quad', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sp:    { name: 'Consecutive games with a point', nick: '2026 Connor McDavid', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sa:    { name: 'Consecutive games with an assist', nick: 'Goose', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   sstar: { name: 'Consecutive games as a Squawk Cup selection', nick: 'Star Boy', fmt: v => plural(v, 'straight game'), kind: -0.5 },
   wall:  { name: 'Consecutive games allowing 2 goals or fewer', nick: 'Brick Wall', fmt: v => plural(v, 'straight game'), kind: -0.5 },
-  bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Performer', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
+  bgp:   { name: 'Points per game in big games, above career average', nick: 'Big Game Hunter', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, signed: 1, kind: -0.5 },
   bot:   { name: 'Points per game against the bottom 2, above career average', nick: 'Bottom Feeder Merchant', fmt: v => `${v >= 0 ? '+' : ''}${n2(v)} points per game`, rate: 1, kind: -0.5 },
-  ben:   { name: 'Points per game against the bottom 2, below career average', nick: 'A Benevolent God', fmt: v => `${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
-  gws:   { name: 'Consecutive goalie wins', nick: 'Unbeatable', fmt: v => plural(v, 'straight win'), kind: -0.5 },
+  ben:   { name: 'Points per game against the bottom 2, below career average', nick: 'Benevolent God', fmt: v => `${n2(v)} points per game`, rate: 1, asc: 1, kind: -0.5 },
+  gws:   { name: 'Consecutive goalie wins', nick: 'Man on Fire', fmt: v => plural(v, 'straight win'), kind: -0.5 },
   bpts:  { name: 'Most points in one game', nick: 'Slovakian Wirehaired Pointer', fmt: v => plural(v, 'point'), kind: -0.3 },
   bg:    { name: 'Most goals in one game', nick: 'Goal-y', fmt: v => plural(v, 'goal'), kind: -0.3 },
   ba:    { name: 'Most assists in one game', nick: 'Hot Dog Street Vendor', fmt: v => plural(v, 'assist'), kind: -0.3 },
-  bsv:   { name: 'Most saves in one game', nick: 'Standing on His Head', fmt: v => plural(v, 'save'), kind: -0.3 },
+  bsv:   { name: 'Most saves in one game', nick: 'Head Stander', fmt: v => plural(v, 'save'), kind: -0.3 },
   duo:   { name: 'Goals set up by each other', nick: 'Dynamic Duo', fmt: v => plural(v, 'goal'), kind: -0.6, pair: 1 },
   // season totals (every season, including before the game log)
-  tg:    { name: 'Goals', nick: 'Fire at Will', fmt: v => plural(v, 'goal') },
-  ta:    { name: 'Assists', nick: 'A Good Apple', fmt: v => plural(v, 'assist') },
-  tpts:  { name: 'Points', nick: 'Number Goes Up', fmt: v => plural(v, 'point') },
-  tgpg:  { name: 'Goals per game', nick: 'Sniper, keep Sniping', fmt: v => `${n2(v)} goals per game`, rate: 1 },
+  tg:    { name: 'Goals', nick: 'Shooter McGavin', fmt: v => plural(v, 'goal') },
+  ta:    { name: 'Assists', nick: 'Good Apple', fmt: v => plural(v, 'assist') },
+  tpts:  { name: 'Points', nick: 'High Score', fmt: v => plural(v, 'point') },
+  tgpg:  { name: 'Goals per game', nick: 'Gravedigger', fmt: v => `${n2(v)} goals per game`, rate: 1 },
   tppg:  { name: 'Points per game', nick: 'Pointy McPoint Face', fmt: v => `${n2(v)} points per game`, rate: 1 },
   tgpa:  { name: 'Goals per assist', nick: 'Pure Finisher', fmt: v => `${n2(v)} goals per assist`, rate: 1, kind: -0.2 },
   tag:   { name: 'Assists per goal', nick: 'Johnny Appleseed', fmt: v => `${n2(v)} assists per goal`, rate: 1, kind: -0.2 },
   dpts:  { name: 'Points as a defenseman', nick: 'Leading Actor in a Supporting Role', fmt: v => plural(v, 'point'), kind: -0.4 },
-  pace:  { name: 'Best single-season goals per game', nick: 'Feed the Beast', fmt: v => `${n2(v)} goals per game`, rate: 1, kind: -0.2 },
+  pace:  { name: 'Best single-season goals per game', nick: 'Sniper', fmt: v => `${n2(v)} goals per game`, rate: 1, kind: -0.2 },
   glue:  { name: 'Squawk Cup points per season', nick: 'Glue Guy', fmt: v => `${n2(v)} Cup points per season`, rate: 1, kind: -0.3 },
   tgw:   { name: 'Goalie wins', nick: 'Lucky Underwear', fmt: v => plural(v, 'win') },
 };
@@ -165,28 +165,27 @@ export function boards(ix, C) {
   for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}`, w: 0.6, test: g => g.opponent === c });
   // time slots by puck drop (owner), labelled by the game's place on the night's schedule: Early Game 6:30–7:55 PM, 2nd Game
   // 8:40–9:15, 3rd Game 10:00–10:15, Late Game 11:15–11:35. Every stat is
-  // compared among players with at least 7 games in those games, and the slots with a nickname also name who's last:
-  // e.g. the early-games leader in game-winning goals is "Early Bird's Finish On Them".
+  // compared among players with at least 7 games in those games; a slot's nickname goes in front of its leader's stat
+  // nickname ("the Early Bird's Closer"). No last place (owner: keep the spotlight positive).
   const slot = g => { const t = g.time || ''; return !t ? null : t < '20:00' ? 'early' : t < '21:30' ? 'm840' : t < '23:00' ? 'm1005' : 'late'; };
-  F.push({ id: 'time', label: 'Early Game', w: 0.45, lead: 'Early Bird', last: "Don't Talk to Me Before Coffee", test: g => slot(g) === 'early' },
+  F.push({ id: 'time', label: 'Early Game', w: 0.45, lead: 'Early Bird', test: g => slot(g) === 'early' },
     { id: 'time', label: '2nd Game', w: 0.5, test: g => slot(g) === 'm840' },
     { id: 'time', label: '3rd Game', w: 0.5, test: g => slot(g) === 'm1005' },
-    { id: 'time', label: 'Late Game', w: 0.45, lead: 'Night Owl', last: 'Sleepy Head', test: g => slot(g) === 'late' },
-    { id: 'time', label: '2nd and 3rd Games', w: 0.45, lead: 'Neutralian', last: 'Malcolm in the Middle', test: g => ['m840', 'm1005'].includes(slot(g)) },
-    { id: 'time', label: 'Early and Late Games', w: 0.45, lead: 'X-Tremist', last: 'Center Aisle', test: g => ['early', 'late'].includes(slot(g)) });
+    { id: 'time', label: 'Late Game', w: 0.45, lead: 'Night Owl', test: g => slot(g) === 'late' },
+    { id: 'time', label: '2nd and 3rd Games', w: 0.45, lead: 'Neutralian', test: g => ['m840', 'm1005'].includes(slot(g)) },
+    { id: 'time', label: 'Early and Late Games', w: 0.45, lead: 'X-Tremist', test: g => ['early', 'late'].includes(slot(g)) });
 
   const out = [];
   const push = (metric, filter, rows, extra = {}) => {
     if (SHOWN[filter.id]?.includes(metric)) return;
     if (['all', 'term'].includes(filter.id) && EVERY_SEASON.includes(metric)) return;
+    if (['win', 'gw', 'gws'].includes(metric) && ['wins', 'loss'].includes(filter.id)) return;   // win % in wins is always 100%
     const m = M[metric];
     if (filter.id === 'time' && !extra.min) extra = { ...extra, min: 'at least 7 games' };
-    // a slot with a "last" nickname keeps every qualifier (zeros too) to find who's last
-    const lastRows = filter.last ? rows.filter(r => r.v != null).sort((a, b) => m.asc ? a.v - b.v : b.v - a.v) : null;
     rows = rows.filter(r => r.v != null && (m.asc || m.signed ? true : r.v > 0));
-    if (!rows.length && !lastRows?.length) return;
+    if (!rows.length) return;
     rows.sort((a, b) => m.asc ? a.v - b.v : b.v - a.v);
-    out.push({ metric, m, filter, rows, lastRows, ...extra });
+    out.push({ metric, m, filter, rows, ...extra });
   };
   const add = (o, k, v = 1) => { o[k] = (o[k] || 0) + v; };
   for (const f of F) {
@@ -211,7 +210,7 @@ export function boards(ix, C) {
     const skRows = k => withDet(k, Object.entries(S).map(([p, r]) => ({ p, v: r[k] })));
     for (const k of ['g', 'a', 'gwg', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
     // primary / secondary assists and unassisted goals (owner): counted only from goals whose assists are known goal by goal
-    for (const k of ['a1', 'a2', 'unast']) push(k, f, skRows(k), { min: f.id === 'time' ? 'at least 7 games · goals with assists tied to them' : 'goals with assists tied to them' });
+    for (const k of ['a1', 'a2', 'unast']) push(k, f, skRows(k), f.id === 'time' ? { min: 'at least 7 games' } : {});
     push('pts', f, withDet('pts', Object.entries(S).map(([p, r]) => ({ p, v: r.g + r.a }))));
     // per-game rates, skaters and goalies alike (owner): 21 games over all games (a career), 7 per season played over a term
     // (3 Fall seasons → 21 Fall games), 3 playoff games, no minimum in championship games, 7 games for every other filter
@@ -289,11 +288,10 @@ export function boards(ix, C) {
   push('bg', ALL, best(x => x.sk.map(p => [p, x.goals[p] || 0]), ['G', 'A']));
   push('ba', ALL, best(x => x.sk.map(p => [p, x.ast[p] || 0]), ['G', 'A']));
   push('bsv', ALL, best(x => x.g.goalie && x.saves != null ? [[x.g.goalie, x.saves]] : [], ['GA', 'SA', 'Saves']));
-  // Dynamic Duo: goals where one of the two scored and the other assisted, either way round. Only games whose assists are
-  // recorded goal by goal count (most logged games list the game's assists without saying which goal).
-  { const paired = facts.filter(x => !(x.g.assists_unpaired || []).length && x.g.goals.length);
-    const pr = {}, goalsOf = {}; for (const x of paired) for (const q of x.g.goals) for (const a of [...new Set([q.a1, q.a2])]) if (a && a !== q.scorer) { const k = [q.scorer, a].sort().join('|'); add(pr, k); (goalsOf[k] ||= []).push([x, q]); }
-    push('duo', { id: 'paired', label: `Games with assists recorded goal by goal (${paired.length})`, w: 0.3 }, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v,
+  // Dynamic Duo: goals where one of the two scored and the other assisted, either way round, over every goal whose
+  // assists are known (the game has none left untied to a goal, or the goal was paired from its video).
+  { const pr = {}, goalsOf = {}; for (const x of facts) for (const q of x.g.goals.filter(q => !(x.g.assists_unpaired || []).length || q.assists_from)) for (const a of [...new Set([q.a1, q.a2])]) if (a && a !== q.scorer) { const k = [q.scorer, a].sort().join('|'); add(pr, k); (goalsOf[k] ||= []).push([x, q]); }
+    push('duo', { ...ALL }, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v,
       det: () => ({ head: ['Date', 'Opponent', 'Result', 'Scored', 'Assisted'], rows: goalsOf[k].map(([x, q]) => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, { p: q.scorer }, { ps: [q.a1, q.a2].filter(Boolean) }]), foot: [plural(v, 'goal'), '', '', '', ''] }) }))); }
   // season totals, every season (before the game log too)
   const lines = []; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l && l.gp) lines.push({ s, p: e.player, l, pos: e.pos }); }
@@ -342,7 +340,25 @@ export function boards(ix, C) {
   return out;
 }
 
-// Every top-3 finish for each player, best first.
+// Nicknames that are names: the card sentence leaves out "the" before them (owner).
+export const NAMES = new Set(['Shooter McGavin', 'Johnny Appleseed', '2026 Connor McDavid', 'Malus Sieversii', 'Tommy Tightwad', 'Mr. Nice Guy', 'Dorothy', 'Malcolm in the Middle']);
+// Filter nicknames (owner's doc "Spotlight nicknames"): put in front of the leader's stat nickname.
+const TERM_NICK = { Winter: 'Seasonal Optimist', Summer: 'Beach Bum', Fall: 'Pumpkin Spiced Latte' };
+const FILTER_NICK = { home: 'Homecoming King', away: 'Road Warrior', wins: 'Front Runner', loss: "Cap'n of a Sinking Ship", close: 'Tommy Tightwad', champS: 'Ship Leader' };
+const METRIC_NICK = { bgp: 'Goliath Killer', bot: 'Bottom Feeder', ben: 'Mr. Nice Guy', dpts: 'Lockdown Defender' };
+export function filterNick(b) {
+  if (METRIC_NICK[b.metric]) return METRIC_NICK[b.metric];
+  if (b.filter.lead) return b.filter.lead;
+  if (b.filter.id === 'term' || b.filter.id === 'termAll') return TERM_NICK[b.filter.label.split(' ')[0]] || null;
+  return FILTER_NICK[b.filter.id] || null;
+}
+// The card's sentence: "[Player] is the [Filter nickname]'s [Stat nickname]", "the" left out before a name; the stat
+// nickname alone when the filter has none; "are" for a pair (owner).
+export function sentence(b, names) {
+  const fn = filterNick(b), sn = b.m.nick, art = x => NAMES.has(x) ? '' : 'the ';
+  return { lead: `${names.join(' and ')} ${names.length > 1 ? 'are' : 'is'} ${art(fn || sn)}`.trimEnd(), nick: fn ? `${fn}'s ${sn}` : sn };
+}
+// Every stat each player leads (or shares the lead in), best first.
 export function candidates(bds, inRotation = () => true) {
   const by = {};
   for (const b of bds) {
@@ -354,17 +370,8 @@ export function candidates(bds, inRotation = () => true) {
       const rank = better(r) + 1;
       const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
       const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
-      const nick = b.filter.lead ? `${b.filter.lead}'s ${b.m.nick}` : b.m.nick;
+      const fn = filterNick(b), nick = fn ? `${fn}'s ${b.m.nick}` : b.m.nick;
       for (const p of r.pair || [r.p]) (by[p] ||= []).push({ b, r, rank, score, tied: atOrAbove(r) - rank, nick });
-    }
-    // last place (time slots with a "last" nickname, owner): the worst value among everyone who qualified; ties all count.
-    // Not when only one player qualified or everyone has the same value, and not a count of zero (0 hat tricks shared by a
-    // dozen players isn't last in anything).
-    const L = b.lastRows;
-    if (L && L.length >= 2 && L[0].v !== L.at(-1).v && (b.m.rate || b.m.asc || L.at(-1).v > 0)) {
-      const worst = L.at(-1).v, at = L.filter(x => x.v === worst);
-      for (const r of at) (by[r.p] ||= []).push({ b, r, rank: L.length, last: true, score: b.filter.w + (b.m.kind || 0) + 0.4 + (at.length > 1 ? 0.3 : 0),
-        tied: at.length - 1, nick: `${b.filter.last}'s ${b.m.nick}` });
     }
   }
   // a Dynamic Duo row goes to only one of the two, so the pair isn't spotlighted twice a cycle: a player in the rotation over
