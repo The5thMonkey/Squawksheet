@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=0d73ed3f19';
-import * as SP from './spotlight.js?v=0d73ed3f19';
-import * as C from './core.js?v=0d73ed3f19';
+import * as TR from './trophies.js?v=a343763d90';
+import * as SP from './spotlight.js?v=a343763d90';
+import * as C from './core.js?v=a343763d90';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -331,6 +331,8 @@ function iceSVG(home) {
     : `<circle cx="${cx}" cy="170" r="132" fill="#fff" opacity=".8"/><text x="${cx}" y="184" text-anchor="middle" font-family="var(--head, sans-serif)" font-size="42" font-weight="700" fill="#1f5fbf" opacity=".7">DIV 4</text>`;
   return `<svg class="ng-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="ngIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#e3edf5"/></linearGradient>
+      <pattern id="ngMesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 H7 M0 0 V7" stroke="#8d99a6" stroke-width="1.1" fill="none"/></pattern>
+      <filter id="ngSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
       <clipPath id="ngLogo"><circle cx="${cx}" cy="170" r="132"/></clipPath><clipPath id="ngRink"><path d="${rink}"/></clipPath></defs>
     <g clip-path="url(#ngRink)">
       <rect width="${W}" height="${H}" fill="url(#ngIce)"/>
@@ -342,12 +344,29 @@ function iceSVG(home) {
       <circle cx="${cx - 220}" cy="370" r="10" fill="#d6323a"/><circle cx="${cx + 220}" cy="370" r="10" fill="#d6323a"/>
       ${circle(cx - 220, 860)}${circle(cx + 220, 860)}
       <rect x="0" y="1058" width="${W}" height="5" fill="#d6323a"/>
-      <path d="M${cx - 60} 1060 A60 60 0 0 1 ${cx + 60} 1060 Z" fill="#a9d3f3" stroke="#d6323a" stroke-width="4"/>
-      <rect x="${cx - 30}" y="1060" width="60" height="38" rx="8" fill="#fff" stroke="#d6323a" stroke-width="6"/>
-      <path d="M${cx - 22} 1066 v26 M${cx - 8} 1066 v26 M${cx + 6} 1066 v26 M${cx + 20} 1066 v26" stroke="#c9ced4" stroke-width="2"/>
+      ${goalCrease(cx, 1060.5)}
     </g>
     <path d="${rink}" fill="none" stroke="#16212b" stroke-width="10"/>
   </svg>`;
+}
+// The crease and the net seen from above, to scale (the ice is 10 units a foot). NHL measurements: the crease is a 6 ft
+// radius arc closed by two lines 4 ft either side of centre, 4.5 ft long, with small marks 4 ft out; the goal mouth is 6 ft
+// between the posts; the frame's base (white) runs 40 in deep and flares past the posts; the top frame (red) runs back
+// about 22 in from the crossbar, with the netting stretched between them.
+function goalCrease(cx, gy) {
+  const k = 10 / 12, X = i => (cx + i * k).toFixed(1), Y = i => (gy + i * k).toFixed(1), pt = (x, y) => `${X(x)} ${Y(y)}`;
+  const base = `M${pt(-37, 0)} L${pt(-44, 16)} Q${pt(-47, 24)} ${pt(-43, 32)} Q${pt(-38, 40)} ${pt(-28, 40)} L${pt(28, 40)} Q${pt(38, 40)} ${pt(43, 32)} Q${pt(47, 24)} ${pt(44, 16)} L${pt(37, 0)}`;
+  const top = `M${pt(-37, 0)} Q${pt(-38, 18)} ${pt(-28, 21)} L${pt(28, 21)} Q${pt(38, 18)} ${pt(37, 0)}`;
+  const crease = `M${pt(-48, 0)} V${Y(-54)} A72 72 0 0 1 ${X(48)} ${Y(-54)} V${Y(0)} Z`.replace(/A72 72/, `A${(72 * k).toFixed(1)} ${(72 * k).toFixed(1)}`);
+  return `<path d="${crease}" fill="#9fcdf0" opacity=".85"/><path d="${crease}" fill="none" stroke="#d6323a" stroke-width="2.5"/>
+      <path d="M${pt(-48, -48)} h${(5 * k).toFixed(1)} M${pt(48, -48)} h${(-5 * k).toFixed(1)}" stroke="#d6323a" stroke-width="2.5"/>
+      <path d="${base} Z" fill="#1d2a36" opacity=".28" transform="translate(3 6)" filter="url(#ngSoft)"/>
+      <path d="${base} Z" fill="#f4f7fa" opacity=".9"/><path d="${base} Z" fill="url(#ngMesh)" opacity=".75"/>
+      <path d="${top} Z" fill="#fff" opacity=".55"/><path d="${top} Z" fill="url(#ngMesh)" opacity=".55"/>
+      <path d="${base}" fill="none" stroke="#fff" stroke-width="4.5"/><path d="${base}" fill="none" stroke="#9aa6b2" stroke-width="1.2"/>
+      <path d="${top}" fill="none" stroke="#c8102e" stroke-width="3"/>
+      <path d="M${pt(-37, 0)} L${pt(37, 0)}" stroke="#c8102e" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="${X(-37)}" cy="${Y(0)}" r="2.6" fill="#a50d26"/><circle cx="${X(37)}" cy="${Y(0)}" r="2.6" fill="#a50d26"/>`;
 }
 function milestoneHtml() {
   const ms = C.milestones(IX);
