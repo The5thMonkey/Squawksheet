@@ -124,13 +124,13 @@ export function parseRoster(html) {
     const link = tr.match(/<a[^>]+href="[^"]*\/(?:roster_players|roster\/show|player)[^"]*"[^>]*>\s*([^<]{2,})<\/a>/i)
       || tr.match(/class="[^"]*\bname\b[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*([^<]{2,})</i);
     if (!link) continue;
-    const name = decode(link[1]).replace(/\s+/g, ' ');
+    const raw = decode(link[1]).replace(/\s+/g, ' '), name = raw.replace(/\s*-?\s*\((?:C|A|G)\)\s*$/i, '').trim();   // "Morgan Stauffer - (C)"
     if (!/[a-z]/i.test(name) || /^(name|player|roster)$/i.test(name) || seen.has(name.toLowerCase())) continue;
     seen.add(name.toLowerCase());
     const cells = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m => decode(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim());
     const number = cells.find(c => /^#?\d{1,3}$/.test(c))?.replace('#', '') ?? null;
     const text = cells.join(' ');
-    players.push({ name, number, captain: /\bcaptain\b|\(c\)/i.test(text), pos: cells.find(c => /^(F|D|G|C|LW|RW|W|Forward|Defense|Defence|Goalie|Goaltender)$/i.test(c)) || null });
+    players.push({ name, number, captain: /\bcaptain\b|\(c\)/i.test(text + ' ' + raw), pos: cells.find(c => /^(F|D|G|C|LW|RW|W|Forward|Defense|Defence|Goalie|Goaltender)$/i.test(c)) || null });
   }
   return players;
 }

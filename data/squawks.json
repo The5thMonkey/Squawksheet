@@ -17430,7 +17430,25 @@
     "value": null,
     "team": "FIC"
    },
-   "keg_roster_url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525"
+   "keg_roster_url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525",
+   "keg_captain": "Morgan Stauffer",
+   "keg_roster": [
+    "Kari Wiborg",
+    "Michael Blaufuss",
+    "Ann Kallin",
+    "Paul Coleman",
+    "Garrett Mattson",
+    "Sarah Olson",
+    "Jakub Husek",
+    "Cameron Passmore",
+    "Justin Cong",
+    "Yehuda Snir",
+    "Karl Schuler",
+    "Zachary Bischof",
+    "Philip Sundblad",
+    "David Ashe",
+    "Daniel Urban"
+   ]
   }
  ],
  "league_games": [
