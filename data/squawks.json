@@ -32,7 +32,7 @@
    "SquawkSheet (season tabs, Overview, Awards, Squawkey-Reference, Careers)",
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "repo": "The5thMonkey/Squawksheet"
  },
  "teams": {
@@ -23884,6 +23884,36 @@
    "playoff": false,
    "championship": false,
    "source_id": "46101472"
+  },
+  {
+   "season": "F26",
+   "date": "2026-12-18",
+   "time": null,
+   "home": "FIC",
+   "away": "CHF",
+   "home_score": 4,
+   "away_score": 0,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": "Home",
+   "playoff": true,
+   "championship": false
+  },
+  {
+   "season": "F26",
+   "date": "2026-12-18",
+   "time": null,
+   "home": "AMW",
+   "away": "NOR",
+   "home_score": 3,
+   "away_score": 2,
+   "home_shots": null,
+   "away_shots": null,
+   "ot": null,
+   "winner": "Home",
+   "playoff": true,
+   "championship": false
   }
  ],
  "legacy": {
