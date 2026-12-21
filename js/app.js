@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=66e2527552';
-import * as SP from './spotlight.js?v=66e2527552';
-import * as C from './core.js?v=66e2527552';
+import * as TR from './trophies.js?v=0d73ed3f19';
+import * as SP from './spotlight.js?v=0d73ed3f19';
+import * as C from './core.js?v=0d73ed3f19';
 
 const $app = document.getElementById('app');
 let IX = null;

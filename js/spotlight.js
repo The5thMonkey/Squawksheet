@@ -189,21 +189,22 @@ export function boards(ix, C) {
     // (primary and unassisted goals are left out: most logged games list assists for the game, not goal by goal)
     for (const k of ['g', 'a', 'gwg', 'mpg', 'mgg', 'hat', 'stars', 'first', 'pim', 'gp']) push(k, f, skRows(k));
     push('pts', f, withDet('pts', Object.entries(S).map(([p, r]) => ({ p, v: r.g + r.a }))));
-    // per-game rates (owner): 21 games over all games (a career), 7 per season played over a term (3 Fall seasons → 21 Fall
-    // games), 7 games for every other filter
+    // per-game rates, skaters and goalies alike (owner): 21 games over all games (a career), 7 per season played over a term
+    // (3 Fall seasons → 21 Fall games), 3 playoff games, no minimum in championship games, 7 games for every other filter
     const nSeasons = r => new Set(r.list.map(x => x.g.season)).size;
-    const need = r => f.id === 'all' ? 21 : f.id === 'term' ? 7 * nSeasons(r) : 7;
-    const minTxt = f.id === 'all' ? 'at least 21 games' : f.id === 'term' ? 'at least 7 games per season played' : 'at least 7 games';
+    const need = r => f.id === 'all' ? 21 : f.id === 'term' ? 7 * nSeasons(r) : f.id === 'po' ? 3 : f.id === 'champ' ? 1 : 7;
+    const minTxt = f.id === 'all' ? 'at least 21 games' : f.id === 'term' ? 'at least 7 games per season played' : f.id === 'po' ? 'at least 3 playoff games' : f.id === 'champ' ? '' : 'at least 7 games';
     const rated = Object.entries(S).filter(([, r]) => r.gp >= need(r));
     push('gpg', f, withDet('gpg', rated.map(([p, r]) => ({ p, v: r.g / r.gp, n: r.gp }))), { min: minTxt });
     push('ppg', f, withDet('ppg', rated.map(([p, r]) => ({ p, v: (r.g + r.a) / r.gp, n: r.gp }))), { min: minTxt });
     push('win', f, withDet('win', rated.map(([p, r]) => ({ p, v: r.w / r.gp, n: r.gp }))), { min: minTxt });
-    push('ag', f, withDet('ag', Object.entries(S).filter(([, r]) => r.gp >= 7 && r.g >= 1).map(([p, r]) => ({ p, v: r.a / r.g }))), { min: 'at least 7 games' });
+    push('ag', f, withDet('ag', Object.entries(S).filter(([, r]) => r.gp >= need(r) && r.g >= 1).map(([p, r]) => ({ p, v: r.a / r.g }))), { min: minTxt });
     const glRows = (k, mk) => withDet(mk, Object.entries(Gl).map(([p, r]) => ({ p, v: r[k] })));
     push('gw', f, glRows('w', 'gw')); push('gso', f, glRows('so', 'gso')); push('sv', f, glRows('sv', 'sv')); push('low', f, glRows('low', 'low'));
-    const gMax = Math.max(0, ...Object.values(Gl).map(r => r.gp)), gMin = Math.max(2, Math.ceil(gMax * 0.3));
-    push('gaa', f, withDet('gaa', Object.entries(Gl).filter(([, r]) => r.gp >= gMin).map(([p, r]) => ({ p, v: r.ga / r.gp }))), { min: `at least ${gMin} games in goal` });
-    push('svp', f, withDet('svp', Object.entries(Gl).filter(([, r]) => r.svGames >= gMin).map(([p, r]) => ({ p, v: r.sv / (r.sv + r.gaS) }))), { min: `at least ${gMin} games with shots` });
+    // goalies: the same minimums, counted in games in goal (SV%: games in goal with shots recorded)
+    const gTxt = minTxt && minTxt.replace(/games?( per season played)?$/, m => `${m.replace(/ per season played/, '')} in goal${/per season/.test(m) ? ' per season played' : ''}`);
+    push('gaa', f, withDet('gaa', Object.entries(Gl).filter(([, r]) => r.gp >= need(r)).map(([p, r]) => ({ p, v: r.ga / r.gp }))), { min: gTxt });
+    push('svp', f, withDet('svp', Object.entries(Gl).filter(([, r]) => r.svGames >= need(r)).map(([p, r]) => ({ p, v: r.sv / (r.sv + r.gaS) }))), { min: gTxt && gTxt + ' (with shots)' });
   }
   // streaks and single-game bests over every logged game, in date order
   const ALL = F[0];
