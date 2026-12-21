@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=9ee2d85c10';
-import * as SP from './spotlight.js?v=9ee2d85c10';
-import * as C from './core.js?v=9ee2d85c10';
+import * as TR from './trophies.js?v=007cad363b';
+import * as SP from './spotlight.js?v=007cad363b';
+import * as C from './core.js?v=007cad363b';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -237,11 +237,11 @@ function nextGameExtras(next, cur, lineup) {
   </div>`;
 }
 // ---------- player spotlight (home page, while there's no next game) ----------
-// One player a day, changing at midnight Pacific, with a stat they're top 3 in (js/spotlight.js finds it).
+// One player a day, changing at midnight Pacific, with a stat they lead or share the lead in (js/spotlight.js finds it).
 let SPOT = null;   // boards are worked out once per page load
 function spotlightCard() {
   if (!SPOT) { const pool = SP.pool(IX, C), on = new Set(pool); SPOT = { by: SP.candidates(SP.boards(IX, C), p => on.has(p)), pool }; }
-  // players with no top-3 stat anywhere are skipped in the rotation
+  // players who lead nothing are skipped in the rotation
   const pool = SPOT.pool.filter(p => SPOT.by[p]?.length);
   const day = SP.laDay();
   if (!pool.length) return `<div class="card ng"><div class="ng-head"><div class="ng-top"><span class="ng-opp"><span>Player spotlight</span></span></div></div><div class="ng-ice">${iceSVG(null)}</div></div>`;
@@ -269,7 +269,7 @@ function spotlightCard() {
         <div class="sp-box">
           <div class="sp-nick">${esc(m.nick)}</div>
           <div class="sp-stat">${esc(m.name)}</div>
-          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div>
+          <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div>
           <div class="sp-val"><b>${esc(m.fmt(c.r.v))}</b></div>
           ${extra ? `<div class="sp-extra">${extra}</div>` : ''}
         </div>
@@ -298,7 +298,7 @@ function spotlightBack(c, who) {
   const num = h => !['Date', 'Opponent', 'Result', 'Season', 'Scored', 'Assisted', 'Pos'].includes(h);
   return `<div class="sp-bk-head"><div class="sp-nick">${esc(m.nick)}</div>
       <div class="sp-bk-who">${who.map(id => esc(pname(id))).join(' &amp; ')} · <b>${esc(m.fmt(c.r.v))}</b></div>
-      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}</div></div>
+      <div class="sp-filter">${esc(b.filter.label)}${b.min ? ` · ${esc(b.min)}` : ''}${c.tied > 0 && !b.qualify ? ` · tied for the lead with ${c.tied} other${c.tied > 1 ? 's' : ''}` : ''}</div></div>
     ${t ? `<div class="sp-bk-tw"><table class="sp-bk"><thead><tr>${t.head.map(h => `<th class="${num(h) ? '' : 'l'}">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>
       ${t.foot ? `<tfoot><tr>${t.foot.map((v, i) => `<td class="${num(t.head[i]) ? '' : 'l'}">${cell(v)}</td>`).join('')}</tr>${t.foot[0]?.sub ? `<tr class="sp-bk-subrow"><td class="l" colspan="${t.head.length}">${esc(t.foot[0].sub)}</td></tr>` : ''}</tfoot>` : ''}</table></div>` : '<p class="muted">No breakdown for this one.</p>'}

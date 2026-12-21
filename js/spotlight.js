@@ -1,7 +1,8 @@
 // Player spotlight: shown on the home page while there's no next game. One player a day (changes at midnight Pacific),
-// each with a stat they rank top 3 in. "Top 3" means at most three players are at or above their value, so a big tie
-// doesn't count. Stats are cut by filters (era, season, term, year, playoffs, home/away, opponent, wins/losses...) to find
-// something everyone leads in. Combinations already shown elsewhere on the site (season, career and vs-team tables) are
+// each with a stat they lead (owner): nobody has a better value; players tied for the lead all count, as co-leaders.
+// Stats are cut by filters (term, calendar year, playoffs, home/away, opponent, wins/losses...) to find something more
+// players lead in. No era filters (before / since the game log) and no single-season filters, except the best single
+// season compared with every player season (On Pace) (owner). Combinations already shown elsewhere on the site (season, career and vs-team tables) are
 // left out. Everything here is worked out in the browser from data/squawks.json; nothing is stored.
 
 const ORD = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
@@ -64,6 +65,9 @@ const M = {
   tgw:   { name: 'Goalie wins', nick: 'Winning Ways', fmt: v => plural(v, 'win') },
 };
 
+// Stats the old season sheets also have (GP, goals, assists): over all games or a term they come from every season's totals,
+// so the game-log versions (which would only cover Fall 2024 on) are left out there.
+const EVERY_SEASON = ['g', 'a', 'pts', 'gp', 'gpg', 'ppg', 'ag'];
 // Combinations the site already shows somewhere (season and career tables, team pages), so never spotlighted.
 const SHOWN = { all: ['gp', 'g', 'a', 'pts', 'ppg', 'gpg', 'pim', 'gw', 'gso', 'gaa', 'svp'], season: ['gp', 'g', 'a', 'pts', 'ppg', 'gpg', 'pim', 'gw', 'gso', 'gaa', 'svp'], opp: ['gp', 'g', 'a', 'pts', 'ppg', 'stars'] };
 
@@ -139,21 +143,23 @@ export function boards(ix, C) {
   const GLD = { gw: [ALLG, x => x.g.result === 'W'], gso: [ALLG, x => x.gaG === 0 && !C.shootoutLoss(x.g)], sv: [ALLG, x => x.saves > 0], low: [ALLG, x => x.gaG <= 1],
     gaa: [() => true, x => x.gaG > 0], svp: [x => x.saves != null, x => x.saves > 0] };
   // filters over logged games
-  const F = [{ id: 'all', label: 'Since Fall 2024', w: 0, test: () => true }];
-  for (const s of seasons) if ((ix.gamesBySeason[s.id] || []).some(C.final)) F.push({ id: 'season', label: s.name, w: 0.4, test: g => g.season === s.id });
-  for (const t of ['Winter', 'Summer', 'Fall']) F.push({ id: 'term', label: `${t} seasons, since Fall 2024`, w: 0.35, test: g => sOf(g.season)?.term === t });
-  F.push({ id: 'po', label: 'Playoffs, since Fall 2024', w: 0.3, test: g => g.playoff }, { id: 'reg', label: 'Regular season, since Fall 2024', w: 0.3, test: g => !g.playoff },
+  // Stats that only exist in the game log (Fall 2024 on) are compared over every logged game: that's all the data there is,
+  // so the cards don't say "since Fall 2024" (owner).
+  const F = [{ id: 'all', label: 'All games', w: 0, test: () => true }];
+  for (const t of ['Winter', 'Summer', 'Fall']) F.push({ id: 'term', label: `${t} seasons`, w: 0.35, test: g => sOf(g.season)?.term === t });
+  F.push({ id: 'po', label: 'Playoffs', w: 0.3, test: g => g.playoff }, { id: 'reg', label: 'Regular season', w: 0.3, test: g => !g.playoff },
     { id: 'champ', label: 'Championship games', w: 0.3, test: g => g.championship },
-    { id: 'home', label: 'Home games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'home' }, { id: 'away', label: 'Away games (from the league schedule), since Winter 2025', w: 0.5, test: g => ha[g.id] === 'away' },
-    { id: 'wins', label: 'In wins, since Fall 2024', w: 0.5, test: g => g.result === 'W' }, { id: 'loss', label: 'In losses, since Fall 2024', w: 0.5, test: g => g.result === 'L' || g.result === 'OTL' },
+    { id: 'home', label: 'Home games', w: 0.5, test: g => ha[g.id] === 'home' }, { id: 'away', label: 'Away games', w: 0.5, test: g => ha[g.id] === 'away' },
+    { id: 'wins', label: 'In wins', w: 0.5, test: g => g.result === 'W' }, { id: 'loss', label: 'In losses', w: 0.5, test: g => g.result === 'L' || g.result === 'OTL' },
     // one-goal games: decided by one goal or fewer, so ties count too (owner)
-    { id: 'close', label: 'One-goal games, since Fall 2024', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
+    { id: 'close', label: 'One-goal games', w: 0.5, test: g => Math.abs(g.gf - g.ga) <= 1 },
     { id: 'champS', label: 'Keg-winning seasons', w: 0.4, test: g => !!sOf(g.season)?.champion });
-  for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}, since Fall 2024`, w: 0.6, test: g => g.opponent === c });
+  for (const c of [...new Set(games.map(g => g.opponent))].sort()) F.push({ id: 'opp', label: `vs ${tname(c)}`, w: 0.6, test: g => g.opponent === c });
 
   const out = [];
   const push = (metric, filter, rows, extra = {}) => {
     if (SHOWN[filter.id]?.includes(metric)) return;
+    if (['all', 'term'].includes(filter.id) && EVERY_SEASON.includes(metric)) return;
     const m = M[metric]; rows = rows.filter(r => r.v != null && (m.asc || m.signed ? true : r.v > 0));
     if (!rows.length) return;
     rows.sort((a, b) => m.asc ? a.v - b.v : b.v - a.v);
@@ -186,7 +192,7 @@ export function boards(ix, C) {
     push('gpg', f, withDet('gpg', rated.map(([p, r]) => ({ p, v: r.g / r.gp, n: r.gp }))), { min: `at least ${minGP} games` });
     push('ppg', f, withDet('ppg', rated.map(([p, r]) => ({ p, v: (r.g + r.a) / r.gp, n: r.gp }))), { min: `at least ${minGP} games` });
     push('win', f, withDet('win', rated.map(([p, r]) => ({ p, v: r.w / r.gp, n: r.gp }))), { min: `at least ${minGP} games` });
-    push('ag', f, withDet('ag', Object.entries(S).filter(([, r]) => r.g >= 2 && r.g + r.a >= 6).map(([p, r]) => ({ p, v: r.a / r.g }))), { min: 'at least 2 goals and 6 points' });
+    push('ag', f, withDet('ag', Object.entries(S).filter(([, r]) => r.gp >= 7 && r.g >= 1).map(([p, r]) => ({ p, v: r.a / r.g }))), { min: 'at least 7 games' });
     const glRows = (k, mk) => withDet(mk, Object.entries(Gl).map(([p, r]) => ({ p, v: r[k] })));
     push('gw', f, glRows('w', 'gw')); push('gso', f, glRows('so', 'gso')); push('sv', f, glRows('sv', 'sv')); push('low', f, glRows('low', 'low'));
     const gMax = Math.max(0, ...Object.values(Gl).map(r => r.gp)), gMin = Math.max(2, Math.ceil(gMax * 0.3));
@@ -231,12 +237,12 @@ export function boards(ix, C) {
             `Difference: ${a - cp >= 0 ? '+' : ''}${n2(a - cp)} points per game.`,
             `${word} each season (final standings, or as they stand now for an unfinished season): ${seasonsIn.map(id => `${sName(id)}: ${[...(teamsBy[id] || [])].map(tname).join(', ')}`).join('; ')}.`];
           return t; } }; }); };
-  push('bgp', { id: 'allTime', label: 'Playoffs and games against each season\'s top 2, since Fall 2024', w: 0 },
+  push('bgp', { id: 'allTime', label: 'Playoffs and games against each season\'s top 2', w: 0 },
     diffRows(g => g.playoff || topT[g.season]?.has(g.opponent), g => g.playoff ? 'Playoff game' : 'Top 2 that season', topT, 'Top 2'), { min: 'at least 5 big games', qualify: r => r.v >= 0.15 });
   const bot = diffRows(g => !g.playoff && botT[g.season]?.has(g.opponent), () => 'Bottom 2 that season', botT, 'Bottom 2');
-  push('bot', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot.filter(r => r.v > 0), { min: 'at least 5 games' });
+  push('bot', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2', w: 0 }, bot.filter(r => r.v > 0), { min: 'at least 5 games' });
   // ranked among everyone, but only shown for a player below their career average (owner)
-  push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2, since Fall 2024', w: 0 }, bot, { min: 'at least 5 games', qualify: (r, top3) => top3 && r.v < 0 });
+  push('ben', { id: 'allTime', label: 'Regular-season games against each season\'s bottom 2', w: 0 }, bot, { min: 'at least 5 games', qualify: (r, top3) => top3 && r.v < 0 });
   const best = (f, cols) => { const b = {}; for (const x of facts) for (const [p, v] of f(x)) if (v > (b[p]?.v || 0)) b[p] = { p, v, game: x.g.id, x };
     return Object.values(b).map(({ x, ...r }) => ({ ...r, det: () => gameTable([x], r.p, cols) })); };
   push('bpts', ALL, best(x => x.sk.map(p => [p, (x.goals[p] || 0) + (x.ast[p] || 0)]), ['G', 'A', 'PTS']));
@@ -247,7 +253,7 @@ export function boards(ix, C) {
   // recorded goal by goal count (most logged games list the game's assists without saying which goal).
   { const paired = facts.filter(x => !(x.g.assists_unpaired || []).length && x.g.goals.length);
     const pr = {}, goalsOf = {}; for (const x of paired) for (const q of x.g.goals) for (const a of [...new Set([q.a1, q.a2])]) if (a && a !== q.scorer) { const k = [q.scorer, a].sort().join('|'); add(pr, k); (goalsOf[k] ||= []).push([x, q]); }
-    push('duo', { id: 'paired', label: `Games with assists recorded goal by goal (${paired.length} since Fall 2024)`, w: 0.3 }, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v,
+    push('duo', { id: 'paired', label: `Games with assists recorded goal by goal (${paired.length})`, w: 0.3 }, Object.entries(pr).map(([k, v]) => ({ p: k.split('|')[0], pair: k.split('|'), v,
       det: () => ({ head: ['Date', 'Opponent', 'Result', 'Scored', 'Assisted'], rows: goalsOf[k].map(([x, q]) => [{ g: x.g.id }, { t: x.g.opponent }, { r: x.g.id }, { p: q.scorer }, { ps: [q.a1, q.a2].filter(Boolean) }]), foot: [plural(v, 'goal'), '', '', '', ''] }) }))); }
   // season totals, every season (before the game log too)
   const lines = []; for (const s of seasons) for (const e of s.roster || []) { const l = C.skaterSeasonLine(ix, s, e.player); if (l && l.gp) lines.push({ s, p: e.player, l, pos: e.pos }); }
@@ -257,37 +263,35 @@ export function boards(ix, C) {
       foot: [{ count: plural(ls.length, 'season'), sub: shown.length < ls.length ? 'Only seasons with relevant stats shown' : '' }, '', ...['gp', 'g', 'a'].map(k => ls.reduce((t, x) => t + x.l[k], 0)), ls.reduce((t, x) => t + x.l.g + x.l.a, 0)] }; };
   const tot = (sel, k) => { const o = {}; for (const x of lines) if (sel(x)) add(o, x.p, k(x.l)); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => seasonTable(p, sel, l => k(l) > 0) })); };
   const first = seasons[0]?.name;
-  // ratios from season totals: goals per assist (at least 6 points and 1 assist) and assists per goal (6 points, 1 goal)
-  const ratio = (sel, num, den) => { const o = {}; for (const x of lines) if (sel(x)) { const r = o[x.p] ||= { g: 0, a: 0 }; r.g += x.l.g; r.a += x.l.a; }
-    return Object.entries(o).filter(([, r]) => r.g + r.a >= 6 && r[den] >= 1).map(([p, r]) => ({ p, v: r[num] / r[den], det: () => seasonTable(p, sel) })); };
+  // ratios from season totals: goals per assist and assists per goal, at least 7 games (half a season, owner) and at least
+  // one of whatever is divided by
+  const ratio = (sel, num, den) => { const o = {}; for (const x of lines) if (sel(x)) { const r = o[x.p] ||= { g: 0, a: 0, gp: 0 }; r.g += x.l.g; r.a += x.l.a; r.gp += x.l.gp; }
+    return Object.entries(o).filter(([, r]) => r.gp >= 7 && r[den] >= 1).map(([p, r]) => ({ p, v: r[num] / r[den], det: () => seasonTable(p, sel) })); };
   const legacyEnd = seasons.filter(s => s.tracking !== 'game-log').at(-1)?.name;
   const totalFilters = [
-    ...['Winter', 'Summer', 'Fall'].map(t => ({ f: { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, sel: x => x.s.term === t })),
+    ...['Winter', 'Summer', 'Fall'].map(t => ({ f: { id: 'termAll', label: `${t} seasons`, w: 0.35 }, sel: x => x.s.term === t })),
     ...[...new Set(seasons.map(s => s.year))].map(y => ({ f: { id: 'year', label: `Calendar year ${y} (${seasons.filter(s => s.year === y).map(s => s.term).join(', ')})`, w: 0.35 }, sel: x => x.s.year === y })),
-    ...(legacyEnd ? [{ f: { id: 'preLog', label: `${first} – ${legacyEnd} (before the game log)`, w: 0.3 }, sel: x => x.s.tracking !== 'game-log' }] : []),
-    { f: { id: 'allTime', label: `Every season, since ${first}`, w: 0 }, sel: () => true, only: ['dpts', 'tgpa', 'tag'] },
-    // single seasons: only what the season tables don't already show (points on defense, the two ratios)
-    ...seasons.map(s => ({ f: { id: 'season1', label: s.name, w: 0.45 }, sel: x => x.s === s, only: ['dpts', 'tgpa', 'tag'] })),
+    { f: { id: 'allTime', label: 'Every season', w: 0 }, sel: () => true, only: ['dpts', 'tgpa', 'tag'] },
   ];
   for (const { f, sel, only } of totalFilters) {
     const want = k => !only || only.includes(k);
     if (want('tg')) push('tg', f, tot(sel, l => l.g)); if (want('ta')) push('ta', f, tot(sel, l => l.a)); if (want('tpts')) push('tpts', f, tot(sel, l => l.g + l.a));
-    if (want('dpts')) push('dpts', f.id === 'allTime' ? { ...f, label: `Seasons listed on defense, since ${first}` } : { ...f, label: `${f.label}, seasons listed on defense` }, tot(x => sel(x) && x.pos === 'D', l => l.g + l.a));
-    if (want('tgpa')) push('tgpa', f, ratio(sel, 'g', 'a'), { min: 'at least 6 points' });
-    if (want('tag')) push('tag', f, ratio(sel, 'a', 'g'), { min: 'at least 6 points' });
+    if (want('dpts')) push('dpts', f.id === 'allTime' ? { ...f, label: 'Seasons listed on defense' } : { ...f, label: `${f.label}, seasons listed on defense` }, tot(x => sel(x) && x.pos === 'D', l => l.g + l.a));
+    if (want('tgpa')) push('tgpa', f, ratio(sel, 'g', 'a'), { min: 'at least 7 games' });
+    if (want('tag')) push('tag', f, ratio(sel, 'a', 'g'), { min: 'at least 7 games' });
   }
   { const b = {}; for (const x of lines) if (x.l.gp >= 8) { const v = x.l.g / x.l.gp; if (v > (b[x.p]?.v || 0)) b[x.p] = { p: x.p, v, season: x.s.name, det: () => seasonTable(x.p, y => y === x) }; }
-    push('pace', { id: 'allTime', label: `One season, since ${first}`, w: 0 }, Object.values(b), { min: 'at least 8 games that season' }); }
+    push('pace', { id: 'allTime', label: 'Best single season', w: 0 }, Object.values(b), { min: 'at least 8 games that season' }); }
   { const o = {}; for (const s of seasons) if (s.tracking === 'game-log') for (const p of Object.keys(ix.players)) {
       const a = C.skaterSeasonLine(ix, s, p), b = C.goalieSeasonLine(ix, s, p);   // a goalie's stars sit on the goalie line
       if ((a?.gp || 0) + (b?.gp || 0) > 0) { const r = o[p] ||= { n: 0, cup: 0, rows: [] }; const cup = (a?.cup || 0) + (b?.cup || 0); r.n++; r.cup += cup; r.rows.push([{ s: s.id }, (a?.gp || 0) + (b?.gp || 0), cup]); } }
-    push('glue', { id: 'allTime', label: 'Per season played, since Fall 2024', w: 0 }, Object.entries(o).filter(([, r]) => r.n >= 2).map(([p, r]) => ({ p, v: r.cup / r.n,
+    push('glue', { id: 'allTime', label: 'Per season played', w: 0 }, Object.entries(o).filter(([, r]) => r.n >= 2).map(([p, r]) => ({ p, v: r.cup / r.n,
       det: () => ({ head: ['Season', 'GP', 'Cup points'], rows: r.rows.filter(x => x[2] > 0), foot: [{ count: plural(r.n, 'season'), sub: r.rows.some(x => !x[2]) ? 'Only seasons with relevant stats shown' : '' }, r.rows.reduce((t, x) => t + x[1], 0), r.cup], notes: [`${r.cup} Cup points ÷ ${plural(r.n, 'season')} = ${n2(r.cup / r.n)} per season.`] }) })), { min: 'at least 2 seasons' }); }
   { const gls = []; for (const s of seasons) for (const e of s.roster || []) if (e.pos === 'G') { const l = C.goalieSeasonLine(ix, s, e.player); if (l && l.gp) gls.push({ s, p: e.player, l }); }
     const gTable = (p, sel) => { const ls = gls.filter(x => x.p === p && sel(x)), shown = ls.filter(x => x.l.w > 0);
       return { head: ['Season', 'GP', 'W', 'GA'], rows: shown.map(x => [{ s: x.s.id }, x.l.gp, x.l.w || 0, x.l.ga]), foot: [{ count: plural(ls.length, 'season'), sub: shown.length < ls.length ? 'Only seasons with relevant stats shown' : '' }, ...['gp', 'w', 'ga'].map(k => ls.reduce((t, x) => t + (x.l[k] || 0), 0))] }; };
     const gw = (sel) => { const o = {}; for (const x of gls) if (sel(x)) add(o, x.p, x.l.w || 0); return Object.entries(o).map(([p, v]) => ({ p, v, det: () => gTable(p, sel) })); };
-    for (const t of ['Winter', 'Summer', 'Fall']) push('tgw', { id: 'termAll', label: `${t} seasons, since ${first}`, w: 0.35 }, gw(x => x.s.term === t));
+    for (const t of ['Winter', 'Summer', 'Fall']) push('tgw', { id: 'termAll', label: `${t} seasons`, w: 0.35 }, gw(x => x.s.term === t));
     for (const y of [...new Set(seasons.map(s => s.year))]) push('tgw', { id: 'year', label: `Calendar year ${y}`, w: 0.35 }, gw(x => x.s.year === y)); }
   return out;
 }
@@ -299,8 +303,8 @@ export function candidates(bds, inRotation = () => true) {
     const better = r => b.m.asc ? b.rows.filter(x => x.v < r.v).length : b.rows.filter(x => x.v > r.v).length;
     const atOrAbove = r => b.m.asc ? b.rows.filter(x => x.v <= r.v).length : b.rows.filter(x => x.v >= r.v).length;
     for (const r of b.rows) {
-      const inTop3 = atOrAbove(r) <= 3;
-      if (b.qualify ? !b.qualify(r, inTop3) : !inTop3) { if (b.qualify) continue; break; }
+      const inTop3 = atOrAbove(r) <= 3, leads = better(r) === 0;
+      if (b.qualify ? !b.qualify(r, inTop3) : !leads) { if (b.qualify) continue; break; }
       const rank = better(r) + 1;
       const small = !b.m.rate && r.v <= 1 ? 0.8 : 0;          // "1 goal" is rarely worth a spotlight
       const score = (rank - 1) + b.filter.w + (b.m.kind || 0) + small + (b.m.rate && b.rows.length < 5 ? 0.6 : 0) + (atOrAbove(r) > rank ? 0.3 : 0);   // sharing the spot counts against it
