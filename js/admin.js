@@ -1,5 +1,5 @@
-import * as C from './core.js?v=19abe85cf1';
-import * as LU from './lineup.js?v=19abe85cf1';
+import * as C from './core.js?v=1cdf8c146e';
+import * as LU from './lineup.js?v=1cdf8c146e';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -119,6 +119,22 @@ document.addEventListener('keydown', e => {
 document.addEventListener('mousedown', e => {
   const to = placeOf(e.target.closest?.('input,select,textarea')), was = RENDERS; if (!to) return;
   setTimeout(() => { if (RENDERS !== was) focusOn(findPlace(to)); });
+}, true);
+// A button, link or checkbox pressed straight after editing a box: the redraw replaces it between press and release, so the
+// browser drops the click. Press the same one in the new form instead (not if the pointer was dragged away).
+let PRESS = null;
+document.addEventListener('mousedown', e => {
+  const t = e.target.closest?.('button,a[href],input[type=checkbox]') || e.target.closest?.('label')?.querySelector('input[type=checkbox]');
+  const at = e.button === 0 ? placeOf(t) : null;
+  PRESS = at && { at, was: RENDERS, x: e.clientX, y: e.clientY };
+}, true);
+document.addEventListener('mouseup', e => {
+  const p = PRESS; PRESS = null;
+  if (!p || RENDERS === p.was || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) return;
+  // whatever the browser might click now is something that moved under the pointer
+  const block = ev => { ev.stopImmediatePropagation(); ev.preventDefault(); };
+  window.addEventListener('click', block, { capture: true, once: true });
+  setTimeout(() => { window.removeEventListener('click', block, true); findPlace(p.at)?.click(); });
 }, true);
 function _render() { const pane = $('#pane'); pane.innerHTML = { game: gameTab, league: leagueTab, season: seasonTab, teams: teamsTab, players: playersTab, export: exportTab }[TAB](); }
 
