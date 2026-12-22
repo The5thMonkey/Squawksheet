@@ -1,6 +1,7 @@
-import * as TR from './trophies.js?v=15de511538';
-import * as SP from './spotlight.js?v=15de511538';
-import * as C from './core.js?v=15de511538';
+import * as TR from './trophies.js?v=a8fe31a846';
+import * as SP from './spotlight.js?v=a8fe31a846';
+import * as C from './core.js?v=a8fe31a846';
+import * as GATE from './gate.js?v=a8fe31a846';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -1079,13 +1080,14 @@ function route() {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + (page === 'season' ? 'seasons' : page === 'player' ? 'players' : page === 'team' ? 'opponents' : page)));
   if (focusEl) focusEl.scrollIntoView({ block: 'center' }); else if (!h.includes('#')) window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { if (IX) route(); });
 
-fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(async data => {
+  await GATE.unlock(data, $app);
   IX = C.index(data);
   document.getElementById('foot-meta').textContent = `${data.games.filter(C.final).length} logged games · ${data.players.length} players · data updated ${data.meta.updated || data.meta.migrated}`;
   route();
-}).catch(err => { $app.innerHTML = `<h1>Couldn't load data</h1><p>${esc(err)}</p><p class="muted">If you opened this file straight from disk, serve the folder instead (see README).</p>`; });
+}).catch(err => { document.body.classList.remove('locked'); $app.innerHTML = `<h1>Couldn't load data</h1><p>${esc(err)}</p><p class="muted">If you opened this file straight from disk, serve the folder instead (see README).</p>`; });
 
 // Hovering an abbreviated column header shows its full name after a second (see .has-tip in style.css).
 function headerTips(root) {

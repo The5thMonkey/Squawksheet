@@ -33,7 +33,8 @@
    "Squawks_Raw_Data (Skater/Goalie/Team Games)"
   ],
   "updated": "2026-12-22",
-  "repo": "The5thMonkey/Squawksheet"
+  "repo": "The5thMonkey/Squawksheet",
+  "gate": "pbkdf2$200000$1f444b1ed8c16b393160066d31bf8068$5fb792b1516c9321c6129e15f4a903fe4785ff323dff931a0bff7f3aa39e5ee5"
  },
  "teams": {
   "WSQ": "WinterSquawks",

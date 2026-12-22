@@ -1,5 +1,6 @@
-import * as C from './core.js?v=15de511538';
-import * as LU from './lineup.js?v=15de511538';
+import * as C from './core.js?v=a8fe31a846';
+import * as GATE from './gate.js?v=a8fe31a846';
+import * as LU from './lineup.js?v=a8fe31a846';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -67,7 +68,8 @@ window.addEventListener('input', e => { const t = e.target; if (t.dataset?.digit
 document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); switchTab(g.dataset.goto); } });
 
 // ---------- boot ----------
-fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(async d => {
+  await GATE.unlock(d, document.querySelector('main'));
   ORIGINAL = JSON.stringify(d); DATA = d;
   let d2 = null, d1 = null; try { d2 = JSON.parse(localStorage.getItem(DRAFT2_KEY) || 'null'); d1 = localStorage.getItem(DRAFT_KEY); } catch { }
   if (d2 && d2.data !== ORIGINAL) {
@@ -81,7 +83,7 @@ fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(d => 
     else try { localStorage.removeItem(DRAFT_KEY); } catch { }
   }
   reindex(); render();
-}).catch(err => updateStatus(`<span style="color:var(--red)">Couldn't load data/squawks.json: ${esc(err)}</span>`));
+}).catch(err => { document.body.classList.remove('locked'); updateStatus(`<span style="color:var(--red)">Couldn't load data/squawks.json: ${esc(err)}</span>`); });
 
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) switchTab(b.dataset.tab); });
 function switchTab(t) { TAB = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); render(); }
@@ -991,10 +993,21 @@ function changeSummary() {
   for (const c of Object.keys(DATA.teams)) if (!O.teams[c]) out.push(`Added team ${DATA.teams[c]} (${c})`);
   for (const c of Object.keys(O.teams)) if (!DATA.teams[c]) out.push(`Deleted team ${O.teams[c]} (${c})`);
   for (const c of Object.keys(DATA.teams)) if (O.teams[c] && (O.teams[c] !== DATA.teams[c] || JSON.stringify((O.team_colors || {})[c]) !== JSON.stringify((DATA.team_colors || {})[c]) || (O.team_logos || {})[c] !== (DATA.team_logos || {})[c])) out.push(`Edited team ${DATA.teams[c]}`);
+  if (O.meta.gate !== DATA.meta.gate) out.push('Changed the site password');
   const oa = Object.fromEntries((O.awards || []).map(a => [a.season, JSON.stringify(a)]));
   for (const a of DATA.awards || []) if (oa[a.season] !== JSON.stringify(a)) out.push(`${oa[a.season] ? 'Edited' : 'Added'} Division 4 awards for ${a.season}`);
   return out;
 }
+let PW_MSG = '';
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'pw-form') return; e.preventDefault();
+  const a = $('#pw-new').value.trim(), b = $('#pw-again').value.trim(), bad = t => { PW_MSG = `<span style="color:var(--red)">${t}</span>`; render(); $('#pw-new').focus(); };
+  if (!a) return bad('Type a new password first.');
+  if (a !== b) return bad('The two don\'t match. Type them again.');
+  if (DATA.meta.gate && await GATE.checkGate(DATA.meta.gate, a)) return bad('That\'s already the password.');
+  DATA.meta.gate = await GATE.makeGate(a); GATE.remember(DATA.meta.gate);
+  PW_MSG = '✓ New password ready. <b>It isn\'t live yet:</b> download and publish the data file above. Until then the old one still works.'; reindex(); render();
+});
 function exportTab() {
   const v = C.validate(DATA); const ch = changeSummary();
   return `<div class="card"><h2 style="margin-top:0">Save &amp; publish</h2>
@@ -1011,7 +1024,12 @@ function exportTab() {
     <li>Drop in the downloaded file. <b>It must be named exactly <code>squawks.json</code></b> so it replaces the old one. If your browser saved it as <code>squawks(1).json</code> or similar, rename it first, or delete older copies from your Downloads folder before downloading. Otherwise GitHub adds it as a new file and the site won't change (the automatic check will flag it).</li>
     <li>Write a short note (e.g. "F26 vs Fiction 11/20") and pick <b>Create a new branch… and start a pull request</b> (if you're the owner you can also commit straight to main).</li>
     <li>The automatic check runs on the pull request. If it's green and you approve, merge it. The site updates within a minute or two.</li>
-  </ol></div>`;
+  </ol></div>
+  <form class="card" id="pw-form" autocomplete="off"><h2 style="margin-top:0">Site password ${info('Visitors type this once per browser to see the site; this page uses the same one. A new password takes effect when you publish, and then everyone is asked again. It keeps casual visitors out, but the site\'s files on GitHub are public, so don\'t rely on it for anything secret and don\'t reuse a password from somewhere else.')}</h2>
+    <div class="row"><label>New password<input id="pw-new" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
+      <label>Type it again<input id="pw-again" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
+      <button class="btn" id="pw-set">Change password</button></div>
+    ${PW_MSG ? `<p class="small">${PW_MSG}</p>` : ''}</form>`;
 }
 document.addEventListener('click', e => {
   if (TAB !== 'export') return;

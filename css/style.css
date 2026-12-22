@@ -772,3 +772,10 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){ .sp-front,.sp-back{transition:none} }
 .sp-bk tfoot .sp-bk-subrow td{font-weight:400;font-size:.9em;color:#55606b;white-space:normal;border-top:0;padding-top:0}
 .sp-bk tfoot td{vertical-align:top}
+/* site password screen (js/gate.js) */
+body.locked header nav,body.locked .foot,body.locked main{display:none}
+.gate{max-width:340px;margin:12vh auto 2rem;padding:1.6rem 1.4rem;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center}
+.gate img{width:120px} .gate h1{margin:.4rem 0 1rem;font-size:1.5rem}
+.gate label{display:block;text-align:left;font-size:.8rem;font-weight:700;color:var(--mute);margin-bottom:.2rem}
+.gate-row{display:flex;gap:.5rem} .gate-row input{flex:1;min-width:0;font-size:16px}
+.gate-msg{color:var(--red);min-height:1.3em;margin:.6rem 0 0;font-size:.9rem}
