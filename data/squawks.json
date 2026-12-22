@@ -6457,7 +6457,7 @@
     "cup_leader": null,
     "result": null
    },
-   "result": null,
+   "result": "Round 1: 1-2 Puck Norris",
    "raw_team_season": {
     "games": 11,
     "w": 7,
@@ -17422,12 +17422,12 @@
    "runner_up": "AMW",
    "art_ross": {
     "name": "Jakub Husek",
-    "value": null,
+    "value": 48,
     "team": "FIC"
    },
    "rocket": {
     "name": "Jakub Husek",
-    "value": null,
+    "value": 26,
     "team": "FIC"
    },
    "keg_roster_url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525",
