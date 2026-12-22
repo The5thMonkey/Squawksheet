@@ -519,6 +519,23 @@ export const HEADER_TIPS = {
 // Career points-per-game leaderboard: minimum games played (3 full seasons of 14)
 export const PPG_MIN_GP = 42;
 export const normName = s => String(s || '').toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]/g, '');
+// A season's league top 5s from the league site's player stats: regular season + playoffs added together, matched
+// by the player's name (owner).
+// `stats` = { regular: { players }, playoffs: { players } } (tools/schedule.mjs). Points ties go to more goals, then fewer
+// games; goal ties to fewer games. `tied` lists players level with 5th place who didn't fit.
+export function combineLeaders(stats, n = 5) {
+  const by = new Map();
+  for (const k of ['regular', 'playoffs']) for (const p of stats[k]?.players || []) {
+    const id = normName(p.name), x = by.get(id) || by.set(id, { name: p.name, team: p.team, team_name: p.team_name, on: new Set(), gp: 0, g: 0, pts: 0 }).get(id);
+    x.team ||= p.team; x.on.add(p.team || normName(p.team_name));
+    x.gp += p.gp || 0; x.g += p.g || 0; x.pts += p.pts || 0;
+  }
+  const all = [...by.values()];
+  const top = (k, tie) => { const l = all.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k] || tie(a, b) || a.gp - b.gp || a.name.localeCompare(b.name));
+    return { rows: l.slice(0, n).map(x => ({ name: x.name, team: x.team, value: x[k] })), tied: l.slice(n).filter(x => x[k] === l[n - 1][k]).map(x => x.name), teams: l.slice(0, n).filter(x => !x.team).map(x => x.team_name || x.name) }; };
+  return { art_ross: top('pts', (a, b) => b.g - a.g), rocket: top('g', () => 0), players: all.length, multi: all.filter(x => x.on.size > 1).map(x => x.name) };
+}
+
 export const teamByName = (data, name) => { const n = normName(name); return n ? Object.keys(data.teams).find(k => normName(data.teams[k]) === n) || null : null; };
 
 export function teamColor(data, code) { return (data.team_colors || {})[code] || ['#e9edf1', '#333f42']; }

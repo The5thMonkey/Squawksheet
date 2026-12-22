@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=1cdf8c146e';
-import * as SP from './spotlight.js?v=1cdf8c146e';
-import * as C from './core.js?v=1cdf8c146e';
+import * as TR from './trophies.js?v=a1edf4f47b';
+import * as SP from './spotlight.js?v=a1edf4f47b';
+import * as C from './core.js?v=a1edf4f47b';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -576,7 +576,7 @@ function pageSeason(id) {
 function initials(pid, sid) { const p = P(pid); if (!p) return pid; return p.initials?.[sid] || p.name.split(' ').map(w => w[0]).join(''); }
 function leadersBlock(s) {
   const L = s.leaders || {}; if (!L.art_ross?.length && !L.rocket?.length) return '';
-  const li = arr => arr.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${tchip(x.team)}</td><td>${x.value ?? ''}</td></tr>`).join('');
+  const li = arr => arr.filter(x => x.name).map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${tchip(x.team)}</td><td>${x.value ?? ''}</td></tr>`).join('');
   return `<h2>League leaders</h2><div class="grid g2"><div class="tw"><table><thead><tr><th class="l">Art Ross (points)</th><th class="l">Team</th><th>PTS</th></tr></thead><tbody>${li(L.art_ross || [])}</tbody></table></div>
   <div class="tw"><table><thead><tr><th class="l">"Rocket" Richard (goals)</th><th class="l">Team</th><th>G</th></tr></thead><tbody>${li(L.rocket || [])}</tbody></table></div></div>`;
 }

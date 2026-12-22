@@ -6472,7 +6472,11 @@
    },
    "champion": false,
    "presidents": false,
-   "runner_up": false
+   "runner_up": false,
+   "stats_urls": {
+    "regular": "https://wicadulthockey.sportngin.com/stats/division_instance/599903?order_by=hkspts&order_dir=DESC&stat_tab=ice_hockey_skater&subseason=964738",
+    "playoffs": "https://wicadulthockey.sportngin.com/stats/division_instance/602173?subseason=966525"
+   }
   },
   {
    "id": "W27",

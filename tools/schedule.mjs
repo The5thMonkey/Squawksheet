@@ -143,9 +143,69 @@ async function kegRoster(a) {
   return { season: a.season, url: a.keg_roster_url, fetched_at: new Date().toISOString(), team, players };
 }
 
+// ---------- player stats, for the season's top 5 in points and goals ----------
+// Seasons with player stats links (stats_urls: { regular, playoffs }) get stats-<season>.json: every skater's GP, G, A and
+// PTS from each link. The stats entry page adds the two together when you click "Fill from links".
+// Columns are found by their headings, so their order doesn't matter. Tables without goals and points (goalies) are skipped.
+export function parseStats(html) {
+  const players = [], headings = [];
+  for (const t of html.match(/<table[\s\S]*?<\/table>/gi) || []) {
+    const rows = (t.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => [...r.matchAll(/<t[hd]([^>]*)>([\s\S]*?)<\/t[hd]>/gi)].map(m => ({ text: strip(m[2]), html: m[2] })));
+    const at = (r, re) => r.findIndex(c => re.test(c.text));
+    const hi = rows.findIndex(r => at(r, /^(player|name|player name)$/i) >= 0);
+    if (hi < 0) continue;
+    const h = rows[hi]; headings.push(h.map(c => c.text).join(' | '));
+    const N = at(h, /^(player|name|player name)$/i), T = at(h, /^(team|tm)$/i), G = at(h, /^(g|goals)$/i), A = at(h, /^(a|assists)$/i), P = at(h, /^(p|pts|points)$/i), GP = at(h, /^(gp|games|games played)$/i);
+    if (G < 0 || P < 0) continue;
+    const num = c => /^\d+$/.test(c?.text || '') ? +c.text : null;
+    for (const r of rows.slice(hi + 1)) {
+      if (r.length !== h.length || num(r[G]) == null || num(r[P]) == null) continue;
+      let name = r[N].text.replace(/^#?\d+\s+/, '').replace(/\s*-?\s*\((?:C|A|G)\)\s*$/i, '').trim();
+      if (/^[^,]+,\s*[^,]+$/.test(name)) name = name.split(',').map(x => x.trim()).reverse().join(' ');   // "Berry, Nick"
+      if (!/[a-z]/i.test(name) || /^totals?$/i.test(name)) continue;
+      const team_name = T >= 0 ? (r[T].html.match(/title="([^"]+)"/i)?.[1] || r[T].text) : '';
+      players.push({ name, team: byName[norm(team_name)] || byName[norm(r[T]?.text)] || null, team_name: decode(team_name), gp: num(r[GP]), g: num(r[G]), a: num(r[A]), pts: num(r[P]) });
+    }
+  }
+  return { players, headings };
+}
+// Links to the other pages of the same table (?page=2 …)
+export function statsPages(html, url) {
+  const here = new URL(url), pages = new Map();
+  for (const m of html.matchAll(/href="([^"]*[?&](?:amp;)?page=\d+[^"]*)"/gi)) {
+    let u; try { u = new URL(decode(m[1]), here); } catch { continue; }
+    if (u.host === here.host && u.pathname === here.pathname) pages.set(+u.searchParams.get('page'), u.href);
+  }
+  return pages;
+}
+async function statsFrom(url) {
+  if (new URL(url).host !== 'wicadulthockey.sportngin.com') throw new Error(`not a league site link: ${url}`);
+  const first = await get(url), pages = statsPages(first, url), seen = new Map(), headings = new Set();
+  const take = html => { const r = parseStats(html); r.headings.forEach(x => headings.add(x)); for (const p of r.players) seen.set(norm(p.name) + '|' + norm(p.team_name), p); return html; };
+  take(first);
+  // a long table only links to nearby pages, so keep adding pages as they turn up
+  const done = new Set([+(new URL(url).searchParams.get('page') || 1)]);
+  for (let n; (n = [...pages.keys()].sort((a, b) => a - b).find(k => !done.has(k))) != null && done.size < 40;) {
+    done.add(n); await sleep(400); const html = take(await get(pages.get(n)));
+    for (const [k, v] of statsPages(html, url)) if (!pages.has(k)) pages.set(k, v);
+  }
+  if (!seen.size) throw new Error(`no player stats found on ${url} (table headings: ${[...headings].join(' // ') || 'none'})`);
+  return { url, pages: done.size, headings: [...headings], players: [...seen.values()] };
+}
+async function seasonStats(s) {
+  const r = { season: s.id, fetched_at: new Date().toISOString(), regular: null, playoffs: null };
+  for (const k of ['regular', 'playoffs']) {
+    const url = s.stats_urls?.[k]; if (!url) continue;
+    try { r[k] = await statsFrom(url); console.log(`${s.id} ${k} stats: ${r[k].players.length} players, ${r[k].pages} page(s); ${r[k].headings.join(' // ')}`); }
+    catch (e) { r[k] = { url, error: e.message, players: [] }; console.error('✕', `${s.id} ${k} stats:`, e.message); r.failed = true; }
+  }
+  return r;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const list = data.seasons.filter(s => s.schedule_url && (!only || s.id === only));
-  if (!list.length && !(data.awards || []).some(a => a.keg_roster_url)) { console.log('No seasons have a league schedule link.'); process.exit(0); }
+  const statSeasons = data.seasons.filter(s => (s.stats_urls?.regular || s.stats_urls?.playoffs) && (!only || s.id === only));
+  if (!list.length && !statSeasons.length && !(data.awards || []).some(a => a.keg_roster_url)) { console.log('No seasons have a league schedule link.'); process.exit(0); }
   mkdirSync(out, { recursive: true });
   let failed = 0;
   for (const s of list) {
@@ -155,6 +215,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const a of (data.awards || []).filter(a => a.keg_roster_url)) {
     try { writeFileSync(`${out}/keg-${a.season}.json`, JSON.stringify(await kegRoster(a), null, 1) + '\n'); }
     catch (e) { console.error('✕', e.message); failed++; }
+  }
+  for (const s of statSeasons) {
+    const { failed: bad, ...r } = await seasonStats(s); if (bad) failed++;
+    writeFileSync(`${out}/stats-${s.id}.json`, JSON.stringify(r, null, 1) + '\n');
   }
   writeFileSync(`${out}/README.md`, 'Fetched automatically from the league site by tools/schedule.mjs. Do not edit; it is replaced on every run.\n');
   process.exit(failed ? 1 : 0);
