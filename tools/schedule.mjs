@@ -164,7 +164,7 @@ export function parseStats(html) {
       if (/^[^,]+,\s*[^,]+$/.test(name)) name = name.split(',').map(x => x.trim()).reverse().join(' ');   // "Berry, Nick"
       if (!/[a-z]/i.test(name) || /^totals?$/i.test(name)) continue;
       const team_name = T >= 0 ? (r[T].html.match(/title="([^"]+)"/i)?.[1] || r[T].text) : '';
-      players.push({ name, team: byName[norm(team_name)] || byName[norm(r[T]?.text)] || null, team_name: decode(team_name), gp: num(r[GP]), g: num(r[G]), a: num(r[A]), pts: num(r[P]) });
+      players.push({ id: r[N].html.match(/roster_players\/(\d+)/)?.[1] || null, name, team: byName[norm(team_name)] || byName[norm(r[T]?.text)] || null, team_name: decode(team_name), gp: num(r[GP]), g: num(r[G]), a: num(r[A]), pts: num(r[P]) });
     }
   }
   return { players, headings, skipped };
@@ -181,7 +181,7 @@ export function statsPages(html, url) {
 async function statsFrom(url) {
   if (new URL(url).host !== 'wicadulthockey.sportngin.com') throw new Error(`not a league site link: ${url}`);
   const first = await get(url), pages = statsPages(first, url), seen = new Map(), headings = new Set(), skipped = new Set();
-  const take = html => { const r = parseStats(html); r.headings.forEach(x => headings.add(x)); r.skipped.forEach(x => skipped.add(x)); for (const p of r.players) seen.set(norm(p.name) + '|' + norm(p.team_name), p); return html; };
+  const take = html => { const r = parseStats(html); r.headings.forEach(x => headings.add(x)); r.skipped.forEach(x => skipped.add(x)); for (const p of r.players) seen.set(p.id || norm(p.name) + '|' + norm(p.team_name), p); return html; };
   take(first);
   // a long table only links to nearby pages, so keep adding pages as they turn up
   const done = new Set([+(new URL(url).searchParams.get('page') || 1)]);
@@ -191,12 +191,12 @@ async function statsFrom(url) {
   }
   // the page shows 30 players at a time; if it gave no links to more pages, ask for them until nobody new turns up
   for (let n = 2; done.size === n - 1 && n <= 40; n++) {
-    const u = new URL(url), had = seen.size; u.searchParams.set('page', n); await sleep(400);
+    const u = new URL(url), had = seen.size, q = u.searchParams; q.set('page', n);
+    for (const [k, v] of [['order_by', 'hkspts'], ['order_dir', 'DESC'], ['stat_tab', 'ice_hockey_skater']]) if (!q.has(k)) q.set(k, v);   // without these the site ignores the page await sleep(400);
     try { take(await get(u.href)); } catch (e) { console.log(`  page ${n}: ${e.message}`); break; }
     if (seen.size === had) break; done.add(n);
   }
-  const more = [...new Set([...first.matchAll(/<a[^>]+href="([^"]*)"[^>]*>\s*(?:<[^>]+>\s*)*([^<]*)/gi)].filter(m => /next|last|all|more|^\d+$|»|›/i.test(m[2].trim()) || /page|limit|per/i.test(m[1].split('?')[1] || '')).map(m => m[2].trim() + ' ' + decode(m[1])))];
-  console.log(`  ${seen.size} players; skipped rows: ${[...skipped].join(' // ') || 'none'}; paging-like links: ${more.slice(0, 12).join(' , ') || 'none'}`);
+  console.log(`  ${seen.size} players; skipped rows: ${[...skipped].join(' // ') || 'none'}; same name twice: ${[...seen.values()].map(p => p.name).filter((x, i, a) => a.indexOf(x) !== i).join(', ') || 'none'}`);
   if (!seen.size) throw new Error(`no player stats found on ${url} (table headings: ${[...headings].join(' // ') || 'none'})`);
   return { url, pages: done.size, headings: [...headings], skipped: [...skipped], players: [...seen.values()] };
 }
