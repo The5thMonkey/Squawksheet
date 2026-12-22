@@ -1,6 +1,6 @@
-import * as TR from './trophies.js?v=78eff55e82';
-import * as SP from './spotlight.js?v=78eff55e82';
-import * as C from './core.js?v=78eff55e82';
+import * as TR from './trophies.js?v=15de511538';
+import * as SP from './spotlight.js?v=15de511538';
+import * as C from './core.js?v=15de511538';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -42,7 +42,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.vidbtn');
 const vidIcon = url => url ? `<a class="vid" href="${esc(url)}" target="_blank" rel="noopener" title="Goal video">▶</a>` : '';
 const seasonBadge = s => s.tracking === 'game-log'
   ? `<span class="pill ver" title="Game-by-game log">game log</span>`
-  : `<span class="pill unv" title="Season totals scraped from the old league site; not verifiable">unverified totals</span>`;
+  : '';
 
 function table(id, cols, rows, sort, opts = {}) {
   TABLES[id] = { cols, rows, sort: TABLES[id]?.sort ?? sort, opts };
@@ -749,7 +749,7 @@ function pagePlayer(pid) {
   const champs = (skc?.champs || gkc?.champs || 0), pres = (skc?.pres || gkc?.pres || 0);
   const skRows = (sk?.lines || []).map(l => ({ ...l, s: IX.seasonById[l.season] }));
   const gkRows = (gk?.lines || []).map(l => ({ ...l, s: IX.seasonById[l.season] }));
-  const sCol = { k: 'season', h: 'Season', l: 1, f: r => `${slink(r.season)} ${r.s.champion ? '🏆' : ''}${r.s.presidents ? '🥇' : ''} ${r.verified ? '' : '<span class="pill unv">unverified</span>'}`, v: r => r.s.year * 10 + C.TERM_ORDER[r.season[0]] };
+  const sCol = { k: 'season', h: 'Season', l: 1, f: r => `${slink(r.season)} ${r.s.champion ? '🏆' : ''}${r.s.presidents ? '🥇' : ''}`, v: r => r.s.year * 10 + C.TERM_ORDER[r.season[0]] };
   const log = [];
   for (const s of IX.seasons) for (const g of (IX.gamesBySeason[s.id] || []).filter(C.final)) {
     if (!g.roster.includes(pid) || C.isBackupGoalie(g, pid)) continue;
@@ -1005,7 +1005,7 @@ function pageAbout() {
   const verRows = IX.seasons.filter(s => s.tracking === 'game-log').map(s => ({ ...s, verification: C.verification(IX, s) })).map(s => `<tr><td class="l">${slink(s.id)}</td><td>${s.verification.goals}</td><td>${s.verification.video_linked}</td><td>${s.verification.goals ? Math.round(100 * s.verification.video_linked / s.verification.goals) + '%' : '–'}</td></tr>`).join('');
   return `<h1>About the data</h1>
   <div class="grid g2"><div class="card"><h3>Where the numbers come from</h3>
-  <dl class="kv"><dt><span class="pill unv">unverified totals</span></dt><dd>W22 – S24: season totals per player, scraped by hand from the old league site (now gone). Matches both old spreadsheets.</dd>
+  <dl class="kv"><dt>W22 – S24</dt><dd>Season totals per player, scraped by hand from the old league site (now gone). Matches both old spreadsheets.</dd>
   <dt><span class="pill ver">game log</span></dt><dd>F24 onward: every game, lineup, goal, assist and Squawk Cup selection. Where the old Squawk Sheet game logs and the Raw Data copy disagreed, the season tab was kept.</dd>
   <dt>▶ video</dt><dd>Goals with a link to their clip. Stats were tracked with LiveBarn video evidence from 9/27/24 to May 2026. The links are kept for reference.</dd>
   <dt>Points</dt><dd>2 per win, 1 per tie or OTL, in every season (the league used 3-point wins in F24).</dd>
