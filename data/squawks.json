@@ -6247,14 +6247,54 @@
      {
       "name": "Jakub Husek",
       "team": "FIC",
-      "value": null
+      "value": 48
+     },
+     {
+      "name": "David Ashe",
+      "team": "FIC",
+      "value": 29
+     },
+     {
+      "name": "Sei Harris",
+      "team": "WSQ",
+      "value": 20
+     },
+     {
+      "name": "Matthew Giardina",
+      "team": "AMW",
+      "value": 20
+     },
+     {
+      "name": "Nick Berry",
+      "team": "WSQ",
+      "value": 19
      }
     ],
     "rocket": [
      {
       "name": "Jakub Husek",
       "team": "FIC",
-      "value": null
+      "value": 26
+     },
+     {
+      "name": "David Ashe",
+      "team": "FIC",
+      "value": 16
+     },
+     {
+      "name": "Kevin Johnson",
+      "team": "HMR",
+      "value": 14
+     },
+     {
+      "name": "Christopher Weis",
+      "team": "NOR",
+      "value": 13
+     },
+     {
+      "name": "Jerad Klingsporn",
+      "team": "DKM",
+      "value": 13
      }
     ]
    },
@@ -17016,16 +17056,6 @@
    "presidents": "HMR",
    "stanley_keg": "AMW",
    "runner_up": "DKM",
-   "art_ross": {
-    "name": "Alexander Arding",
-    "value": 35,
-    "team": "HGZ"
-   },
-   "rocket": {
-    "name": "Alexander Arding",
-    "value": 24,
-    "team": "HGZ"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Andy Zirkle",
@@ -17052,16 +17082,6 @@
    "presidents": "AMW",
    "stanley_keg": "AMW",
    "runner_up": "NOR",
-   "art_ross": {
-    "name": "Q Bowman",
-    "value": 37,
-    "team": "WKD"
-   },
-   "rocket": {
-    "name": "Q Bowman",
-    "value": 25,
-    "team": "WKD"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Andy Zirkle",
@@ -17088,16 +17108,6 @@
    "presidents": "HMR",
    "stanley_keg": "AMW",
    "runner_up": "NOR",
-   "art_ross": {
-    "name": "Ryan Linnane",
-    "value": 23,
-    "team": "HMR"
-   },
-   "rocket": {
-    "name": "Evan Leistman",
-    "value": 14,
-    "team": "WSQ"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Andy Zirkle",
@@ -17124,16 +17134,6 @@
    "presidents": "HMR",
    "stanley_keg": "NOR",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Ryan Linnane",
-    "value": 36,
-    "team": "HMR"
-   },
-   "rocket": {
-    "name": "Ryan Linnane",
-    "value": 22,
-    "team": "HMR"
-   },
    "keg_roster": [
     "Nathanael Lind",
     "Patrick Bartshe",
@@ -17154,16 +17154,6 @@
    "presidents": "HMR",
    "stanley_keg": "DKM",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Johnny Andersen",
-    "value": 26,
-    "team": "WKD"
-   },
-   "rocket": {
-    "name": "Johnny Andersen",
-    "value": 16,
-    "team": "WKD"
-   },
    "keg_roster": [
     "William Lewis",
     "David Wiltz",
@@ -17185,16 +17175,6 @@
    "presidents": "WSQ",
    "stanley_keg": "HMR",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Ryan Linnane",
-    "value": 20,
-    "team": "HMR"
-   },
-   "rocket": {
-    "name": "Ryan Linnane",
-    "value": 15,
-    "team": "HMR"
-   },
    "keg_roster": [
     "Drew Liebert",
     "Shaun Guth",
@@ -17216,16 +17196,6 @@
    "presidents": "HMR",
    "stanley_keg": "WKD",
    "runner_up": "AMW",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 22,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 18,
-    "team": "AMW"
-   },
    "keg_roster": [
     "A bunch of old guys and all their college aged kids who conveniently were rostered come playoff time"
    ]
@@ -17235,16 +17205,6 @@
    "presidents": "AMW",
    "stanley_keg": "AMW",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 31,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 22,
-    "team": "AMW"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Andy Zirkle",
@@ -17270,49 +17230,19 @@
    "season": "F24",
    "presidents": "HMR",
    "stanley_keg": "WSQ",
-   "runner_up": "DKM",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 27,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Isaac Erickson",
-    "value": 15,
-    "team": "HMR"
-   }
+   "runner_up": "DKM"
   },
   {
    "season": "W25",
    "presidents": "DKM",
    "stanley_keg": "WSQ",
-   "runner_up": "NOR",
-   "art_ross": {
-    "name": "Nick Berry",
-    "value": 28,
-    "team": "WSQ"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 18,
-    "team": "AMW"
-   }
+   "runner_up": "NOR"
   },
   {
    "season": "S25",
    "presidents": "WSQ",
    "stanley_keg": "AMW",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 26,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 17,
-    "team": "AMW"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "William Elam",
@@ -17338,16 +17268,6 @@
    "presidents": "AMW",
    "stanley_keg": "AMW",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 36,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 28,
-    "team": "AMW"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Rob Elam",
@@ -17375,16 +17295,6 @@
    "presidents": "AMW",
    "stanley_keg": "AMW",
    "runner_up": "WSQ",
-   "art_ross": {
-    "name": "Mark Hilzenrath",
-    "value": 27,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Mark Hilzenrath",
-    "value": 18,
-    "team": "AMW"
-   },
    "keg_captain": "Matt Giardina",
    "keg_roster": [
     "Rob Elam",
@@ -17408,33 +17318,13 @@
    "season": "S26",
    "presidents": "AMW",
    "stanley_keg": "WSQ",
-   "runner_up": "AMW",
-   "art_ross": {
-    "name": "Calvin Berkebile",
-    "value": 23,
-    "team": "AMW"
-   },
-   "rocket": {
-    "name": "Calvin Berkebile",
-    "value": 12,
-    "team": "AMW"
-   }
+   "runner_up": "AMW"
   },
   {
    "season": "F26",
    "presidents": "FIC",
    "stanley_keg": "FIC",
    "runner_up": "AMW",
-   "art_ross": {
-    "name": "Jakub Husek",
-    "value": 48,
-    "team": "FIC"
-   },
-   "rocket": {
-    "name": "Jakub Husek",
-    "value": 26,
-    "team": "FIC"
-   },
    "keg_roster_url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525",
    "keg_captain": "Morgan Stauffer",
    "keg_roster": [

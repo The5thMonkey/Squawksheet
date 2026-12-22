@@ -1,6 +1,6 @@
-import * as C from './core.js?v=a8fe31a846';
-import * as GATE from './gate.js?v=a8fe31a846';
-import * as LU from './lineup.js?v=a8fe31a846';
+import * as C from './core.js?v=6545278328';
+import * as GATE from './gate.js?v=6545278328';
+import * as LU from './lineup.js?v=6545278328';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -493,10 +493,6 @@ function awardsForm(s) {
   const teams = (k, sel) => `<select data-a="${k}"><option value="">—</option>${Object.entries(DATA.teams).map(([c, n]) => `<option value="${c}" ${c === sel ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
   const st = s.standings_from_games ? C.computeStandings(DATA, s.id) : [];
   const lead = st[0]?.gp ? st[0].team : null;
-  const person = (k, label, unit) => `<div class="aw-person"><div class="aw-lab">${label}</div>
-    <label>Player<input data-a="${k}.name" list="aw-names" value="${esc(a[k]?.name || '')}"></label>
-    <label>${unit}<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:5rem" data-a="${k}.value" value="${a[k]?.value ?? ''}"></label>
-    <label>Team${teams(k + '.team', a[k]?.team)}</label></div>`;
   return `${head}
   <div class="row aw-row">
     <label>🥇 President's Trophy${teams('presidents', a.presidents)}</label>
@@ -504,14 +500,12 @@ function awardsForm(s) {
     <label>Runner-up (lost the final)${teams('runner_up', a.runner_up)}</label>
     ${lead && lead !== a.presidents ? `<button class="btn" id="a-lead" data-team="${lead}" title="First in the standings worked out from the games">Use standings leader: ${esc(DATA.teams[lead])}</button>` : ''}
   </div>
-  <div class="aw-people">${person('art_ross', 'Art Ross (most points)', 'Points')}${person('rocket', '"Rocket" Richard (most goals)', 'Goals')}</div>
   <div class="aw-keg"><div class="aw-lab">Stanley Keg engraving ${info('The names engraved on the Keg in the Trophy room. Paste the winning team\'s roster page from the league site (e.g. <code>https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525</code>) and publish. A GitHub job reads it (within a few minutes of publishing, and every morning); then come back, click <b>Fill from link</b> and publish again. You can also type or fix the names by hand. For a WinterSquawks win, leave the names empty to use the season roster.')}</div>
     <div class="row"><label style="flex:1;min-width:260px">Roster link (league site)<input data-a="keg_roster_url" value="${esc(a.keg_roster_url || '')}" placeholder="https://wicadulthockey.sportngin.com/roster/show/…"></label>
       ${a.keg_roster_url ? `<button class="btn" id="a-kegfill">Fill from link</button>` : ''}</div>
     ${KEG_MSG[s.id] ? `<p class="small">${KEG_MSG[s.id]}</p>` : ''}
     <div class="row"><label>Captain<input data-a="keg_captain" value="${esc(a.keg_captain || '')}"></label>
       <label style="flex:1;min-width:260px">Names (one per line, captain not included)<textarea data-a="keg_roster" rows="8">${esc((a.keg_roster || []).join('\n'))}</textarea></label></div></div>
-  <datalist id="aw-names">${[...new Set([...(DATA.awards || []).flatMap(x => [x.art_ross?.name, x.rocket?.name]), ...DATA.players.map(p => p.name)].filter(Boolean))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   <p class="small"><button class="x" id="a-del" title="Remove">✕</button> Remove ${esc(s.name)}'s awards</p>`;
 }
 // Keg roster: read keg-<season>.json, which the league-schedule GitHub job saves from the award's roster link
@@ -527,13 +521,14 @@ function leadersForm(s) {
       <td><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits style="width:4rem" data-ld="${k}.${i}.value" value="${x.value ?? ''}"></td>
       <td><button class="x" data-lddel="${k}.${i}" title="Remove">✕</button></td></tr>`).join('')}</tbody></table>
     <button class="btn" data-ldadd="${k}">+ Add player</button></div>`;
-  const top = k => (L[k] || []).find(x => x.name), off = a ? ['art_ross', 'rocket'].filter(k => { const t = top(k), w = a[k] || {}; return t && (t.name !== w.name || (t.value ?? null) !== (w.value ?? null) || (t.team || null) !== (w.team || null)); }) : [];
-  return `<h3 style="margin-top:1.2rem">League leaders: top 5 ${info('The two lists on the season page: most points (Art Ross) and most goals ("Rocket" Richard) in the division, regular season and playoffs added together. WinterSquawks players\' numbers come from our own game log, not the league site; they win ties, and a tie between two of them goes by last name. Paste the league site\'s <b>Player Stats</b> page for each and publish. A GitHub job reads them (within a few minutes of publishing, and every morning); then come back, click <b>Fill from links</b>, change anything you want, and publish again. Everything below can be typed by hand, with or without links.')}</h3>
+  const won = k => C.trophyWinner(DATA, s.id, k);
+  return `<h3 style="margin-top:1.2rem">League leaders: top 5 ${info('The two lists on the season page: most points (Art Ross) and most goals ("Rocket" Richard) in the division, regular season and playoffs added together. WinterSquawks players\' numbers come from our own game log, not the league site; they win ties, and a tie between two of them goes by last name. Paste the league site\'s <b>Player Stats</b> page for each and publish. A GitHub job reads them (within a few minutes of publishing, and every morning); then come back, click <b>Fill from links</b>, change anything you want, and publish again. Everything below can be typed by hand, with or without links. The top of each list also wins that trophy in the Trophy room, once a Stanley Keg winner is picked.')}</h3>
   <div class="row">${link('regular', 'Regular season player stats link', 'https://wicadulthockey.sportngin.com/stats/division_instance/…')}${link('playoffs', 'Playoff player stats link', 'https://wicadulthockey.sportngin.com/stats/division_instance/…')}
     ${u.regular || u.playoffs ? '<button class="btn" id="ld-fill">Fill from links</button>' : ''}</div>
   ${LEAD_MSG[s.id] ? `<p class="small">${LEAD_MSG[s.id]}</p>` : ''}
   <div class="grid g2">${table('art_ross')}${table('rocket')}</div>
-  ${off.length ? `<p class="small">The ${off.map(k => k === 'rocket' ? '"Rocket" Richard' : 'Art Ross').join(' and ')} winner in the awards above doesn't match the top of ${off.length > 1 ? 'these lists' : 'this list'}. <button class="btn" id="ld-award">Use the top of the list${off.length > 1 ? 's' : ''}</button></p>` : ''}`;
+  <p class="small muted">${won('art_ross') || won('rocket') ? `🏆 In the Trophy room: ${[['art_ross', 'Art Ross'], ['rocket', '"Rocket" Richard']].map(([k, n]) => won(k) ? `${n} <b>${esc(won(k).name)}</b>${won(k).value != null ? ` (${won(k).value})` : ''}` : '').filter(Boolean).join(', ')}. The top of each list wins the trophy; if two are level, the one listed first.` : 'The top of each list wins the Art Ross and "Rocket" Richard once a Stanley Keg winner is picked above.'}</p>
+  <datalist id="aw-names">${[...new Set([...DATA.seasons.flatMap(x => [...(x.leaders?.art_ross || []), ...(x.leaders?.rocket || [])].map(y => y.name)), ...DATA.players.map(p => p.name)].filter(Boolean))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
 }
 function leadersFill(sid) {
   const s = IX.seasonById[sid], u = s.stats_urls || {}, L = leadersOf(s), no = t => { throw new Error(t); };
@@ -620,10 +615,9 @@ document.addEventListener('change', e => {
   if (t.dataset.lurl) { const u = s.stats_urls ||= {}; u[t.dataset.lurl] = t.value.trim() || null; if (!u.regular && !u.playoffs) delete s.stats_urls; reindex(); return render(); }
   if (t.dataset.ld) { const [k, i, f] = t.dataset.ld.split('.'); leadersOf(s)[k][+i][f] = f === 'value' ? (t.value === '' ? null : +t.value) : f === 'name' ? t.value.trim() : t.value || null; reindex(); return render(); }
   if (t.dataset.a) {
-    const a = awardOf(s.id); const [k, sub] = t.dataset.a.split('.');
+    const a = awardOf(s.id), k = t.dataset.a;
     if (k === 'keg_roster') a[k] = t.value.split('\n').map(x => x.trim()).filter(Boolean);
-    else if (!sub) a[k] = t.value.trim() || null;
-    else { const o = a[k] ||= { name: null, value: null, team: null }; o[sub] = sub === 'value' ? (t.value === '' ? null : Math.max(0, Math.round(+t.value))) : (t.value.trim() || null); }
+    else a[k] = t.value.trim() || null;
     syncSeasonFlags(s); reindex(); return render();
   }
   if (t.dataset.s) {
@@ -651,14 +645,13 @@ document.addEventListener('click', e => {
     reindex(); S.id = id; S.msg = `${id} created.`; render();
   }
   if (t.id === 'a-add') {
-    (DATA.awards ||= []).push({ season: s.id, presidents: null, stanley_keg: null, runner_up: null, art_ross: { name: null, value: null, team: null }, rocket: { name: null, value: null, team: null } });
+    (DATA.awards ||= []).push({ season: s.id, presidents: null, stanley_keg: null, runner_up: null });
     DATA.awards.sort((x, y) => C.seasonSort({ id: x.season }, { id: y.season })); reindex(); render();
   }
   if (t.id === 'a-kegfill') { kegFill(s.id); return; }
   if (t.id === 'ld-fill') { leadersFill(s.id); return; }
   if (t.dataset.ldadd) { leadersOf(s)[t.dataset.ldadd].push({ name: '', team: null, value: null }); reindex(); return render(); }
   if (t.dataset.lddel) { const [k, i] = t.dataset.lddel.split('.'); leadersOf(s)[k].splice(+i, 1); reindex(); return render(); }
-  if (t.id === 'ld-award') { const a = awardOf(s.id); for (const k of ['art_ross', 'rocket']) { const x = leadersOf(s)[k].find(x => x.name); if (x) a[k] = { ...a[k], name: x.name, value: x.value ?? null, team: x.team || null }; } reindex(); return render(); }
   if (t.id === 'a-lead') { awardOf(s.id).presidents = t.dataset.team; syncSeasonFlags(s); reindex(); render(); }
   if (t.id === 'a-del') { if (confirm(`Remove all Division 4 awards for ${s.name}?`)) { DATA.awards.splice(DATA.awards.indexOf(awardOf(s.id)), 1); syncSeasonFlags(s); reindex(); render(); } }
   if (t.dataset.delr !== undefined) { if (confirm(`Remove ${pname(s.roster[+t.dataset.delr].player)} from the ${s.name} roster? Their games stay.`)) { s.roster.splice(+t.dataset.delr, 1); reindex(); render(); } }
@@ -860,7 +853,7 @@ document.addEventListener('click', e => {
 // =====================================================================
 let T = { name: '', code: '', bg: '#e9edf1', fg: '#333f42', logo: null, msg: '' };
 const used = code => DATA.games.some(g => g.opponent === code) || (DATA.league_games || []).some(g => g.home === code || g.away === code)
-  || (DATA.awards || []).some(a => [a.presidents, a.stanley_keg, a.runner_up, a.art_ross?.team, a.rocket?.team].includes(code))
+  || (DATA.awards || []).some(a => [a.presidents, a.stanley_keg, a.runner_up].includes(code)) || DATA.seasons.some(s => [...(s.leaders?.art_ross || []), ...(s.leaders?.rocket || [])].some(x => x.team === code))
   || DATA.seasons.some(s => (s.standings || []).some(r => r.team === code));
 function suggestCode(name) {
   const w = name.toUpperCase().replace(/[^A-Z ]/g, '').split(/\s+/).filter(Boolean);

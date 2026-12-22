@@ -1,7 +1,7 @@
-import * as TR from './trophies.js?v=a8fe31a846';
-import * as SP from './spotlight.js?v=a8fe31a846';
-import * as C from './core.js?v=a8fe31a846';
-import * as GATE from './gate.js?v=a8fe31a846';
+import * as TR from './trophies.js?v=6545278328';
+import * as SP from './spotlight.js?v=6545278328';
+import * as C from './core.js?v=6545278328';
+import * as GATE from './gate.js?v=6545278328';
 
 const $app = document.getElementById('app');
 let IX = null;
@@ -942,9 +942,9 @@ function kegStickers(champs) {
 }
 // Art Ross / "Rocket" Richard winners, oldest to newest; a Squawks winner links to their page and shows their photo
 function awardWinners(k) {
-  return [...(IX.data.awards || [])].filter(a => a[k]?.name).sort((a, b) => C.seasonSort({ id: a.season }, { id: b.season })).map(a => {
-    const x = a[k], p = IX.data.players.find(pl => pl.name.toLowerCase() === x.name.toLowerCase() && (x.team === 'WSQ' || !x.team));
-    return { season: a.season, seasonName: IX.seasonById[a.season]?.name || a.season, short: shortSeason(a.season), name: x.name, value: x.value,
+  return [...(IX.data.awards || [])].map(a => ({ season: a.season, x: C.trophyWinner(IX.data, a.season, k) })).filter(a => a.x).sort((a, b) => C.seasonSort({ id: a.season }, { id: b.season })).map(({ season, x }) => {
+    const p = IX.data.players.find(pl => pl.name.toLowerCase() === x.name.toLowerCase() && (x.team === 'WSQ' || !x.team));
+    return { season, seasonName: IX.seasonById[season]?.name || season, short: shortSeason(season), name: x.name, value: x.value,
       team: x.team, teamName: tname(x.team), wsq: x.team === 'WSQ', href: p ? `#/player/${p.id}` : null,
       ...(([bg, fg]) => ({ bg, fg, rim: bg.toLowerCase() === '#ffffff' ? fg : '#121417' }))(C.teamColor(IX.data, x.team)) };
   });
@@ -990,13 +990,13 @@ document.addEventListener('click', e => {
 
 function pageTrophies() {
   const A = [...IX.data.awards].sort((a, b) => C.seasonSort({ id: a.season }, { id: b.season })).reverse();
-  const hl = c => tchip(c);
+  const hl = c => tchip(c), tw = (r, k) => C.trophyWinner(IX.data, r.season, k);
   const cupWinners = IX.seasons.filter(s => s.tracking === 'game-log').map(s => ({ s, x: seasonSummary(s) })).filter(r => r.x.cup);
   return `<h1 class="sr-only">Trophy Room</h1>
   ${TR.trophyCase(trophyData())}
   <h2>Squawk 🏆 winners</h2>${table('cupw', [{ k: 's', h: 'Season', l: 1, f: r => slink(r.s.id) }, { k: 'w', h: 'Winner', l: 1, f: r => whoList(r.x.cup) }], cupWinners.reverse(), null)}
   <h2>Division 4 awards</h2>${table('aw', [{ k: 'season', h: 'Season', l: 1 }, { k: 'p', h: "President's", l: 1, f: r => hl(r.presidents) }, { k: 'k', h: 'Stanley Keg', l: 1, f: r => hl(r.stanley_keg) }, { k: 'r', h: 'Runner-up', l: 1, f: r => hl(r.runner_up) },
-    { k: 'ar', h: 'Art Ross (pts)', l: 1, f: r => `${esc(r.art_ross?.name || '')} <span class="muted">${r.art_ross?.value ?? ''}</span> ${tchip(r.art_ross?.team, true)}` }, { k: 'rr', h: '"Rocket" Richard (goals)', l: 1, f: r => `${esc(r.rocket?.name || '')} <span class="muted">${r.rocket?.value ?? ''}</span> ${tchip(r.rocket?.team, true)}` }], A, null)}`;
+    { k: 'ar', h: 'Art Ross (pts)', l: 1, f: r => `${esc(tw(r, 'art_ross')?.name || '')} <span class="muted">${tw(r, 'art_ross')?.value ?? ''}</span> ${tchip(tw(r, 'art_ross')?.team, true)}` }, { k: 'rr', h: '"Rocket" Richard (goals)', l: 1, f: r => `${esc(tw(r, 'rocket')?.name || '')} <span class="muted">${tw(r, 'rocket')?.value ?? ''}</span> ${tchip(tw(r, 'rocket')?.team, true)}` }], A, null)}`;
 }
 
 function pageAbout() {

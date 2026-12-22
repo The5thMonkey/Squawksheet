@@ -469,13 +469,17 @@ export function validate(data) {
     if (!/^img\/[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(src) && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) errs.push(`Team ${code}: logo must be an img/ path or an uploaded image`);
     else if (src.length > 300000) errs.push(`Team ${code}: logo image is too large (re-upload it; it's shrunk automatically)`);
   }
+  for (const s of data.seasons) for (const k of ['art_ross', 'rocket']) for (const x of s.leaders?.[k] || []) {
+    const w = `${s.id} ${k === 'rocket' ? '"Rocket" Richard' : 'Art Ross'} list, ${x.name || 'a row with no name'}`;
+    if (x.team && !data.teams[x.team]) errs.push(`${w}: unknown team "${x.team}"`);
+    if (x.value != null && !(Number.isInteger(x.value) && x.value >= 0)) errs.push(`${w}: the total must be a whole number`);
+  }
   const seenAw = new Set();
   for (const a of data.awards || []) {
     const w = `Awards ${a.season}`;
     if (!S.has(a.season)) errs.push(`${w}: unknown season "${a.season}"`);
     if (seenAw.has(a.season)) errs.push(`${w}: listed twice`); seenAw.add(a.season);
     for (const k of ['presidents', 'stanley_keg', 'runner_up']) if (a[k] && !data.teams[a[k]]) errs.push(`${w}: unknown team "${a[k]}" for ${k}`);
-    for (const k of ['art_ross', 'rocket']) { const x = a[k]; if (x?.team && !data.teams[x.team]) errs.push(`${w}: unknown team "${x.team}" for ${k}`); if (x?.value != null && !(Number.isInteger(x.value) && x.value >= 0)) errs.push(`${w}: ${k} total must be a whole number`); }
     if (a.stanley_keg && a.stanley_keg === a.runner_up) errs.push(`${w}: the Stanley Keg winner can't also be the runner-up`);
     if (a.keg_roster != null && (!Array.isArray(a.keg_roster) || a.keg_roster.some(n => typeof n !== 'string' || !n.trim()))) errs.push(`${w}: keg_roster must be a list of names`);
     if (a.keg_captain != null && (typeof a.keg_captain !== 'string' || !a.keg_captain.trim())) errs.push(`${w}: keg_captain must be a name`);
@@ -539,6 +543,13 @@ export function combineLeaders(stats, squawks = null, n = 5) {
   const top = k => { const l = all.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k] || tie(a, b, k));
     return { rows: l.slice(0, n).map(x => ({ name: x.name, team: x.team, value: x[k] })), tied: l.slice(n).filter(x => x[k] === l[n - 1][k]).map(x => x.name), teams: l.slice(0, n).filter(x => !x.team).map(x => x.team_name || x.name) }; };
   return { art_ross: top('pts'), rocket: top('g'), players: all.length, multi: all.filter(x => x.on.size > 1).map(x => x.name) };
+}
+// Art Ross ('art_ross') / "Rocket" Richard ('rocket') winner of a season: the top of its league leaders list, once the
+// season is over (a Stanley Keg winner is entered) (owner). On equal totals the one listed first wins.
+export function trophyWinner(data, sid, k) {
+  if (!(data.awards || []).some(a => a.season === sid && a.stanley_keg)) return null;
+  const l = (data.seasons.find(s => s.id === sid)?.leaders?.[k] || []).filter(x => x.name);
+  return l.reduce((best, x) => !best || (x.value ?? -1) > (best.value ?? -1) ? x : best, null);
 }
 // Our skaters' season totals from the game log, for combineLeaders; only the parts of the season that `stats` covers
 export function squawksTotals(ix, s, stats) {
