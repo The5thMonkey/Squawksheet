@@ -1603,13 +1603,13 @@
     ],
     "rocket": [
      {
-      "name": "Isaac Erickson",
-      "team": "HMR",
+      "name": "Evan Leistman",
+      "team": "WSQ",
       "value": 14
      },
      {
-      "name": "Evan Leistman",
-      "team": "WSQ",
+      "name": "Isaac Erickson",
+      "team": "HMR",
       "value": 14
      },
      {
@@ -2265,12 +2265,12 @@
       "value": 15
      },
      {
-      "name": "Sean Henderson",
+      "name": "Thomas Fischer",
       "team": "WSQ",
       "value": 12
      },
      {
-      "name": "Thomas Fischer",
+      "name": "Sean Henderson",
       "team": "WSQ",
       "value": 12
      },
@@ -2595,13 +2595,13 @@
       "value": 10
      },
      {
-      "name": "Isaac Erickson",
-      "team": "HMR",
+      "name": "Randy Margolis",
+      "team": "WSQ",
       "value": 9
      },
      {
-      "name": "Randy Margolis",
-      "team": "WSQ",
+      "name": "Isaac Erickson",
+      "team": "HMR",
       "value": 9
      }
     ]
@@ -5036,7 +5036,7 @@
      {
       "name": "Sei Harris",
       "team": "WSQ",
-      "value": 20
+      "value": 21
      },
      {
       "name": "Isaac Erickson",
