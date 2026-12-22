@@ -1,5 +1,5 @@
-import * as C from './core.js?v=636492fa70';
-import * as LU from './lineup.js?v=636492fa70';
+import * as C from './core.js?v=19abe85cf1';
+import * as LU from './lineup.js?v=19abe85cf1';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -86,7 +86,40 @@ fetch('data/squawks.json', { cache: 'no-cache' }).then(r => r.json()).then(d => 
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) switchTab(b.dataset.tab); });
 function switchTab(t) { TAB = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); render(); }
 let RENDERING = false;
-function render() { if (RENDERING) return; RENDERING = true; try { _render(); } finally { RENDERING = false; } }
+function render() {
+  if (RENDERING) return; RENDERING = true;
+  const at = placeOf(document.activeElement);
+  try { _render(); } finally { RENDERING = false; RENDERS++; }
+  if (at) focusOn(findPlace(at));
+}
+// ---------- keeping your place ----------
+// Changing a value redraws the whole tab, which throws away the box you're in and the one you're moving to. So: a redraw
+// puts the cursor back in the same field, and a Tab or click that caused a redraw is finished afterwards in the new form.
+let RENDERS = 0;
+const STOPS = 'a[href],button,input,select,textarea,summary,[tabindex="0"]';
+// Safari's Tab key goes from box to box and skips buttons and links
+const SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+const stops = () => [...document.querySelectorAll(STOPS)].filter(e => !e.disabled && e.getClientRects().length && !(SAFARI && e.matches('a,button,summary')));
+const placeKey = e => [e.tagName, e.type || '', e.id, e.id ? '' : JSON.stringify(e.dataset)].join('|');
+const sameKey = k => [...document.querySelectorAll('#pane ' + STOPS.split(',').join(',#pane '))].filter(e => placeKey(e) === k);
+function placeOf(e) { if (!e?.closest?.('#pane') || !e.matches(STOPS)) return null; const k = placeKey(e); return { k, n: sameKey(k).indexOf(e) }; }
+function findPlace(at) { return at && sameKey(at.k)[at.n] || null; }
+function focusOn(e, select) { if (!e) return; e.focus({ preventScroll: !select }); if (select && e.matches('input:not([type=checkbox]):not([type=color]):not([type=file])')) e.select(); }
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+  const from = placeOf(e.target); if (!from) return;
+  const step = e.shiftKey ? -1 : 1, all = stops(), to = placeOf(all[all.indexOf(e.target) + step]), was = RENDERS;
+  setTimeout(() => {
+    if (RENDERS === was || e.defaultPrevented) return;
+    // from the same field in the new form, so fields the change added or removed are taken into account
+    const now = stops(), i = now.indexOf(findPlace(from));
+    focusOn(i >= 0 ? now[i + step] : findPlace(to), true);
+  });
+}, true);
+document.addEventListener('mousedown', e => {
+  const to = placeOf(e.target.closest?.('input,select,textarea')), was = RENDERS; if (!to) return;
+  setTimeout(() => { if (RENDERS !== was) focusOn(findPlace(to)); });
+}, true);
 function _render() { const pane = $('#pane'); pane.innerHTML = { game: gameTab, league: leagueTab, season: seasonTab, teams: teamsTab, players: playersTab, export: exportTab }[TAB](); }
 
 // =====================================================================
