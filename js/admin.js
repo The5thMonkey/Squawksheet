@@ -1,5 +1,5 @@
-import * as C from './core.js?v=a1edf4f47b';
-import * as LU from './lineup.js?v=a1edf4f47b';
+import * as C from './core.js?v=78eff55e82';
+import * as LU from './lineup.js?v=78eff55e82';
 
 // Working copy of the data. Nothing leaves the browser until you download it.
 let DATA = null, ORIGINAL = '', IX = null;
@@ -526,7 +526,7 @@ function leadersForm(s) {
       <td><button class="x" data-lddel="${k}.${i}" title="Remove">✕</button></td></tr>`).join('')}</tbody></table>
     <button class="btn" data-ldadd="${k}">+ Add player</button></div>`;
   const top = k => (L[k] || []).find(x => x.name), off = a ? ['art_ross', 'rocket'].filter(k => { const t = top(k), w = a[k] || {}; return t && (t.name !== w.name || (t.value ?? null) !== (w.value ?? null) || (t.team || null) !== (w.team || null)); }) : [];
-  return `<h3 style="margin-top:1.2rem">League leaders: top 5 ${info('The two lists on the season page: most points (Art Ross) and most goals ("Rocket" Richard) in the division, regular season and playoffs added together. Paste the league site\'s <b>Player Stats</b> page for each and publish. A GitHub job reads them (within a few minutes of publishing, and every morning); then come back, click <b>Fill from links</b>, change anything you want, and publish again. Everything below can be typed by hand, with or without links.')}</h3>
+  return `<h3 style="margin-top:1.2rem">League leaders: top 5 ${info('The two lists on the season page: most points (Art Ross) and most goals ("Rocket" Richard) in the division, regular season and playoffs added together. WinterSquawks players\' numbers come from our own game log, not the league site; they win ties, and a tie between two of them goes by last name. Paste the league site\'s <b>Player Stats</b> page for each and publish. A GitHub job reads them (within a few minutes of publishing, and every morning); then come back, click <b>Fill from links</b>, change anything you want, and publish again. Everything below can be typed by hand, with or without links.')}</h3>
   <div class="row">${link('regular', 'Regular season player stats link', 'https://wicadulthockey.sportngin.com/stats/division_instance/…')}${link('playoffs', 'Playoff player stats link', 'https://wicadulthockey.sportngin.com/stats/division_instance/…')}
     ${u.regular || u.playoffs ? '<button class="btn" id="ld-fill">Fill from links</button>' : ''}</div>
   ${LEAD_MSG[s.id] ? `<p class="small">${LEAD_MSG[s.id]}</p>` : ''}
@@ -543,9 +543,9 @@ function leadersFill(sid) {
         if ((j[k]?.url || '') !== (u[k] || '')) no(`The ${label} link has changed since the job last ran. Publish, wait a few minutes, then try again.`);
         if (j[k]?.error) no(`The ${label} link couldn't be read, so nothing was filled: ${j[k].error}`);
       }
-      const c = C.combineLeaders(j), old = JSON.stringify([L.art_ross, L.rocket]), now = JSON.stringify([c.art_ross.rows, c.rocket.rows]);
+      const ours = C.squawksTotals(IX, s, j), c = C.combineLeaders(j, ours.length ? ours : null), old = JSON.stringify([L.art_ross, L.rocket]), now = JSON.stringify([c.art_ross.rows, c.rocket.rows]);
       const when = esc(new Date(j.fetched_at).toLocaleString());
-      if (old === now) { LEAD_MSG[sid] = `Already up to date with the league site (read ${when}).`; return; }
+      if (old === now) { LEAD_MSG[sid] = `Already up to date (league site read ${when}).`; return; }
       if ((L.art_ross.length || L.rocket.length) && !confirm(`Replace ${s.name}'s top 5 lists with the league site's numbers? Anything you typed in them is replaced too.`)) { LEAD_MSG[sid] = 'Not filled: your lists were kept.'; return; }
       L.art_ross = c.art_ross.rows; L.rocket = c.rocket.rows;
       const notes = [];
@@ -554,7 +554,7 @@ function leadersFill(sid) {
       if (c.rocket.tied.length) notes.push(`Tied for 5th in goals but left out: ${c.rocket.tied.map(esc).join(', ')}.`);
       const un = [...new Set([...c.art_ross.teams, ...c.rocket.teams])]; if (un.length) notes.push(`Pick the team by hand for: ${un.map(esc).join(', ')}.`);
       const inTop = c.multi.filter(n => [...L.art_ross, ...L.rocket].some(x => x.name === n)); if (inTop.length) notes.push(`Check: listed on more than one team, and added together by name: ${inTop.map(esc).join(', ')}.`);
-      LEAD_MSG[sid] = `Filled from ${c.players} players on the league site, read ${when}. ${notes.join(' ')} Publish to save.`;
+      LEAD_MSG[sid] = `Filled from the league site (read ${when})${ours.length ? ', with WinterSquawks players from our own game log' : ''}. ${notes.join(' ')} Publish to save.`;
     })
     .catch(e => { LEAD_MSG[sid] = `<span style="color:var(--red,#b00)">${esc(e.message)}</span>`; })
     .finally(() => { reindex(); render(); });

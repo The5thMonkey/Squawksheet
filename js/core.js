@@ -519,21 +519,31 @@ export const HEADER_TIPS = {
 // Career points-per-game leaderboard: minimum games played (3 full seasons of 14)
 export const PPG_MIN_GP = 42;
 export const normName = s => String(s || '').toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]/g, '');
-// A season's league top 5s from the league site's player stats: regular season + playoffs added together, matched
-// by the player's name (owner).
-// `stats` = { regular: { players }, playoffs: { players } } (tools/schedule.mjs). Points ties go to more goals, then fewer
-// games; goal ties to fewer games. `tied` lists players level with 5th place who didn't fit.
-export function combineLeaders(stats, n = 5) {
+// A season's league top 5s: the league site's player stats, regular season + playoffs added together by the player's name
+// (owner). `stats` = { regular: { players }, playoffs: { players } } (tools/schedule.mjs). `squawks` (squawksTotals) replaces
+// every WinterSquawks row: our game log is the correct count for our own players (owner).
+// Ties (owner): Squawks players win them; between two Squawks, alphabetical by last name. Between other teams' players:
+// more goals (points list), then fewer games. `tied` lists players level with 5th place who didn't fit.
+const lastName = n => normName(String(n).trim().split(/\s+/).pop());
+export function combineLeaders(stats, squawks = null, n = 5) {
   const by = new Map();
   for (const k of ['regular', 'playoffs']) for (const p of stats[k]?.players || []) {
+    if (squawks && p.team === 'WSQ') continue;
     const id = normName(p.name), x = by.get(id) || by.set(id, { name: p.name, team: p.team, team_name: p.team_name, on: new Set(), gp: 0, g: 0, pts: 0 }).get(id);
     x.team ||= p.team; x.on.add(p.team || normName(p.team_name));
     x.gp += p.gp || 0; x.g += p.g || 0; x.pts += p.pts || 0;
   }
-  const all = [...by.values()];
-  const top = (k, tie) => { const l = all.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k] || tie(a, b) || a.gp - b.gp || a.name.localeCompare(b.name));
+  const all = [...by.values(), ...(squawks || []).map(x => ({ ...x, team: 'WSQ', on: new Set(['WSQ']) }))], w = x => x.team === 'WSQ';
+  const tie = (a, b, k) => w(a) && w(b) ? lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name)
+    : w(b) - w(a) || (k === 'pts' ? b.g - a.g : 0) || a.gp - b.gp || a.name.localeCompare(b.name);
+  const top = k => { const l = all.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k] || tie(a, b, k));
     return { rows: l.slice(0, n).map(x => ({ name: x.name, team: x.team, value: x[k] })), tied: l.slice(n).filter(x => x[k] === l[n - 1][k]).map(x => x.name), teams: l.slice(0, n).filter(x => !x.team).map(x => x.team_name || x.name) }; };
-  return { art_ross: top('pts', (a, b) => b.g - a.g), rocket: top('g', () => 0), players: all.length, multi: all.filter(x => x.on.size > 1).map(x => x.name) };
+  return { art_ross: top('pts'), rocket: top('g'), players: all.length, multi: all.filter(x => x.on.size > 1).map(x => x.name) };
+}
+// Our skaters' season totals from the game log, for combineLeaders; only the parts of the season that `stats` covers
+export function squawksTotals(ix, s, stats) {
+  const part = { ...ix, gamesBySeason: { ...ix.gamesBySeason, [s.id]: (ix.gamesBySeason[s.id] || []).filter(g => g.playoff ? stats.playoffs : stats.regular) } };
+  return [...seasonPeople(ix, s)].map(pid => ({ pid, l: skaterSeasonLine(part, s, pid) })).filter(x => x.l?.gp).map(({ pid, l }) => ({ name: ix.players[pid].name, gp: l.gp, g: l.g, pts: l.pts }));
 }
 
 export const teamByName = (data, name) => { const n = normName(name); return n ? Object.keys(data.teams).find(k => normName(data.teams[k]) === n) || null : null; };
