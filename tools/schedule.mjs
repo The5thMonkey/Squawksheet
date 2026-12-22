@@ -148,7 +148,7 @@ async function kegRoster(a) {
 // PTS from each link. The stats entry page adds the two together when you click "Fill from links".
 // Columns are found by their headings, so their order doesn't matter. Tables without goals and points (goalies) are skipped.
 export function parseStats(html) {
-  const players = [], headings = [];
+  const players = [], headings = [], skipped = [];
   for (const t of html.match(/<table[\s\S]*?<\/table>/gi) || []) {
     const rows = (t.match(/<tr[\s\S]*?<\/tr>/gi) || []).map(r => [...r.matchAll(/<t[hd]([^>]*)>([\s\S]*?)<\/t[hd]>/gi)].map(m => ({ text: strip(m[2]), html: m[2] })));
     const at = (r, re) => r.findIndex(c => re.test(c.text));
@@ -159,7 +159,7 @@ export function parseStats(html) {
     if (G < 0 || P < 0) continue;
     const num = c => /^\d+$/.test(c?.text || '') ? +c.text : null;
     for (const r of rows.slice(hi + 1)) {
-      if (r.length !== h.length || num(r[G]) == null || num(r[P]) == null) continue;
+      if (r.length !== h.length || num(r[G]) == null || num(r[P]) == null) { skipped.push(r.map(c => c.text).join(' | ').slice(0, 160)); continue; }
       let name = r[N].text.replace(/^#?\d+\s+/, '').replace(/\s*-?\s*\((?:C|A|G)\)\s*$/i, '').trim();
       if (/^[^,]+,\s*[^,]+$/.test(name)) name = name.split(',').map(x => x.trim()).reverse().join(' ');   // "Berry, Nick"
       if (!/[a-z]/i.test(name) || /^totals?$/i.test(name)) continue;
@@ -167,7 +167,7 @@ export function parseStats(html) {
       players.push({ name, team: byName[norm(team_name)] || byName[norm(r[T]?.text)] || null, team_name: decode(team_name), gp: num(r[GP]), g: num(r[G]), a: num(r[A]), pts: num(r[P]) });
     }
   }
-  return { players, headings };
+  return { players, headings, skipped };
 }
 // Links to the other pages of the same table (?page=2 …)
 export function statsPages(html, url) {
@@ -180,8 +180,8 @@ export function statsPages(html, url) {
 }
 async function statsFrom(url) {
   if (new URL(url).host !== 'wicadulthockey.sportngin.com') throw new Error(`not a league site link: ${url}`);
-  const first = await get(url), pages = statsPages(first, url), seen = new Map(), headings = new Set();
-  const take = html => { const r = parseStats(html); r.headings.forEach(x => headings.add(x)); for (const p of r.players) seen.set(norm(p.name) + '|' + norm(p.team_name), p); return html; };
+  const first = await get(url), pages = statsPages(first, url), seen = new Map(), headings = new Set(), skipped = new Set();
+  const take = html => { const r = parseStats(html); r.headings.forEach(x => headings.add(x)); r.skipped.forEach(x => skipped.add(x)); for (const p of r.players) seen.set(norm(p.name) + '|' + norm(p.team_name), p); return html; };
   take(first);
   // a long table only links to nearby pages, so keep adding pages as they turn up
   const done = new Set([+(new URL(url).searchParams.get('page') || 1)]);
@@ -189,8 +189,16 @@ async function statsFrom(url) {
     done.add(n); await sleep(400); const html = take(await get(pages.get(n)));
     for (const [k, v] of statsPages(html, url)) if (!pages.has(k)) pages.set(k, v);
   }
+  // the page shows 30 players at a time; if it gave no links to more pages, ask for them until nobody new turns up
+  for (let n = 2; done.size === n - 1 && n <= 40; n++) {
+    const u = new URL(url), had = seen.size; u.searchParams.set('page', n); await sleep(400);
+    try { take(await get(u.href)); } catch (e) { console.log(`  page ${n}: ${e.message}`); break; }
+    if (seen.size === had) break; done.add(n);
+  }
+  const more = [...new Set([...first.matchAll(/<a[^>]+href="([^"]*)"[^>]*>\s*(?:<[^>]+>\s*)*([^<]*)/gi)].filter(m => /next|last|all|more|^\d+$|»|›/i.test(m[2].trim()) || /page|limit|per/i.test(m[1].split('?')[1] || '')).map(m => m[2].trim() + ' ' + decode(m[1])))];
+  console.log(`  ${seen.size} players; skipped rows: ${[...skipped].join(' // ') || 'none'}; paging-like links: ${more.slice(0, 12).join(' , ') || 'none'}`);
   if (!seen.size) throw new Error(`no player stats found on ${url} (table headings: ${[...headings].join(' // ') || 'none'})`);
-  return { url, pages: done.size, headings: [...headings], players: [...seen.values()] };
+  return { url, pages: done.size, headings: [...headings], skipped: [...skipped], players: [...seen.values()] };
 }
 async function seasonStats(s) {
   const r = { season: s.id, fetched_at: new Date().toISOString(), regular: null, playoffs: null };
