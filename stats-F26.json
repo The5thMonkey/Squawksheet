@@ -1,0 +1,2216 @@
+{
+ "season": "F26",
+ "fetched_at": "2026-12-25T19:51:14.596Z",
+ "regular": {
+  "url": "https://wicadulthockey.sportngin.com/stats/division_instance/599903?order_by=hkspts&order_dir=DESC&stat_tab=ice_hockey_skater&subseason=964738",
+  "pages": 4,
+  "headings": [
+   "# | Name | Team | GP | G | A | PTS | PPG | PPA | SH | SHA | PEN | PIM | GW | AVG PTS",
+   "# | Name | Team | GP | MIN | W | L | T | SOL | SOG | GA | SV | GAA | SV % | SO"
+  ],
+  "skipped": [],
+  "players": [
+   {
+    "id": "78962762",
+    "name": "Jakub Husek",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 13,
+    "g": 23,
+    "a": 17,
+    "pts": 40
+   },
+   {
+    "id": "78962763",
+    "name": "David Ashe",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 12,
+    "g": 12,
+    "a": 9,
+    "pts": 21
+   },
+   {
+    "id": "79066119",
+    "name": "Kevin Johnson",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 13,
+    "g": 14,
+    "a": 5,
+    "pts": 19
+   },
+   {
+    "id": "78962441",
+    "name": "Matthew Giardina",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 12,
+    "g": 6,
+    "a": 12,
+    "pts": 18
+   },
+   {
+    "id": "79060648",
+    "name": "Sei Harris",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 11,
+    "g": 10,
+    "a": 8,
+    "pts": 18
+   },
+   {
+    "id": "78962752",
+    "name": "Justin Cong",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 10,
+    "g": 6,
+    "a": 11,
+    "pts": 17
+   },
+   {
+    "id": "79054942",
+    "name": "Daniel Urban",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 13,
+    "g": 11,
+    "a": 5,
+    "pts": 16
+   },
+   {
+    "id": "79066128",
+    "name": "Christopher Weis",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 10,
+    "g": 11,
+    "a": 5,
+    "pts": 16
+   },
+   {
+    "id": "78962637",
+    "name": "Matthew Palmer",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 12,
+    "g": 7,
+    "a": 7,
+    "pts": 14
+   },
+   {
+    "id": "79060245",
+    "name": "Chayne Husband",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 13,
+    "g": 8,
+    "a": 6,
+    "pts": 14
+   },
+   {
+    "id": "78962628",
+    "name": "Jerad Klingsporn",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 13,
+    "g": 12,
+    "a": 1,
+    "pts": 13
+   },
+   {
+    "id": "78962806",
+    "name": "Nicholas Berry",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 12,
+    "g": 7,
+    "a": 6,
+    "pts": 13
+   },
+   {
+    "id": "78962447",
+    "name": "Calvin Berkebile",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 10,
+    "g": 9,
+    "a": 4,
+    "pts": 13
+   },
+   {
+    "id": "78962634",
+    "name": "Michael Bair",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 14,
+    "g": 6,
+    "a": 6,
+    "pts": 12
+   },
+   {
+    "id": "78962438",
+    "name": "Timothy Goodman",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 10,
+    "g": 9,
+    "a": 3,
+    "pts": 12
+   },
+   {
+    "id": "78962437",
+    "name": "Paul Focke",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 9,
+    "g": 7,
+    "a": 5,
+    "pts": 12
+   },
+   {
+    "id": "78962442",
+    "name": "Mark Hilzenrath",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 10,
+    "g": 9,
+    "a": 3,
+    "pts": 12
+   },
+   {
+    "id": "78962549",
+    "name": "Paul Tigan",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 12,
+    "g": 8,
+    "a": 4,
+    "pts": 12
+   },
+   {
+    "id": "78962755",
+    "name": "Michael Blaufuss",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 13,
+    "g": 7,
+    "a": 4,
+    "pts": 11
+   },
+   {
+    "id": "78962436",
+    "name": "Matthew Galbraith",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 11,
+    "g": 5,
+    "a": 6,
+    "pts": 11
+   },
+   {
+    "id": "78962808",
+    "name": "Ross Taylor",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 10,
+    "g": 8,
+    "a": 2,
+    "pts": 10
+   },
+   {
+    "id": "78962748",
+    "name": "Paul Coleman",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 13,
+    "g": 6,
+    "a": 3,
+    "pts": 9
+   },
+   {
+    "id": "78962819",
+    "name": "Thomas Fischer",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 13,
+    "g": 2,
+    "a": 7,
+    "pts": 9
+   },
+   {
+    "id": "78962532",
+    "name": "Luke Johansen",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 13,
+    "g": 3,
+    "a": 6,
+    "pts": 9
+   },
+   {
+    "id": "78962502",
+    "name": "Grant Garrett",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 5,
+    "g": 8,
+    "a": 1,
+    "pts": 9
+   },
+   {
+    "id": "78962629",
+    "name": "Che Lowenstein",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 11,
+    "g": 6,
+    "a": 2,
+    "pts": 8
+   },
+   {
+    "id": "78962814",
+    "name": "Randall Margolis",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 7,
+    "g": 3,
+    "a": 5,
+    "pts": 8
+   },
+   {
+    "id": "78962435",
+    "name": "Alexander Hambas",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 12,
+    "g": 3,
+    "a": 5,
+    "pts": 8
+   },
+   {
+    "id": "78961728",
+    "name": "Drew Liebert",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 13,
+    "g": 4,
+    "a": 4,
+    "pts": 8
+   },
+   {
+    "id": "78962673",
+    "name": "Bryan Erickson",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 11,
+    "g": 7,
+    "a": 1,
+    "pts": 8
+   },
+   {
+    "id": "78962797",
+    "name": "Samuel Laubenthal",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 9,
+    "g": 7,
+    "a": 1,
+    "pts": 8
+   },
+   {
+    "id": "78962821",
+    "name": "Mark Kinz",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 10,
+    "g": 4,
+    "a": 4,
+    "pts": 8
+   },
+   {
+    "id": "79041121",
+    "name": "Cameron Passmore",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 12,
+    "g": 5,
+    "a": 2,
+    "pts": 7
+   },
+   {
+    "id": "78962626",
+    "name": "Mason Saxton",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 12,
+    "g": 2,
+    "a": 5,
+    "pts": 7
+   },
+   {
+    "id": "78962625",
+    "name": "Nicholas Anderson",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 10,
+    "g": 5,
+    "a": 2,
+    "pts": 7
+   },
+   {
+    "id": "78962818",
+    "name": "Robert Otero",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 13,
+    "g": 3,
+    "a": 4,
+    "pts": 7
+   },
+   {
+    "id": "79180551",
+    "name": "Evan Leistman",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 11,
+    "g": 6,
+    "a": 1,
+    "pts": 7
+   },
+   {
+    "id": "78961725",
+    "name": "Morgan Stauffer",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 12,
+    "g": 3,
+    "a": 4,
+    "pts": 7
+   },
+   {
+    "id": "79060652",
+    "name": "Evan Baechler",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 9,
+    "g": 2,
+    "a": 5,
+    "pts": 7
+   },
+   {
+    "id": "79054944",
+    "name": "Zachary Bischof",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 11,
+    "g": 3,
+    "a": 3,
+    "pts": 6
+   },
+   {
+    "id": "78962796",
+    "name": "John Johnson",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 10,
+    "g": 3,
+    "a": 3,
+    "pts": 6
+   },
+   {
+    "id": "78962791",
+    "name": "Neil Unger",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 11,
+    "g": 2,
+    "a": 4,
+    "pts": 6
+   },
+   {
+    "id": "78962820",
+    "name": "Will Murphy",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 9,
+    "g": 4,
+    "a": 2,
+    "pts": 6
+   },
+   {
+    "id": "79133077",
+    "name": "Emily Stuart",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 14,
+    "g": 2,
+    "a": 4,
+    "pts": 6
+   },
+   {
+    "id": "78962525",
+    "name": "Joshua Tindall",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 10,
+    "g": 5,
+    "a": 1,
+    "pts": 6
+   },
+   {
+    "id": "78962760",
+    "name": "Yehuda Snir",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 10,
+    "g": 3,
+    "a": 2,
+    "pts": 5
+   },
+   {
+    "id": "78962817",
+    "name": "Evan Miller",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 11,
+    "g": 2,
+    "a": 3,
+    "pts": 5
+   },
+   {
+    "id": "78962530",
+    "name": "Colby Hyde",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 10,
+    "g": 1,
+    "a": 4,
+    "pts": 5
+   },
+   {
+    "id": "78962548",
+    "name": "Andrew Gardner",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 10,
+    "g": 4,
+    "a": 1,
+    "pts": 5
+   },
+   {
+    "id": "78962669",
+    "name": "Jeffrey Farrell",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 10,
+    "g": 2,
+    "a": 3,
+    "pts": 5
+   },
+   {
+    "id": "78962670",
+    "name": "Thomas Jacobs",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 9,
+    "g": 3,
+    "a": 2,
+    "pts": 5
+   },
+   {
+    "id": "78961730",
+    "name": "Sean Henderson",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 8,
+    "g": 1,
+    "a": 4,
+    "pts": 5
+   },
+   {
+    "id": "78962452",
+    "name": "Patrick Garguiolo",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 7,
+    "g": 3,
+    "a": 2,
+    "pts": 5
+   },
+   {
+    "id": "78962615",
+    "name": "Mario Calcagno",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 12,
+    "g": 2,
+    "a": 3,
+    "pts": 5
+   },
+   {
+    "id": "79055020",
+    "name": "Kari Wiborg",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 11,
+    "g": 0,
+    "a": 4,
+    "pts": 4
+   },
+   {
+    "id": "79041119",
+    "name": "Ann Kallin",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 11,
+    "g": 0,
+    "a": 4,
+    "pts": 4
+   },
+   {
+    "id": "78962633",
+    "name": "Joseph Matarazzo",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 11,
+    "g": 1,
+    "a": 3,
+    "pts": 4
+   },
+   {
+    "id": "78962636",
+    "name": "William Lewis",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 12,
+    "g": 1,
+    "a": 3,
+    "pts": 4
+   },
+   {
+    "id": "79066126",
+    "name": "Wesley Phillips",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 11,
+    "g": 3,
+    "a": 1,
+    "pts": 4
+   },
+   {
+    "id": "78962812",
+    "name": "Michael Dunn Bernstein",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 9,
+    "g": 3,
+    "a": 1,
+    "pts": 4
+   },
+   {
+    "id": "78962439",
+    "name": "Grant Peterson",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 8,
+    "g": 2,
+    "a": 2,
+    "pts": 4
+   },
+   {
+    "id": "78962540",
+    "name": "Daniel Wallberg",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 13,
+    "g": 0,
+    "a": 4,
+    "pts": 4
+   },
+   {
+    "id": "78962528",
+    "name": "Darrin Vanderberg",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 9,
+    "g": 3,
+    "a": 1,
+    "pts": 4
+   },
+   {
+    "id": "78962531",
+    "name": "Jason Garcia",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 9,
+    "g": 4,
+    "a": 0,
+    "pts": 4
+   },
+   {
+    "id": "78962443",
+    "name": "Andrew Zirkle",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 10,
+    "g": 2,
+    "a": 2,
+    "pts": 4
+   },
+   {
+    "id": "78962794",
+    "name": "Kevin Landers",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 9,
+    "g": 2,
+    "a": 2,
+    "pts": 4
+   },
+   {
+    "id": "78962524",
+    "name": "Kevin Eike",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 7,
+    "g": 1,
+    "a": 3,
+    "pts": 4
+   },
+   {
+    "id": "78962807",
+    "name": "Jeffrey Stackhouse",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 8,
+    "g": 1,
+    "a": 2,
+    "pts": 3
+   },
+   {
+    "id": "78962451",
+    "name": "Shawn Przybilla",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 12,
+    "g": 0,
+    "a": 3,
+    "pts": 3
+   },
+   {
+    "id": "78961736",
+    "name": "Daniel Morena",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 11,
+    "g": 0,
+    "a": 3,
+    "pts": 3
+   },
+   {
+    "id": "79060233",
+    "name": "Doug Boone",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 6,
+    "g": 2,
+    "a": 1,
+    "pts": 3
+   },
+   {
+    "id": "79066120",
+    "name": "Bradley Howard",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 13,
+    "g": 3,
+    "a": 0,
+    "pts": 3
+   },
+   {
+    "id": "79125217",
+    "name": "James Reis",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 11,
+    "g": 0,
+    "a": 3,
+    "pts": 3
+   },
+   {
+    "id": "79054945",
+    "name": "Karl Schuler",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 7,
+    "g": 0,
+    "a": 3,
+    "pts": 3
+   },
+   {
+    "id": "78962618",
+    "name": "David Wiltz",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 8,
+    "g": 1,
+    "a": 2,
+    "pts": 3
+   },
+   {
+    "id": "79081687",
+    "name": "Nicholas Nixon",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 8,
+    "g": 1,
+    "a": 2,
+    "pts": 3
+   },
+   {
+    "id": "79054941",
+    "name": "Sarah Olson",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 8,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962617",
+    "name": "Sean Caspell",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 9,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78962784",
+    "name": "Barry Fifth Lince",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 11,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962786",
+    "name": "Merle Hill",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 11,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "79064399",
+    "name": "Brian Collins",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 8,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962508",
+    "name": "Zachary Papich",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 10,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78962505",
+    "name": "Nicholas Snyder",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 13,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962504",
+    "name": "Christopher Komisarz",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 9,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78975797",
+    "name": "Andrew Walling",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 13,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78962529",
+    "name": "Kevin Finn",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 12,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78962550",
+    "name": "Greg Nicholson",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 11,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78962660",
+    "name": "Ryan Organ",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 9,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78962675",
+    "name": "Jerome Piche",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 8,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78962787",
+    "name": "Ian Macauley",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 5,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78962672",
+    "name": "Shaun Guth",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 11,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78962627",
+    "name": "Christian De Verteuil",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 10,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962616",
+    "name": "Raoul Rivas Toledano",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 13,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962614",
+    "name": "Jordan Parente",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 13,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78994594",
+    "name": "Nathanael Lind",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 4,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78964730",
+    "name": "Ryan Wesel",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 11,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962440",
+    "name": "Jim Myers",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 12,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962506",
+    "name": "Mike Kinnunen",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 13,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962501",
+    "name": "Jonathan Lucas",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 11,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962500",
+    "name": "Robin Juskowiak",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 8,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962527",
+    "name": "Billy Cao",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 10,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962661",
+    "name": "Joel Wick",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 12,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962664",
+    "name": "Rich Turkisher",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 9,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962499",
+    "name": "Courtney Newberg",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 6,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962503",
+    "name": "Raya Lieberman",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 8,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78973227",
+    "name": "Joshua Goodwin",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 5,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962665",
+    "name": "Travis Kanoff",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 7,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962635",
+    "name": "Stacey Ross",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 6,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962785",
+    "name": "Michael West",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 5,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962492",
+    "name": "Mary Mcomber",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 8,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79066121",
+    "name": "Alex Germann",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962526",
+    "name": "Nick Gardner",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79066130",
+    "name": "Isaak Willett",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962753",
+    "name": "Garrett Mattson",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79537526",
+    "name": "Andrew Lohmann",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 3,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   }
+  ]
+ },
+ "playoffs": {
+  "url": "https://wicadulthockey.sportngin.com/stats/division_instance/602173?subseason=966525",
+  "pages": 4,
+  "headings": [
+   "# | Name | Team | GP | G | A | PTS | PPG | PPA | SH | SHA | PEN | PIM | GW | AVG PTS",
+   "# | Name | Team | GP | MIN | W | L | T | SOL | SOG | GA | SV | GAA | SV % | SO"
+  ],
+  "skipped": [],
+  "players": [
+   {
+    "id": "78962762",
+    "name": "Jakub Husek",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 3,
+    "a": 5,
+    "pts": 8
+   },
+   {
+    "id": "78962763",
+    "name": "David Ashe",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 4,
+    "a": 4,
+    "pts": 8
+   },
+   {
+    "id": "79041121",
+    "name": "Cameron Passmore",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 2,
+    "a": 2,
+    "pts": 4
+   },
+   {
+    "id": "78962451",
+    "name": "Shawn Przybilla",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 2,
+    "a": 2,
+    "pts": 4
+   },
+   {
+    "id": "79066128",
+    "name": "Christopher Weis",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 2,
+    "a": 1,
+    "pts": 3
+   },
+   {
+    "id": "78962447",
+    "name": "Calvin Berkebile",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 1,
+    "a": 2,
+    "pts": 3
+   },
+   {
+    "id": "78962435",
+    "name": "Alexander Hambas",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 2,
+    "a": 1,
+    "pts": 3
+   },
+   {
+    "id": "78962436",
+    "name": "Matthew Galbraith",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 1,
+    "g": 1,
+    "a": 2,
+    "pts": 3
+   },
+   {
+    "id": "79054942",
+    "name": "Daniel Urban",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 0,
+    "a": 3,
+    "pts": 3
+   },
+   {
+    "id": "78962755",
+    "name": "Michael Blaufuss",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "78961725",
+    "name": "Morgan Stauffer",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962752",
+    "name": "Justin Cong",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 1,
+    "a": 1,
+    "pts": 2
+   },
+   {
+    "id": "79054944",
+    "name": "Zachary Bischof",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78962452",
+    "name": "Patrick Garguiolo",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "78961736",
+    "name": "Daniel Morena",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 2,
+    "g": 0,
+    "a": 2,
+    "pts": 2
+   },
+   {
+    "id": "78962441",
+    "name": "Matthew Giardina",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 2,
+    "a": 0,
+    "pts": 2
+   },
+   {
+    "id": "79060233",
+    "name": "Doug Boone",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962503",
+    "name": "Raya Lieberman",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962502",
+    "name": "Grant Garrett",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "79055020",
+    "name": "Kari Wiborg",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962748",
+    "name": "Paul Coleman",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "79041119",
+    "name": "Ann Kallin",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962760",
+    "name": "Yehuda Snir",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962797",
+    "name": "Samuel Laubenthal",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962791",
+    "name": "Neil Unger",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "79081687",
+    "name": "Nicholas Nixon",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "79066126",
+    "name": "Wesley Phillips",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "79060648",
+    "name": "Sei Harris",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962807",
+    "name": "Jeffrey Stackhouse",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962440",
+    "name": "Jim Myers",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962615",
+    "name": "Mario Calcagno",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962628",
+    "name": "Jerad Klingsporn",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "79133077",
+    "name": "Emily Stuart",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962532",
+    "name": "Luke Johansen",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962529",
+    "name": "Kevin Finn",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962527",
+    "name": "Billy Cao",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "78962675",
+    "name": "Jerome Piche",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 1,
+    "a": 0,
+    "pts": 1
+   },
+   {
+    "id": "79890975",
+    "name": "Will Newman",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 1,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962437",
+    "name": "Paul Focke",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 2,
+    "g": 0,
+    "a": 1,
+    "pts": 1
+   },
+   {
+    "id": "78962506",
+    "name": "Mike Kinnunen",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962508",
+    "name": "Zachary Papich",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962505",
+    "name": "Nicholas Snyder",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962501",
+    "name": "Jonathan Lucas",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962504",
+    "name": "Christopher Komisarz",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78973227",
+    "name": "Joshua Goodwin",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78975797",
+    "name": "Andrew Walling",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962500",
+    "name": "Robin Juskowiak",
+    "team": "BDB",
+    "team_name": "Backdoor Bandits",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79054941",
+    "name": "Sarah Olson",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79054945",
+    "name": "Karl Schuler",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 3,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962794",
+    "name": "Kevin Landers",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962785",
+    "name": "Michael West",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962786",
+    "name": "Merle Hill",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962784",
+    "name": "Barry Fifth Lince",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79064399",
+    "name": "Brian Collins",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962818",
+    "name": "Robert Otero",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79060652",
+    "name": "Evan Baechler",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962821",
+    "name": "Mark Kinz",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79060245",
+    "name": "Chayne Husband",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962819",
+    "name": "Thomas Fischer",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962812",
+    "name": "Michael Dunn Bernstein",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962808",
+    "name": "Ross Taylor",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962817",
+    "name": "Evan Miller",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962820",
+    "name": "Will Murphy",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962806",
+    "name": "Nicholas Berry",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78961730",
+    "name": "Sean Henderson",
+    "team": "WSQ",
+    "team_name": "Wintersquawks",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962443",
+    "name": "Andrew Zirkle",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962439",
+    "name": "Grant Peterson",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78964730",
+    "name": "Ryan Wesel",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 3,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962618",
+    "name": "David Wiltz",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962627",
+    "name": "Christian De Verteuil",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962636",
+    "name": "William Lewis",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962634",
+    "name": "Michael Bair",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962616",
+    "name": "Raoul Rivas Toledano",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962633",
+    "name": "Joseph Matarazzo",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962637",
+    "name": "Matthew Palmer",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962614",
+    "name": "Jordan Parente",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962626",
+    "name": "Mason Saxton",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962635",
+    "name": "Stacey Ross",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962625",
+    "name": "Nicholas Anderson",
+    "team": "DKM",
+    "team_name": "Drunken Masters",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962530",
+    "name": "Colby Hyde",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962528",
+    "name": "Darrin Vanderberg",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962531",
+    "name": "Jason Garcia",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962548",
+    "name": "Andrew Gardner",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962525",
+    "name": "Joshua Tindall",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962524",
+    "name": "Kevin Eike",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962549",
+    "name": "Paul Tigan",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79066120",
+    "name": "Bradley Howard",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78961728",
+    "name": "Drew Liebert",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962672",
+    "name": "Shaun Guth",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79066119",
+    "name": "Kevin Johnson",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962540",
+    "name": "Daniel Wallberg",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962664",
+    "name": "Rich Turkisher",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962661",
+    "name": "Joel Wick",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962670",
+    "name": "Thomas Jacobs",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962660",
+    "name": "Ryan Organ",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "79125217",
+    "name": "James Reis",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962669",
+    "name": "Jeffrey Farrell",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962665",
+    "name": "Travis Kanoff",
+    "team": "HMR",
+    "team_name": "Hammerheads",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962550",
+    "name": "Greg Nicholson",
+    "team": "CHF",
+    "team_name": "Chiefs",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962796",
+    "name": "John Johnson",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78994594",
+    "name": "Nathanael Lind",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962787",
+    "name": "Ian Macauley",
+    "team": "NOR",
+    "team_name": "Puck Norris",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962442",
+    "name": "Mark Hilzenrath",
+    "team": "AMW",
+    "team_name": "Apuckalypse Meow",
+    "gp": 2,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   },
+   {
+    "id": "78962753",
+    "name": "Garrett Mattson",
+    "team": "FIC",
+    "team_name": "Puck Fiction",
+    "gp": 1,
+    "g": 0,
+    "a": 0,
+    "pts": 0
+   }
+  ]
+ }
+}

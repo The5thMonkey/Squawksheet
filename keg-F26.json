@@ -1,0 +1,104 @@
+{
+ "season": "F26",
+ "url": "https://wicadulthockey.sportngin.com/roster/show/9700370?subseason=966525",
+ "fetched_at": "2026-12-25T19:51:14.596Z",
+ "team": "Puck Fiction",
+ "players": [
+  {
+   "name": "Kari Wiborg",
+   "number": "00",
+   "captain": false,
+   "pos": "D"
+  },
+  {
+   "name": "Michael Blaufuss",
+   "number": "03",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Ann Kallin",
+   "number": "5",
+   "captain": false,
+   "pos": "D"
+  },
+  {
+   "name": "Paul Coleman",
+   "number": "06",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Garrett Mattson",
+   "number": "12",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Sarah Olson",
+   "number": "13",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Jakub Husek",
+   "number": "15",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Morgan Stauffer",
+   "number": "16",
+   "captain": true,
+   "pos": "F"
+  },
+  {
+   "name": "Cameron Passmore",
+   "number": "19",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Justin Cong",
+   "number": "21",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Yehuda Snir",
+   "number": "24",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Karl Schuler",
+   "number": "27",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Zachary Bischof",
+   "number": "28",
+   "captain": false,
+   "pos": "D"
+  },
+  {
+   "name": "Philip Sundblad",
+   "number": "32",
+   "captain": false,
+   "pos": "G"
+  },
+  {
+   "name": "David Ashe",
+   "number": "43",
+   "captain": false,
+   "pos": "F"
+  },
+  {
+   "name": "Daniel Urban",
+   "number": "55",
+   "captain": false,
+   "pos": "D"
+  }
+ ]
+}
